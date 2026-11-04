@@ -1,4 +1,6 @@
-import re, sys
+import re
+import sys
+
 sys.stdout.reconfigure(encoding="utf-8")
 P = r"C:\Users\bizoi\AppData\Roaming\Python\Python314\projects\leah_si_lara\chapter_%d.md"
 ch = {n: open(P % n, encoding="utf-8").read() for n in range(1, 11)}

@@ -1,4 +1,8 @@
-import re, sys, zipfile, html as H
+import html as H
+import re
+import sys
+import zipfile
+
 sys.stdout.reconfigure(encoding="utf-8")
 P = r"C:\Users\bizoi\AppData\Roaming\Python\Python314\projects\leah_si_lara\chapter_%d.md"
 z = zipfile.ZipFile(r"C:\Users\bizoi\roman\publish\The_Glass_Crown.epub")

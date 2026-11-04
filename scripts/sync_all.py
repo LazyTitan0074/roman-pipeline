@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 P = Path(r"C:\Users\bizoi\AppData\Roaming\Python\Python314\projects\leah_si_lara")
 A = Path(r"C:\Users\bizoi\roman")
 d = json.load(open(P / "project_data.json", encoding="utf-8"))

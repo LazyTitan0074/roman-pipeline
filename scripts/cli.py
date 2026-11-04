@@ -2,12 +2,17 @@
 from __future__ import annotations
 
 import os
-import sys
-import typer
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+import typer
+from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
-from dotenv import load_dotenv
+
+if TYPE_CHECKING:
+    from .config import Settings
+
 
 # Lazy imports - avoid triggering config validation at import time
 def _get_settings():
@@ -26,8 +31,6 @@ def _find_project_root() -> Path:
         env_file = Path(env_file_path).expanduser().resolve()
         if env_file.exists():
             return env_file.parent
-    
-    cwd = Path.cwd()
     
     # Check current directory and parents
     for path in [Path.cwd()] + list(Path.cwd().parents):

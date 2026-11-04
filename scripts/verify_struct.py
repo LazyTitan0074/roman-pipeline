@@ -1,4 +1,6 @@
-import re, sys
+import re
+import sys
+
 sys.stdout.reconfigure(encoding="utf-8")
 P = r"C:\Users\bizoi\AppData\Roaming\Python\Python314\projects\leah_si_lara\chapter_%d.md"
 C = {n: open(P % n, encoding="utf-8").read() for n in range(1, 11)}
@@ -13,5 +15,5 @@ for n in range(1, 11):
     for m in re.finditer(r"\*\"([^*]{1,150})\"", C[n]):
         lara.append((n, m.group(1)))
 print("lara-quote-lines:", len(lara))
-short = [l for l in lara if len(l[1].split()) <= 6]
+short = [item for item in lara if len(item[1].split()) <= 6]
 print("short(<=6w):", len(short), "pct:", round(100 * len(short) / max(1, len(lara))))

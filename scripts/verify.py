@@ -6,8 +6,6 @@ import sys
 import zipfile
 from pathlib import Path
 
-from .config import get_settings
-
 
 def norm(t: str) -> str:
     """Normalize text for comparison."""
@@ -36,7 +34,7 @@ def verify_struct(settings) -> bool:
             words = len(text.split())
             print(f"  ✅ ch{n}: {words} words")
             if words < 1000:
-                print(f"    ⚠️  Very short (< 1000 words)")
+                print("    ⚠️  Very short (< 1000 words)")
     
     # Check required files
     required = [

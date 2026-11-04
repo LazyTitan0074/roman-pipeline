@@ -4,7 +4,6 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-
 TEMPLATE_PLACEHOLDERS = {
     "{{PROJECT_NAME}}": "project_name",
     "{{TITLE}}": "title",
@@ -149,11 +148,11 @@ def create_project(name: str, target_dir: Path, title: str, genre: str = "Fantas
     (proj_dir / "chapters").mkdir(exist_ok=True)
     
     print(f"✅ Project created: {proj_dir}")
-    print(f"📝 Next steps:")
+    print("📝 Next steps:")
     print(f"  1. Edit {proj_dir / '.env'} with your API keys")
-    print(f"  2. Fill in CANON.md, BEAT_SHEET.md, VOICE.md")
-    print(f"  3. Edit characters.json, world.json, outline.md")
-    print(f"  4. Run: roman-pipeline chapter 1")
+    print("  2. Fill in CANON.md, BEAT_SHEET.md, VOICE.md")
+    print("  3. Edit characters.json, world.json, outline.md")
+    print("  4. Run: roman-pipeline chapter 1")
     
     return proj_dir
 

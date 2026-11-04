@@ -3,12 +3,16 @@ from __future__ import annotations
 
 import os
 import sys
-from pathlib import Path
 from functools import lru_cache
+from pathlib import Path
 from typing import List
-from pydantic_settings import BaseSettings, SettingsConfigDict, PydanticBaseSettingsSource
+
 from pydantic import Field, field_validator
-from pydantic_settings import EnvSettingsSource
+from pydantic_settings import (
+    BaseSettings,
+    PydanticBaseSettingsSource,
+    SettingsConfigDict,
+)
 
 
 class ProjectEnvSource(PydanticBaseSettingsSource):
@@ -29,8 +33,6 @@ class ProjectEnvSource(PydanticBaseSettingsSource):
             env_file = Path(env_file_path).expanduser().resolve()
             if env_file.exists():
                 return env_file
-        
-        cwd = Path.cwd()
         
         # Check current directory and parents
         for path in [Path.cwd()] + list(Path.cwd().parents):

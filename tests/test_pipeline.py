@@ -7,18 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from scripts.config import Settings
 from scripts.canon_checker import (
     CanonChecker,
-    parse_verdict,
+    Verdict,
+    Violation,
     is_hedge,
     parse_canon_md,
-    validate_canon_md,
-    CanonFact,
-    Violation,
-    Verdict,
+    parse_verdict,
     select_reviewers,
+    validate_canon_md,
 )
+from scripts.config import Settings
 
 
 class TestConfig:

@@ -1,11 +1,11 @@
 """Runner cu retry capat (max 4/capitol), log per model, registru canon -> dq."""
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import os
 BASE = Path(os.getenv("BASE_DIR", str(Path.cwd() / "workspace")))
 PROJ = Path(os.getenv("PROJ_DIR", str(Path.cwd() / "projects" / "my_novel")))
 MAX_ATTEMPTS = 4
@@ -71,7 +71,6 @@ def main():
     sync_registry_dq(settings.project_name)
     for attempt in range(1, MAX_ATTEMPTS + 1):
         print("--- ch%s attempt %d/%d ---" % (ch, attempt, MAX_ATTEMPTS), flush=True)
-        f = PROJ / (f"chapter_{ch:02d}.md")
         # NOTE: Do not delete existing chapters - validate existing content
         writer = write_chapter(ch, settings.project_name)
         r = subprocess.run(
@@ -107,7 +106,6 @@ def run_chapter(ch: int, max_attempts: int, settings):
     sync_registry_dq(settings.project_name)
     for attempt in range(1, MAX_ATTEMPTS + 1):
         print("--- ch%s attempt %d/%d ---" % (ch, attempt, MAX_ATTEMPTS), flush=True)
-        f = PROJ / (f"chapter_{ch:02d}.md")
         # NOTE: Do not delete existing chapters - validate existing content
         writer = write_chapter(ch, settings.project_name)
         r = subprocess.run(

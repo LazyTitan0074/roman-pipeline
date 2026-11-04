@@ -48,3 +48,7 @@ addopts = "-v --tb=short -p no:cacheprovider"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint]
+# Project baseline: keep CI deterministic and focused on real errors.
+select = ["E4", "E7", "E9", "F", "I"]

@@ -95,7 +95,7 @@ def main():
     words = len(text.split())
 
     # 1. Scene count
-    scenes = [l for l in lines if re.match(r"^#{2,4}\s+Scene\s+\d", l, re.I)]
+    scenes = [line for line in lines if re.match(r"^#{2,4}\s+Scene\s+\d", line, re.I)]
     scene_count = len(scenes)
     expected_scenes = 4
     scene_pass = scene_count == expected_scenes

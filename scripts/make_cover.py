@@ -1,7 +1,9 @@
 import sys
+
 sys.stdout.reconfigure(encoding="utf-8")
-from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from pathlib import Path  # noqa: E402
+
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 PUB = Path(r"C:\Users\bizoi\roman\publish")
 W, H = 1600, 2560

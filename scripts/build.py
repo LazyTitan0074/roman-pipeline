@@ -1,13 +1,11 @@
 """Unified build system: manuscript assembly, formatting, EPUB, cover."""
 from __future__ import annotations
 
-import subprocess
-import sys
 from pathlib import Path
 
 from .config import get_settings
-from .make_epub import generate_epub
 from .make_cover import generate_cover
+from .make_epub import generate_epub
 
 
 class ManuscriptBuilder:
@@ -47,8 +45,7 @@ class ManuscriptBuilder:
 
         pm = ProjectManagerAgent(llm_client=None)
         pm.load_project_data(self.settings.project_name)
-        pkb = pm.project_knowledge_base
-        
+
         # Use writer model for formatting
         pm.initialize_llm_client(self.settings.writer_provider, self.settings.writer_model)
         print(f"format client: {self.settings.writer_provider} / {self.settings.writer_model}")

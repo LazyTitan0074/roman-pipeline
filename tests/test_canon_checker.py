@@ -2,20 +2,18 @@
 from __future__ import annotations
 
 import json
-import tempfile
 from pathlib import Path
 
 import pytest
 
 from scripts.canon_checker import (
-    Violation,
     Verdict,
-    parse_verdict,
+    Violation,
     is_hedge,
     log_verdict,
-    print_verdict,
+    parse_verdict,
 )
-from scripts.config import Settings, validate_env_or_die
+from scripts.config import Settings
 
 
 # ─── parse_verdict tests ───

@@ -3,12 +3,10 @@ from __future__ import annotations
 
 import json
 import re
-import sys
-from abc import ABC, abstractmethod
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Protocol, List, Optional
+from typing import List, Protocol
 
 from .config import get_settings
 
@@ -89,7 +87,6 @@ class GroqReviewer(BaseReviewer):
         self._api_model = model_name.split("/", 1)[1] if "/" in model_name else model_name
 
     def _call(self, prompt: str) -> str:
-        import requests
         r = self._session.post(
             self._url,
             json={

@@ -128,7 +128,8 @@ with zipfile.ZipFile(epub, "w") as z:
 z = zipfile.ZipFile(epub)
 names = z.namelist()
 assert names[0] == "mimetype", names[:3]
-import xml.dom.minidom as md
+import xml.dom.minidom as md  # noqa: E402
+
 md.parseString(z.read("OEBPS/content.opf"))
 md.parseString(z.read("OEBPS/toc.ncx"))
 for fid, _, _ in files:

@@ -1,4 +1,7 @@
-import re, sys, zipfile
+import re
+import sys
+import zipfile
+
 sys.stdout.reconfigure(encoding="utf-8")
 P = r"C:\Users\bizoi\AppData\Roaming\Python\Python314\projects\leah_si_lara\chapter_%d.md"
 A = r"C:\Users\bizoi\roman\chapter_%d.md"
