@@ -4,7 +4,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Tests](https://img.shields.io/badge/tests-85%2F85%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
+[![Tests](https://img.shields.io/badge/tests-88%2F88%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
 [![Version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/LazyTitan0074/roman-pipeline/releases)
 
 ---
@@ -156,7 +156,7 @@ MAX_ATTEMPTS=4
 ## 🧪 Testing
 
 ```bash
-# All tests (85 passing)
+# All tests (88 passing)
 pytest tests/ -v
 
 # With coverage

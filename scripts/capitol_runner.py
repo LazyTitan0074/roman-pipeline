@@ -1,6 +1,7 @@
 """Runner cu retry capat (max 4/capitol), log per model, registru canon -> dq."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -35,8 +36,30 @@ def sync_registry_dq(project_name="velvet_empire"):
     print("dq synced: %d canon facts injected for next chapters" % len(facts))
 
 
-def write_chapter(ch, project_name="my_novel"):
-    """Write a chapter using libriscribe. Skips if chapter already exists locally."""
+def _canonical_chapter_path(ch):
+    """Canonical location read by canon_check.py and struct_check_v.py."""
+    return PROJ / f"chapter_{ch:02d}.md"
+
+
+def _libriscribe_chapter_path(pm, ch):
+    """Find the file LibriScribe just wrote (it uses unpadded names by default)."""
+    candidates = [
+        pm.project_dir / f"chapter_{ch}.md",
+        pm.project_dir / f"chapter_{ch:02d}.md",
+    ]
+    for path in candidates:
+        if path.exists():
+            return path
+    return None
+
+
+def write_chapter(ch, project_name="my_novel", force_rewrite=False):
+    """Write a chapter and copy it to the canonical PROJ location.
+
+    Existing chapters are reused only while they are being validated. After a
+    rejected attempt the caller passes ``force_rewrite=True`` so the chapter is
+    genuinely rewritten instead of being checked again unchanged.
+    """
     import typer
     typer.confirm = lambda *a, **k: True
     import libriscribe.main as m
@@ -47,18 +70,31 @@ def write_chapter(ch, project_name="my_novel"):
     pkb = pm.project_knowledge_base
     pm.initialize_llm_client(pkb.llm_provider, pkb.model)
     writer = pkb.llm_provider + "/" + str(pkb.model)
-    
-    # Check if chapter already exists - skip libriscribe for existing chapters
-    ch_file = PROJ / (f"chapter_{ch:02d}.md")
-    if ch_file.exists():
-        # Try to verify the existing file is valid
-        text = ch_file.read_text(encoding="utf-8")
+
+    target = _canonical_chapter_path(ch)
+    if target.exists() and not force_rewrite:
+        text = target.read_text(encoding="utf-8")
         if len(text.strip()) > 50:
             print(f"chapter {ch}: using existing file ({len(text.split())} words)")
             return writer
-    
+
+    if force_rewrite:
+        print(f"chapter {ch}: rejected earlier - requesting a full rewrite")
+
     pm.write_and_review_chapter(ch)
     pm.checkpoint()
+
+    written = _libriscribe_chapter_path(pm, ch)
+    if written is None:
+        raise FileNotFoundError(
+            f"LibriScribe did not produce chapter {ch} in {pm.project_dir}"
+        )
+
+    if written.resolve() != target.resolve():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(written, target)
+        print(f"chapter {ch}: copied {written} -> {target}")
+
     return writer
 
 
@@ -72,7 +108,7 @@ def main():
     for attempt in range(1, MAX_ATTEMPTS + 1):
         print("--- ch%s attempt %d/%d ---" % (ch, attempt, MAX_ATTEMPTS), flush=True)
         # NOTE: Do not delete existing chapters - validate existing content
-        writer = write_chapter(ch, settings.project_name)
+        writer = write_chapter(ch, settings.project_name, force_rewrite=(attempt > 1))
         r = subprocess.run(
             [sys.executable, "-m", "scripts.canon_check", str(ch), writer],
             capture_output=True,
@@ -107,7 +143,7 @@ def run_chapter(ch: int, max_attempts: int, settings):
     for attempt in range(1, MAX_ATTEMPTS + 1):
         print("--- ch%s attempt %d/%d ---" % (ch, attempt, MAX_ATTEMPTS), flush=True)
         # NOTE: Do not delete existing chapters - validate existing content
-        writer = write_chapter(ch, settings.project_name)
+        writer = write_chapter(ch, settings.project_name, force_rewrite=(attempt > 1))
         r = subprocess.run(
             [sys.executable, "-m", "scripts.canon_check", str(ch), writer],
             capture_output=True,
