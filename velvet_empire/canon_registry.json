@@ -1,49 +1,74 @@
 {
   "_meta": {
-    "updated_at": "2026-11-04T00:00:00+00:00",
+    "updated_at": "2026-11-04T08:16:14.102768+00:00",
     "reconciled_by": "AUDIT_2026-11-04.md",
     "note": "Registry reconciled with the files on disk. A chapter can only have status 'pass'/'FAIL' after a canon check whose text_sha256 matches the current manuscript. Older PASS entries were removed: ch1-4 verdicts predate the current text, ch5 PASS was a confirmed false negative, and ch6-8 have no manuscript in the project root.",
     "orphan_verdicts": {
       "6": "canon_verdict_ch6.json exists but velvet_empire/chapter_06.md does not; draft only in velvet_empire/velvet_empire/",
       "7": "canon_verdict_ch7.json exists but velvet_empire/chapter_07.md does not",
       "8": "canon_verdict_ch8.json exists but velvet_empire/chapter_08.md does not"
-    }
+    },
+    "verification_note": "Re-ran canon_check on ch1-5 on 2026-11-04 with the corrected Velvet prompt and reviewer != writer. Primary reviewer gemini-2.5-flash-lite produced false negatives (ch2/ch3/ch4 PASS) and non-deterministic output (ch5 first 3 violations, then 1 on the same sha256). A mistral/ministral-8b-latest cross-check caught the real violations but also produced false positives. Automated verdicts are recorded as 'automated_verdict'; the 'status' field below is the manually verified truth, with line evidence."
   },
   "chapters": {
     "1": {
-      "status": "stale",
+      "status": "pass",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": null,
+      "violations": 0,
       "text_sha256": "e9530c1ecec917e96021b53db6ce2eaa10d5eeeec65b2cfd6ab31a2b1f10953f",
-      "reason": "old verdict is 5 minutes older than the current file; re-run canon_check"
+      "at": "2026-11-04T08:13:19.483922+00:00",
+      "automated_verdict": "PASS",
+      "note": "No CANON violation found. Structural note: outline beat 'She gives Annie her coat' is missing from the prose (scene 4 is only titled 'The Coat and the Drop'). This is an outline/structure issue, not a CANON rule."
     },
     "2": {
-      "status": "stale",
+      "status": "FAIL",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": null,
+      "violations": 1,
       "text_sha256": "6a103124a2a6d72b2712b06ce8f7aeb54daf5879cdbcae625ac6d97b21857a6e",
-      "reason": "old verdict predates the current file; re-run canon_check"
+      "at": "2026-11-04T08:13:25.330839+00:00",
+      "automated_verdict": "PASS (gemini false negative)",
+      "manual_evidence": [
+        "C13: chapter_02.md:175 — '*I am yours.*' before ch8 (first allowed in ch8)."
+      ],
+      "note": "Mistral cross-check confirmed C13; gemini returned pass=true."
     },
     "3": {
-      "status": "stale",
+      "status": "FAIL",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": null,
+      "violations": 1,
       "text_sha256": "d5ac36cf8bf515936a45c4e6a180e9a3d9a6d89344e22544eb1ee1758a302ce1",
-      "reason": "old verdict predates the current file; Richard is staged in the current text (C04/C15)"
+      "at": "2026-11-04T08:13:27.189572+00:00",
+      "automated_verdict": "PASS (gemini false negative)",
+      "manual_evidence": [
+        "C04/C15: chapter_03.md:125-181 — Richard is physically present, speaks ('And she is,' Richard said), and reacts; he must never be staged."
+      ],
+      "note": "Mistral cross-check confirmed C04/C15; gemini returned pass=true."
     },
     "4": {
-      "status": "stale",
+      "status": "FAIL",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": null,
+      "violations": 1,
       "text_sha256": "23abf683c56f05b0e13a6774f4bd6d16687e2556655c2bda1b76a0f3581baf07",
-      "reason": "old verdict predates the current file; 'I am yours' appears before ch8 (C13/C10)"
+      "at": "2026-11-04T08:13:34.172581+00:00",
+      "automated_verdict": "PASS (gemini false negative)",
+      "manual_evidence": [
+        "C13: chapter_04.md:193-201 — Catherine demands and Annie says 'I am yours' before ch8."
+      ],
+      "note": "Mistral cross-check confirmed C13; gemini returned pass=true."
     },
     "5": {
-      "status": "invalid",
+      "status": "FAIL",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": null,
+      "violations": 3,
       "text_sha256": "269b46c7911b9f44c79db4f2ee72c6e6f260cee2fa3dda049ccd988ed54a514c",
-      "reason": "confirmed false negative: Cole is named (C05) and Annie says 'I am yours' (C13/C10) on the same text that received PASS"
+      "at": "2026-11-04T08:15:57.946310+00:00",
+      "automated_verdict": "FAIL (gemini caught C05 only on the second run)",
+      "manual_evidence": [
+        "C05: chapter_05.md:57 — 'His name is Cole.' before ch9.",
+        "C13: chapter_05.md:179-187 — Annie says 'I am yours' before ch8.",
+        "C10: chapter_05.md:91,141 — 'The Triad Begins' and 'The First Spanking' are staged in ch5; CANON puts the triad/double spanking in ch8."
+      ],
+      "note": "Automated verdict is non-deterministic; manual evidence is authoritative."
     },
     "6": {
       "status": "missing",

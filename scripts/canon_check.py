@@ -161,7 +161,8 @@ def reviewer_order(writer=""):
 def is_hedge(why):
     """True only for explicit non-findings, never for a real violation."""
     return bool(re.search(
-        r'\b(no violation|not a violation|does not violate|no issue|is correct|'
+        r'\b(no violation|not a violation|does not violate|contains? no violation|'
+        r'does not contain (a )?violation|no issue|is correct|'
         r'no contradiction|allowed|permitted|as required|as expected)\b',
         why, re.I))
 

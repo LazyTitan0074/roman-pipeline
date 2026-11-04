@@ -1,8 +1,16 @@
 {
   "chapter": 5,
-  "writer": "unknown",
+  "writer": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "reviewer": "gemini-2.5-flash-lite",
-  "pass": true,
-  "violations": [],
-  "at": "2026-11-03T11:08:54.536018+00:00"
+  "pass": false,
+  "violations": [
+    {
+      "fact": "C05",
+      "quote": "Cole, she said, without turning around. His name is Cole.",
+      "why": "Cole appears and is named ONLY from Chapter 9 onward."
+    }
+  ],
+  "text_sha256": "269b46c7911b9f44c79db4f2ee72c6e6f260cee2fa3dda049ccd988ed54a514c",
+  "text_words": 1919,
+  "at": "2026-11-04T08:15:57.946310+00:00"
 }
