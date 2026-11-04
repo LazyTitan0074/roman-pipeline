@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated_at": "2026-11-04T08:49:47.083293+00:00",
+    "updated_at": "2026-11-04T08:55:49.486430+00:00",
     "reconciled_by": "AUDIT_2026-11-04.md",
     "note": "Registry reconciled with the files on disk. A chapter can only have status 'pass'/'FAIL' after a canon check whose text_sha256 matches the current manuscript. Older PASS entries were removed: ch1-4 verdicts predate the current text, ch5 PASS was a confirmed false negative, and ch6-8 have no manuscript in the project root.",
     "orphan_verdicts": {
@@ -15,7 +15,8 @@
     "chapter_1_note": "ch1 fully rewritten: the previous text was corrupt (Anna, Ms. Estia, broken dialogue), not merely missing the coat beat. New text keeps the canonical beats: thugs corner Annie; Catherine saves her personally, no weapons; the coat; the little-pup line; Annie is hooked on the authority. The name 'Catherine' is only used after Annie learns it in the car. Automated PASS (gemini-2.5-flash-lite); mistral/ministral-8b-latest cross-check returned 0 violations.",
     "reviewer_policy": "Automated reviewer is advisory; manual verification is mandatory.",
     "chapter_2_note": "ch2 setting repaired after the ch1 rewrite: the chapter now runs dorm (morning) -> campus (noon) -> penthouse study (night), instead of mixing a house with a driveway, a hallway, and 'Come home'. References to ch1 were aligned (the alley, 'You are not going anywhere', 'That is a promise', the coat put on her shoulders). Annie no longer answers 'Yes' to 'You are mine'; she stays silent and swallows the words, so C13 is unambiguous. Automated PASS; Mistral cross-check produced only false positives (its own text says 'no violation' while still counting the item).",
-    "chapter_8_note": "ch8 written from BEAT_SHEET.md and outline.md (Version A): The Setup, Elena's Discipline, Annie's Discipline, The Triad. Elena is corrected first for getting drunk and endangering herself; Annie second for letting the kiss happen and not stopping it. The safeword 'Red' and an explicit open door come before any discipline, so the scene is consensual. Annie says 'I am yours' for the first time only after her correction. No Cole, no Richard, no literal 'I love you'. Automated PASS; Mistral cross-check returned 0 violations."
+    "chapter_8_note": "ch8 written from BEAT_SHEET.md and outline.md (Version A): The Setup, Elena's Discipline, Annie's Discipline, The Triad. Elena is corrected first for getting drunk and endangering herself; Annie second for letting the kiss happen and not stopping it. The safeword 'Red' and an explicit open door come before any discipline, so the scene is consensual. Annie says 'I am yours' for the first time only after her correction. No Cole, no Richard, no literal 'I love you'. Automated PASS; Mistral cross-check returned 0 violations.",
+    "chapter_9_note": "ch9 written from BEAT_SHEET.md and outline.md: Cole Arrives, The Threat, The Correction, The New Order. Cole is named for the first time, with no earlier appearance in ch1-ch8. He threatens Catherine with an FBI file, is defeated by being put over her knee, and is sent away; no weapons, no goons. Annie and Elena watch, and Catherine explains afterward. Automated PASS; mistral/ministral-8b-latest cross-check returned 0 violations."
   },
   "chapters": {
     "1": {
@@ -169,9 +170,26 @@
       "note": "Automated PASS confirmed by manual verification."
     },
     "9": {
-      "status": "not_started",
-      "reviewer": null,
-      "violations": null
+      "status": "pass",
+      "reviewer": "groq/gpt-oss-120b",
+      "violations": 0,
+      "text_sha256": "c1b0fcd339fe5b8f44a05833763257aeed88e985dc360f27fd34beb104afa8d9",
+      "at": "2026-11-04T08:55:22.455890+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:55:49.486430+00:00",
+      "manual_evidence": [
+        "C05: Cole appears and is named for the first time; grep across ch1-ch8 returned no mention.",
+        "C05: Cole is a high-ranking FBI agent, Catherine's former submissive; he breaks instantly under her discipline.",
+        "C11: no weapons and no goons; Catherine defeats him with psychological dominance and discipline only. The badge and the folder are paper, not force.",
+        "C12: Catherine never raises her voice; the text states 'Her voice did not rise.'",
+        "C14: no 'I love you'; C04/C15: Richard neither staged nor named.",
+        "C13: Annie does not declare ownership; 'I am yours' remains ch8-only so far.",
+        "Continuity: follows ch8's triad and first night; 'the day before' anchors ch8's correction; the 'empire is paper' speech answers ch6's 'signature on a piece of paper'.",
+        "Folder logic: Cole leaves the folder on the desk; Catherine burns it in Scene 4. No second, unexplained copy.",
+        "Structure: 4 scene headings; 2937 words; ends on the empire/woman image."
+      ],
+      "mistral_cross_check": "0 violations",
+      "note": "Automated PASS (groq/gpt-oss-120b, reviewer != writer) confirmed by manual verification."
     },
     "10": {
       "status": "not_started",
