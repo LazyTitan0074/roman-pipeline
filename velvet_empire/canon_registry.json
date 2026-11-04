@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated_at": "2026-11-04T08:27:36.308720+00:00",
+    "updated_at": "2026-11-04T08:31:03.843011+00:00",
     "reconciled_by": "AUDIT_2026-11-04.md",
     "note": "Registry reconciled with the files on disk. A chapter can only have status 'pass'/'FAIL' after a canon check whose text_sha256 matches the current manuscript. Older PASS entries were removed: ch1-4 verdicts predate the current text, ch5 PASS was a confirmed false negative, and ch6-8 have no manuscript in the project root.",
     "orphan_verdicts": {
@@ -10,7 +10,8 @@
     },
     "verification_note": "Re-ran canon_check on ch1-5 on 2026-11-04 with the corrected Velvet prompt and reviewer != writer. Primary reviewer gemini-2.5-flash-lite produced false negatives (ch2/ch3/ch4 PASS) and non-deterministic output (ch5 first 3 violations, then 1 on the same sha256). A mistral/ministral-8b-latest cross-check caught the real violations but also produced false positives. Automated verdicts are recorded as 'automated_verdict'; the 'status' field below is the manually verified truth, with line evidence.",
     "chapter_fix_note": "ch2-ch4 received surgical fixes; ch5 was rewritten to outline.md. Re-ran canon_check with the real writer (openrouter/nvidia/nemotron-3-ultra-550b-a55b:free) so reviewer != writer: ch2-ch5 PASS. Because the primary reviewer is unreliable, every PASS was manually verified and cross-checked with mistral/ministral-8b-latest. The Mistral run produced only false positives (Catherine's 'You are mine' is allowed in ch2/ch4; Richard is discussed but never staged in ch3).",
-    "chapter_6_note": "ch6 written to outline.md and BEAT_SHEET.md. Automated PASS (groq/gpt-oss-120b). Manual verification and mistral/ministral-8b-latest cross-check found only false positives: 'I want you to keep me' is the required admission, not the banned 'I am yours'; 'Mommy' is allowed from ch4; 'That's not the same as love' is a negation, not 'I love you'; Richard is discussed, never staged."
+    "chapter_6_note": "ch6 written to outline.md and BEAT_SHEET.md. Automated PASS (groq/gpt-oss-120b). Manual verification and mistral/ministral-8b-latest cross-check found only false positives: 'I want you to keep me' is the required admission, not the banned 'I am yours'; 'Mommy' is allowed from ch4; 'That's not the same as love' is a negation, not 'I love you'; Richard is discussed, never staged.",
+    "chapter_7_note": "ch7 written to outline.md and BEAT_SHEET.md. Automated PASS (gemini-2.5-flash-lite). Manual verification and mistral/ministral-8b-latest cross-check found only non-findings: security is present for protection and never used to control or intimidate; Richard is not staged; no 'I am yours'; 'love' appears only in questions, never as 'I love you'; Catherine never raises her voice."
   },
   "chapters": {
     "1": {
@@ -111,10 +112,23 @@
       "note": "Automated PASS confirmed by manual verification; Mistral only produced false positives."
     },
     "7": {
-      "status": "missing",
-      "reviewer": null,
-      "violations": null,
-      "reason": "no chapter_07.md in project root"
+      "status": "pass",
+      "reviewer": "gemini-2.5-flash-lite",
+      "violations": 0,
+      "text_sha256": "99eec9c1abe991c50bbdd678a76e845e190934909df7ca8a723458779af69d64",
+      "at": "2026-11-04T08:30:55.614703+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:31:03.843011+00:00",
+      "manual_evidence": [
+        "C03/C10 setup: Elena gets drunk, confesses her confused feelings, and kisses Annie.",
+        "C10: Catherine's security observes; Catherine arrives and takes both home; no double spanking yet.",
+        "C11: security is present for protection only; it observes and opens doors, never controls, threatens, or intimidates.",
+        "C12: Catherine stays calm and never raises her voice ('Step back.' / 'Fix your lipstick.').",
+        "C13: no 'I am yours'; C14: no 'I love you'; C05: no Cole; C04: no Richard.",
+        "Structure: 4 scene headings; 2145 words; chapter ends on 'unbearable tension' and a complete sentence."
+      ],
+      "mistral_cross_check": "no real violations (all items were explicit non-findings)",
+      "note": "Automated PASS confirmed by manual verification; Mistral only produced non-findings."
     },
     "8": {
       "status": "missing",
