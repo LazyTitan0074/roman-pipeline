@@ -1,0 +1,36 @@
+{
+  "chapter": 8,
+  "pass": true,
+  "scenes": {
+    "found": 4,
+    "expected": 4,
+    "pass": true
+  },
+  "words": {
+    "count": 2552,
+    "expected": 2000,
+    "tolerance": 1000,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "annie",
+      "catherine",
+      "elena"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": "Confession of the triad—night together.",
+    "hits": [
+      "confession",
+      "triad",
+      "night",
+      "together"
+    ],
+    "pass": true
+  },
+  "text_sha256": "d3db9530605ff897dedaf39f1589c55d832a4d1370a8fc44046160bb79e5e2c2",
+  "at": "2026-11-04T08:48:41.519163+00:00"
+}

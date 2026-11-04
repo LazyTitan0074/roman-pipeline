@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated_at": "2026-11-04T08:45:30.463458+00:00",
+    "updated_at": "2026-11-04T08:49:47.083293+00:00",
     "reconciled_by": "AUDIT_2026-11-04.md",
     "note": "Registry reconciled with the files on disk. A chapter can only have status 'pass'/'FAIL' after a canon check whose text_sha256 matches the current manuscript. Older PASS entries were removed: ch1-4 verdicts predate the current text, ch5 PASS was a confirmed false negative, and ch6-8 have no manuscript in the project root.",
     "orphan_verdicts": {
@@ -14,7 +14,8 @@
     "chapter_7_note": "ch7 written to outline.md and BEAT_SHEET.md. Automated PASS (gemini-2.5-flash-lite). Manual verification and mistral/ministral-8b-latest cross-check found only non-findings: security is present for protection and never used to control or intimidate; Richard is not staged; no 'I am yours'; 'love' appears only in questions, never as 'I love you'; Catherine never raises her voice.",
     "chapter_1_note": "ch1 fully rewritten: the previous text was corrupt (Anna, Ms. Estia, broken dialogue), not merely missing the coat beat. New text keeps the canonical beats: thugs corner Annie; Catherine saves her personally, no weapons; the coat; the little-pup line; Annie is hooked on the authority. The name 'Catherine' is only used after Annie learns it in the car. Automated PASS (gemini-2.5-flash-lite); mistral/ministral-8b-latest cross-check returned 0 violations.",
     "reviewer_policy": "Automated reviewer is advisory; manual verification is mandatory.",
-    "chapter_2_note": "ch2 setting repaired after the ch1 rewrite: the chapter now runs dorm (morning) -> campus (noon) -> penthouse study (night), instead of mixing a house with a driveway, a hallway, and 'Come home'. References to ch1 were aligned (the alley, 'You are not going anywhere', 'That is a promise', the coat put on her shoulders). Annie no longer answers 'Yes' to 'You are mine'; she stays silent and swallows the words, so C13 is unambiguous. Automated PASS; Mistral cross-check produced only false positives (its own text says 'no violation' while still counting the item)."
+    "chapter_2_note": "ch2 setting repaired after the ch1 rewrite: the chapter now runs dorm (morning) -> campus (noon) -> penthouse study (night), instead of mixing a house with a driveway, a hallway, and 'Come home'. References to ch1 were aligned (the alley, 'You are not going anywhere', 'That is a promise', the coat put on her shoulders). Annie no longer answers 'Yes' to 'You are mine'; she stays silent and swallows the words, so C13 is unambiguous. Automated PASS; Mistral cross-check produced only false positives (its own text says 'no violation' while still counting the item).",
+    "chapter_8_note": "ch8 written from BEAT_SHEET.md and outline.md (Version A): The Setup, Elena's Discipline, Annie's Discipline, The Triad. Elena is corrected first for getting drunk and endangering herself; Annie second for letting the kiss happen and not stopping it. The safeword 'Red' and an explicit open door come before any discipline, so the scene is consensual. Annie says 'I am yours' for the first time only after her correction. No Cole, no Richard, no literal 'I love you'. Automated PASS; Mistral cross-check returned 0 violations."
   },
   "chapters": {
     "1": {
@@ -147,10 +148,25 @@
       "note": "Automated PASS confirmed by manual verification; Mistral only produced non-findings."
     },
     "8": {
-      "status": "missing",
-      "reviewer": null,
-      "violations": null,
-      "reason": "no chapter_08.md in project root"
+      "status": "pass",
+      "reviewer": "gemini-2.5-flash-lite",
+      "violations": 0,
+      "text_sha256": "d3db9530605ff897dedaf39f1589c55d832a4d1370a8fc44046160bb79e5e2c2",
+      "at": "2026-11-04T08:48:42.969764+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:49:47.083293+00:00",
+      "manual_evidence": [
+        "C10: Elena is corrected first (drunkenness, endangering herself), Annie second (letting the kiss happen and not stopping it); the triad commitment follows.",
+        "C13: Annie says 'I am yours' for the first time only after Catherine's correction; no earlier occurrence in ch1-ch7.",
+        "C14: no literal 'I love you'; C05: no Cole; C04/C15: Richard neither staged nor named.",
+        "C11: no weapons or goons used to solve anything; the only security reference is the guard from ch7, still passive.",
+        "C12: Catherine never raises her voice.",
+        "Consent: Catherine names the safeword 'Red' and offers both girls the open door before starting; both choose to stay.",
+        "Continuity: follows ch7's balcony kiss and green dress; the coat, the alley and 'You have had it since the alley' callback to ch1.",
+        "Structure: 4 scene headings; 2552 words; ends on the triad declaration and the first night together, non-graphic."
+      ],
+      "mistral_cross_check": "0 violations",
+      "note": "Automated PASS confirmed by manual verification."
     },
     "9": {
       "status": "not_started",
