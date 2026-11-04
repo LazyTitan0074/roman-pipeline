@@ -126,7 +126,7 @@ Annie stepped forward. The door closed behind her. The silence rushed in to fill
 
 Annie didn't move. She stood there, breathing in the cold air, waiting for the next word.
 
-*You are acting like a child who wants a mommy,* Catherine said.
+*You are acting like a child who wants to be held,* Catherine said.
 
 Annie's chest tightened. The air was cold and the world was big and indifferent. *I'm not a child.*
 
@@ -172,9 +172,9 @@ When Catherine pulled back, Annie was breathing hard. Her lips tingled. Her hand
 
 *Say it.*
 
-*I am yours.*
+Annie's throat tightened. She wanted to. The words were there, ready, and she swallowed them, because saying them would make it true, and true was a door she could not close again.
 
-*Good.*
+Catherine watched her for a long moment. *Not yet,* she said. *But soon.*
 
 Catherine turned and walked to the door. She did not look back. She did not wait for Annie to follow. She simply opened it and stepped through, leaving Annie standing in the dark, her mouth still burning, her heart still racing, her body still trembling with the truth of what had just happened.
 
@@ -188,6 +188,6 @@ The words were simple, but they carried weight. Catherine didn't ask if she coul
 
 Annie turned away from the window and walked to the coat rack. The coat was heavy, shoulders wide, sleeves hanging past her hands. She ran a hand over the collar. Fabric soft, cut sharp. It had been a gift, but it didn't feel like love. It felt like a leash, and she knew it.
 
-She picked it up. She hung it carefully. She aligned the shoulders. She smoothed the collar. She did
+She picked it up. She hung it carefully. She aligned the shoulders. She smoothed the collar. She did it the way Catherine had taught her: without being asked, without being seen. When she was done, she stepped back and looked at the coat. It hung straight and still, and she felt, for the first time, that she had done something right.
 
 *End of Chapter*

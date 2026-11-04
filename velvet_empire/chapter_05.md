@@ -6,196 +6,294 @@
 
 ---
 
-### Scene 1 — Elena's Secret
+### Scene 1 — The Double Life
 
-The penthouse was quiet when Annie came down for breakfast. Catherine was already at the table, reading a report, a cup of black coffee steaming beside her. She did not look up when Annie entered. She did not need to. She knew Annie was there before Annie said a word.
+The coffee shop was loud in the way mornings are loud: cups stacked, steam hissing, a barista calling names that belonged to no one. Annie sat by the window with her back to the wall, her phone face-down on the table, her hands wrapped around a cup she had not touched.
 
-*Sit,* Catherine said.
+Elena sat across from her, talking with her hands. She had been talking for twenty minutes. Annie had heard maybe half of it.
 
-Annie sat. She ate the toast Catherine had left for her. She drank the coffee. She did not speak. She waited. Catherine always made Annie wait before she asked the question that mattered.
+*—and then she said I should be grateful, as if gratitude were a room I could live in,* Elena said. *As if I hadn't been grateful every day of my life.*
 
-The door opened behind her. Annie turned.
+Annie nodded. Her phone buzzed. She turned it over, just enough to read the message.
 
-Elena stood in the doorway, wearing a silk dress the color of ash, her hair pulled back, her eyes fixed on the floor. She looked like she had not slept. She looked like she had been crying.
+*Where are you?*
 
-*Elena,* Catherine said. Her voice did not change. *You're early.*
+She typed under the table. *Coffee. With Elena.*
 
-*Elena,* Catherine said, after a long moment. *You have something to tell Annie.*
+*Which Elena.*
 
-Elena's head snapped up. Her eyes were wet. *What?*
+Annie's mouth twitched. *You know which Elena.*
 
-*You do,* Catherine said. *You have been carrying it for three days. It is making you clumsy. It is making you loud. It is making you miss the things I teach you because you are too busy thinking about the girl across the table.*
+There was a pause. Then: *Nine. Home.*
 
-Annie's heart kicked. She looked at Elena, at her face, at the way her hands were shaking around the empty glass. She knew that look. She had worn it herself.
+She set the phone down. Elena had stopped talking.
 
-*Elena,* Annie said.
+*That's her,* Elena said. It was not a question.
 
-Elena looked at her then. The words came out in a rush, broken and desperate. *I have a crush on you. I have had it for months. I think about you when I wake up. I think about you when I go to sleep. I think about you when she corrects me. I think about you when she looks at me like I'm furniture. I think about you when—*
+*That's who?*
 
-She stopped. She was crying now, silent, shaking, her shoulders hunched forward like she was trying to protect herself from a blow that had already landed.
+*You know who.* Elena stirred her coffee, slow and deliberate. *You smile at your phone now. You never used to smile at your phone.*
 
-Catherine did not move. She did not speak. She simply watched, her eyes on Elena's face, her expression unchanged.
+*I smile at a lot of things.*
 
-*I know,* Annie said.
+*No,* Elena said. *You don't.*
 
-Elena's head came up. *You know?*
+The window was fogged at the edges. Outside, students moved in packs, coats pulled tight, heads down against the wind. Annie watched them and felt, for a moment, like she was watching from the wrong side of the glass.
 
-*I know,* Annie repeated. *I see it. I feel it. I'm not blind.*
+*I'm glad you came,* Elena said. *I've been alone at the estate. She's been—* She stopped. *She's been busy.*
 
-*And you're not—* Elena's voice cracked. *You're not repulsed?*
+*She's always busy.*
 
-*No,* Annie said. *I'm not repulsed.*
+*Not with you.*
 
-*Good,* Catherine said. The word was quiet. Final. *Because the three of us are going to learn something today. And you are all going to learn it together.*
+Annie looked at her. Elena's eyes were wide and honest and a little too bright. She reached across the table and put her hand over Annie's. Her fingers were warm. Annie did not pull away. She should have. She knew she should have. But the touch was simple, and it was kind, and kindness was a thing she had learned to hold onto.
 
----
+*Elena,* she said.
 
-### Scene 2 — Catherine's Past
+*I know,* Elena said. *I know.* She took her hand back. *I just wanted to say it out loud. Just once.*
 
-Catherine walked to the window. She stood there for a long time, her back to the room, her hands behind her back, watching the city wake up below them. The light was gray and thin, the kind of November morning that made the glass towers look like bones.
+The phone buzzed again. *Nine,* Catherine had written. Nothing else.
 
-*Cole,* she said, without turning around. *His name is Cole.*
+Annie looked at the clock above the counter. It was four in the afternoon. Nine was a long way away, and she already felt the weight of it, the way you feel the weight of a door before it closes.
 
-Annie's pulse kicked. She had heard the name before, in fragments, in the way Catherine's voice changed when she spoke of the past.
+*What happens at nine?* Elena asked.
 
-*Who is he?* Annie asked.
+*Nothing,* Annie said. *I have to be home.*
 
-*He was mine,* Catherine said. *Before you. Before Elena. Before all of this.*
+*Home.* Elena said the word like it was foreign. *You mean the penthouse.*
 
-She turned then. Her face was the same—clinical, unreadable—but her eyes were different. Colder. Not angry. Just... distant. The way you look at a room you once lived in but no longer recognize.
+*Yes.*
 
-*He was an FBI agent,* Catherine said. *He infiltrated my organization five years ago. He got close. He learned things. He thought he could use what he knew to bring me down.*
+*You mean her.*
 
-*And?*
-
-*And he couldn't.* Catherine's mouth twitched, almost a smile. *He underestimated me. He underestimated what it means to be claimed. He thought he was playing a game. He didn't realize the game was playing him.*
-
-*What happened?*
-
-*I put him over my knee.* The words were flat. Matter-of-fact. As if she were describing the weather. *He broke. Not physically. He didn't cry. He didn't beg. He just... stopped. The fight went out of him. He realized that all his badges, all his training, all his power—it meant nothing. Not here. Not with me.*
-
-*And now?*
-
-*Now he's a high-ranking FBI agent,* Catherine said. *And he's obsessed with me. He tries to threaten my empire. He tries to intimidate my people. But he never makes a move. Because he knows. Deep down, he knows that if he ever crossed that line again, I would correct him just the same.*
-
-She walked back to the table. She sat down. She poured herself more coffee.
-
-*This is the cost of control,* she said. *You build something. You protect it. You make it yours. And the people who try to take it from you—they don't understand that you're not fighting for power. You're fighting for the right to keep what you've claimed.*
-
-*Is that why you don't use guns?* Annie asked. *Because you know it's not about the weapon?*
-
-*Exactly.* Catherine's eyes met Annie's. *Guns are for people who are afraid they might lose. I don't lose.*
+Annie did not answer. She drank her coffee. It had gone cold.
 
 ---
 
-### Scene 3 — The Triad Begins
+### Scene 2 — The Curfew
 
-The night was cold. The penthouse was warmer. Catherine had gone to her study at nine, as she always did, leaving Annie and Elena alone in the living room. The fire was burning. The wine was open. The city was spread out below them, a tapestry of light and shadow.
+The penthouse was quiet when Annie came back. The fire was low. Catherine sat at the long table with a laptop open and a glass of water beside it, her hair down, her sleeves rolled. She did not look up when Annie came in. She did not have to.
 
-Elena drank. She drank fast, like she was trying to outrun something. Annie watched her, her own glass untouched, her own hands steady. She knew what Elena was doing. She knew why.
+*You're early,* Catherine said.
 
-*He's not coming back tonight,* Elena said, after her third glass. Her voice was thicker now, looser, the words sliding out like they had been waiting for permission to leave.
+*I'm on time.*
 
-*Who?* Annie asked.
+*Early is not the same as on time.* Catherine closed the laptop. *Sit.*
 
-*Catherine.* Elena laughed, but it was brittle. *She's in there. Working. Planning. Being the Supreme Mother of whatever the hell this is. She doesn't come out until she's done.*
+Annie sat. The chair was the same leather chair as before, the same cool weight against her back.
 
-*And you wait for her.*
+*Nine,* Catherine said. *Every night. Not eight fifty-nine. Not nine fifteen. Nine.*
 
-*I always wait for her.* Elena's eyes found Annie's. The glass was empty in her hand. She set it down on the table, her fingers curling around the stem like she was holding onto something she was afraid to lose. *I wait for her to notice me. I wait for her to tell me I did good. I wait for her to look at me the way she looks at you.*
+*I know.*
 
-Annie said nothing. She felt the heat of the fire on her face, the weight of Elena's gaze, the city breathing outside the windows.
+*You know, and yet you were early.*
 
-*I have a crush on you,* Elena said again, softer now. *I know you know. I know you don't care. But I needed to say it. Because if I don't say it, I'll explode.*
+*I thought that would be better.*
 
-She stood up. She was unsteady on her feet, but not drunk—not yet. Just... loose. Untethered. The kind of loose that happens when you've been holding your breath for twenty-one years and someone finally gives you permission to exhale.
+*It is not better,* Catherine said. *Better is not what I asked for. I asked for nine.*
 
-She stepped closer. Annie did not move. She watched Elena's face, her eyes, the way her hands were shaking at her sides.
+Annie's jaw tightened. *That doesn't make any sense.*
 
-*Can I?* Elena asked.
+*It makes perfect sense.* Catherine folded her hands on the table. *You are testing me. You have been testing me since the alley. You test me by skipping class. You test me by staying on the bench. You test me by coming home early. Every test is the same question: will she hold the line?*
 
-*Can you what?*
+*And if you don't?*
 
-*Kiss you.*
+*Then I am not worth following.* Catherine's voice did not change. *So I will hold the line. Nine. Every night.*
 
-Annie looked at her for a long moment. Then she nodded.
+Annie looked at the fire, at the way the flames bent and straightened and bent again. *Elena wants me to stay tonight. There's a study thing at the dorm. It starts at eight.*
 
-Elena leaned in. Her lips were soft, warm, tasting of wine and fear and something else—desperation, maybe, or the first breath of a woman who had never been allowed to choose. The kiss was brief. It was clumsy. It was real.
+*Then you will leave at eight forty-five.*
 
-When Elena pulled back, her eyes were wet. *Thank you,* she whispered.
+*It might run late.*
 
-Then the door opened.
+*Then you will leave at eight forty-five,* Catherine said again. *You will not stay for the end. You will not wait for the good part. You will come home.*
 
-Catherine stood in the doorway, her coat still on, her eyes fixed on the two of them. She did not speak. She did not move. She simply watched, her expression unchanged, as if she had been standing there for a long time, as if she had known this would happen before either of them did.
+*What if I don't?*
 
-*Elena,* Catherine said. Her voice was low. Quiet. *You endangered yourself. You endangered her. You broke the first rule.*
+Catherine was silent for a moment. The fire popped. *Then you will learn what late costs.*
 
-Elena flinched. She stepped back, her hands coming up like she was trying to protect herself from a blow.
+*That's not an answer.*
 
-*I—* she started.
+*It is the only answer you get.*
 
-*Don't,* Catherine said. *Don't explain. Don't lie. Come here.*
+Annie stood up. Her chair scraped the floor. *You can't just—*
 
----
+*I can,* Catherine said. *And I will. You asked for this. You asked for structure. This is what structure feels like when it is not a fantasy.*
 
-### Scene 4 — The First Spanking
+Annie's face burned. She wanted to say something sharp. She wanted to slam the door. She wanted to prove that she could not be held. Instead she stood there, her hands shaking, and said nothing.
 
-The study was dark. The chair was in the center of the room, beneath the overhead light, its seat smooth and unyielding. Catherine stood beside it, her hands folded in her lap, her eyes on Elena's face.
+*Nine,* Catherine said. *Now go. You'll be late for Elena.*
 
-*Elena first,* Catherine said. *Because you initiated. Because you endangered yourself. Because you should know better.*
+Annie turned and walked to the elevator. She did not look back. She could feel Catherine's eyes on her the whole way, calm and exact, the way they had been in the alley, in the car, at the dinner table.
 
-Elena's face was pale. Her hands were shaking. *Catherine, please—*
+The doors closed. The city fell away beneath her. She looked at her phone. It was six thirty.
 
-*Don't beg,* Catherine said. *You know begging doesn't work. You know I don't respond to it. Over my knee. Now.*
-
-Elena moved slowly. Hesitantly. She lowered herself across Catherine's lap, her face burning, her hands gripping the arms of the chair, her body rigid with shame and fear. Catherine's hand came down on her backside, once, sharp and stinging, the sound echoing in the quiet room.
-
-*You endangered yourself,* Catherine said, with each strike. *You drank too much. You kissed without permission. You broke the rules.*
-
-Elena's eyes burned. Her throat burned. She did not cry. She did not beg. She held her breath, her body rigid, until she could not hold it anymore, until a sob escaped her lips, until she was crying, quietly, silently, into the silence of the room.
-
-Catherine stopped. She rested her hand on Elena's back, gentle now. *Are you sorry?*
-
-*Yes,* Elena whispered.
-
-*Say it.*
-
-*I'm sorry.*
-
-*Good.* Catherine helped her up. Elena stood, her legs wobbly, her face wet, her body trembling. Catherine did not hug her. She simply looked at her, her eyes soft for the first time that night.
-
-*Now Annie. Because you let it happen. Because you didn't tell her to stop. Because you are mine, and you should have known better.*
-
-Annie moved without hesitation. She lowered herself across Catherine's lap, her face burning, her hands gripping the chair, her body already trembling with anticipation. Catherine's hand came down, measured, deliberate, each strike a word in a language Annie was learning to understand.
-
-*You let her kiss you,* Catherine said. *You didn't tell her to stop. You didn't come to me. You let her break the rules.*
-
-*I'm sorry,* Annie whispered.
-
-*Say it.*
-
-*I'm sorry.*
-
-*Good.* Catherine stopped. She rested her hand on Annie's back, gentle now, warm. *Now say "I am yours."*
-
-Annie's throat tightened. She thought about the claim, the kiss, the structure she had been starving for. She thought about the safety of it, the certainty of it.
-
-*I am yours,* Annie said.
-
-*Again.*
-
-*I am yours.*
-
-*Good.* Catherine helped her up. She stood, her legs wobbly, her face wet, her body exhausted. Catherine looked at both of them, her eyes moving from Elena's face to Annie's, her expression unreadable.
-
-*The three of us are now bound,* Catherine said. *Not by law. Not by contract. By correction. You will obey my rules. You will respect each other. And you will never again break the trust I have placed in you. Do you understand?*
-
-*Yes,* Annie said.
-
-*Yes,* Elena whispered.
-
-*Good.* Catherine walked to the door. She opened it. She looked back at them, her eyes soft for the first time that night. *Come. Sit with me. We have much to discuss.*
+She had two and a half hours.
 
 ---
 
-*End of Chapter 5*
+### Scene 3 — The Breach
+
+The dorm room was small and hot and smelled like cheap candles. Elena had pushed the beds together and covered them with a blanket, and three other girls from her floor were sitting on the floor with textbooks open and wine in paper cups. The music was low. Someone had drawn the curtains. It felt like a secret.
+
+Annie sat on the edge of the bed, her phone in her pocket, her eyes on the clock on the nightstand.
+
+Eight fifteen.
+
+*You're not listening,* Elena said.
+
+*I'm listening.*
+
+*You're looking at the clock.*
+
+*I'm listening to the clock.*
+
+Elena laughed. She was already a little drunk. Her cheeks were pink, and her hair had come loose from its clip, and she kept leaning into Annie's shoulder like she had forgotten how to sit up straight.
+
+*I'm glad you're here,* Elena said. *I mean it. I know I said it this morning, but I mean it.*
+
+*I know.*
+
+*Do you?* Elena looked at her. *Sometimes I think you're the only thing in this house that's mine.*
+
+Annie's stomach tightened. *Elena.*
+
+*I know,* Elena said again. *I know. I'm not asking for anything. I'm just—* She stopped. She looked at Annie's mouth, then away. *I'm just glad.*
+
+Nine o'clock came and went.
+
+Annie's phone buzzed in her pocket. She did not take it out.
+
+At nine fifteen, it buzzed again. At nine thirty, again. At nine forty-five, it rang once and stopped.
+
+*You should get that,* Elena said.
+
+*I know.*
+
+*You're not going to.*
+
+*No.*
+
+Elena was quiet for a moment. *She's going to be angry.*
+
+*She doesn't get angry,* Annie said. *That's the problem.*
+
+*Then what does she get?*
+
+*Silent.*
+
+The word hung in the room. The other girls had stopped talking. The music had stopped. The clock on the nightstand clicked over to ten.
+
+Annie's phone buzzed one more time. She took it out.
+
+*I know where you are.*
+
+She stared at the screen until it went dark.
+
+*Annie,* Elena said. *Go home.*
+
+*No.*
+
+*Why not?*
+
+*Because I want to see what she does.*
+
+Elena looked at her for a long time. Then she reached out and took Annie's hand. Her fingers were warm and a little unsteady. *You're not doing this for you,* she said. *You're doing it for her.*
+
+Annie did not answer. She did not pull her hand away. She sat there, in the hot little room, with Elena's hand in hers and the clock ticking toward ten thirty, and she waited.
+
+At ten thirty-two, someone knocked on the door.
+
+The knock was calm. Three slow beats, evenly spaced. Not a fist. Not a demand. A fact.
+
+Elena's hand tightened. *She's here.*
+
+Annie stood up. Her legs felt strange, like they belonged to someone else. She walked to the door. She put her hand on the knob. She did not open it right away. She stood there, breathing, listening to the silence on the other side.
+
+Then she opened it.
+
+---
+
+### Scene 4 — Silent Fury
+
+Catherine stood in the hallway with her coat still on and her hands at her sides. She did not look angry. She did not look anything. Her face was the same face she wore in the car, in the alley, at the dinner table: calm, exact, absolute.
+
+She did not speak. She stepped past Annie into the room.
+
+The other girls scrambled. One of them said something. Catherine did not look at her. She looked at the beds pushed together, at the wine in the paper cups, at the clock on the nightstand, at Elena sitting on the edge of the bed with her hair loose and her cheeks pink.
+
+The silence filled the room like water.
+
+*Catherine,* Elena said. Her voice was small. *We were just—*
+
+Catherine held up one hand. Elena stopped.
+
+Catherine walked to the nightstand. She picked up the clock. She looked at it for a moment, then set it down again, exactly where it had been. She turned to Elena.
+
+*Go home,* she said.
+
+Elena looked at Annie. Annie did not move.
+
+*Now,* Catherine said. Not louder. Just once more.
+
+Elena stood. She gathered her things without looking at anyone. At the door, she stopped. *It was my idea,* she said. *She stayed because I asked her to.*
+
+Catherine did not turn. *It was not your idea. It was not your rule. Go home, Elena.*
+
+Elena went.
+
+The door closed. The room was smaller. The clock ticked.
+
+Catherine sat down in the chair by the desk. She did not take off her coat. She folded her hands in her lap and looked at Annie, and the look was worse than shouting, worse than a raised hand, worse than anything Annie had imagined.
+
+*Say something,* Annie said.
+
+Catherine did not.
+
+*Say something,* Annie said again. Her voice cracked. *Yell at me. Do something.*
+
+*No.*
+
+The word was quiet. It landed like a stone in still water.
+
+*Why?* Annie asked.
+
+*Because you want me to.* Catherine's eyes did not move. *You broke the rule to make me come. You made me come to see what I would do. If I shout, you get what you wanted. If I punish you now, you get what you wanted. So I will do nothing.*
+
+Annie's chest tightened. *That's cruel.*
+
+*No,* Catherine said. *That is the lesson.*
+
+She stood up. She walked to the door, her heels quiet on the thin carpet. She stopped with her hand on the knob and looked back.
+
+*You will be at the penthouse tomorrow at nine,* she said. *You will be on time. And then we will discuss what late costs.*
+
+*And tonight?*
+
+*Tonight you will sit with it.*
+
+*With what?*
+
+*With the silence,* Catherine said. *You wanted to see what I do. This is what I do. I leave you alone with the thing you did.*
+
+She opened the door.
+
+*Catherine.*
+
+Catherine stopped. She did not turn around.
+
+*I'm sorry,* Annie said.
+
+The silence stretched. The clock ticked. Outside, a car passed, its headlights sweeping across the curtains and gone.
+
+*I know,* Catherine said. *But sorry is not the same as corrected.*
+
+She left. The door clicked shut. Her footsteps faded down the hallway, then the stairs, then nothing.
+
+Annie stood in the middle of the room for a long time. Then she sat down on the floor, her back against the bed, her knees drawn up, and listened to the clock.
+
+Nine o'clock tomorrow. Not eight fifty-nine. Not nine fifteen.
+
+Nine.
+
+*End of Chapter*

@@ -10,13 +10,13 @@
 
 The elevator was glass, rising through the center of the building like a spine. Annie watched the city fall away beneath her, the streets shrinking, the lights blurring, the world becoming smaller and smaller until it was just a pattern of gold and black, like something Catherine had designed herself.
 
-Catherine stood beside her, not touching, not close, but present, her reflection superimposed over Annie's in the glass. She was wearing a black dress, her hair pulled back, her face the same clinical mask she had worn at the estate. She did not look at Annie. She looked at the city, as if it were a map she had already memorized, as if she could see every street, every building, every person moving in the dark.
+Catherine stood beside her, not touching, not close, but present, her reflection superimposed over Annie's in the glass. She was wearing a black dress, her hair pulled back, her face the same clinical mask she had worn at the estate. She did not look at Annie. She looked at the city as if she had already memorized it.
 
-The elevator stopped. The doors opened onto a penthouse that took up the entire top floor. The walls were glass, the ceiling high, the furniture minimal and dark. A fire was burning in the hearth. A table was set for two, candles lit, wine breathing. The city was spread out before them, a tapestry of light and shadow, and Annie felt small beneath it, like a point of light that could be extinguished at any moment.
+The elevator stopped. The doors opened onto a penthouse that took up the entire top floor. The walls were glass, the ceiling high, the furniture minimal and dark. A fire was burning in the hearth. A table was set for two, candles lit, wine breathing. The city spread out below, and Annie felt small beneath it.
 
 Catherine stepped out. She did not look back. She did not wait for Annie to follow. She simply walked toward the table, her heels clicking on the marble floor, her hands folded in her lap, her eyes fixed on the fire.
 
-Annie stepped out after her. The air was warm, thicker than the air downstairs, scented with wood smoke and something sharp, something clean, something that smelled like Catherine. She looked around the room—the dark walls, the soft furniture, the glass tables, the paintings that looked like they had been chosen for their silence rather than their beauty. It was not a home. It was a throne room. It was a command center. It was a place where decisions were made and lives were rearranged.
+Annie stepped out after her. The air was warm and scented with wood smoke and something clean that smelled like Catherine. The room was all dark walls, soft furniture, and paintings chosen for their silence. It was not a home. It was a command center.
 
 *Sit,* Catherine said.
 
@@ -34,7 +34,7 @@ Annie looked up. *I did?*
 
 *You always know.* Catherine's voice was calm, steady, absolute. *You just don't like the answer.*
 
-Annie said nothing. She looked at the wine, at the candle flame, at the city outside. She thought about the estate, about Elena, about the way Catherine had looked at them both like they were part of the furniture, like they existed only to make the room look complete. She thought about the kiss, the claim, the way Catherine had said *You are mine* and meant it.
+Annie said nothing. She looked at the wine, at the candle flame, at the city outside. She thought about the estate, about Elena, about the way Catherine had looked at them both like furniture. She thought about the kiss, the claim, the way Catherine had said *You are mine* and meant it.
 
 *Why the penthouse?* Annie asked.
 
@@ -90,7 +90,7 @@ Annie's throat tightened. *My body is mine.*
 
 She stood up. She walked around the table, her footsteps silent on the marble, and stopped behind Annie's chair. Annie could feel her presence, the heat of her body, the weight of her hands on the back of the chair. She did not touch Annie. She did not have to. Her presence was enough.
 
-*Rule five,* Catherine said, her voice low, just above a whisper, *you will say "yes, Catherine" when I give you an order. You will say "thank you, Catherine" when I give you something. You will say "I am yours" when I ask you to confirm. Those are the only words I want to hear from you. The rest is noise.*
+*Rule five,* Catherine said, her voice low, just above a whisper, *you will say "yes, Catherine" when I give you an order. You will say "thank you, Catherine" when I give you something. You will speak only when I ask you a question. Those are the only words I want to hear from you. The rest is noise.*
 
 *And if I don't?*
 
@@ -190,15 +190,15 @@ Catherine stopped. She did not stop because Annie was crying. She stopped becaus
 
 *I'm sorry.*
 
-*Good.* Catherine's hand rested on Annie's back, gentle now, warm. *Now say "I am yours."*
+*Good.* Catherine's hand rested on Annie's back, gentle now, warm. *Now say "thank you, Catherine."*
 
 Annie's throat tightened. She thought about the claim, the kiss, the structure she had been starving for. She thought about the safety of it, the certainty of it, the way Catherine's voice in the dark felt more like home than anything she had ever known.
 
-*I am yours,* Annie said.
+*Thank you, Catherine,* Annie said.
 
 *Again.*
 
-*I am yours.*
+*Thank you, Catherine.*
 
 *Good.* Catherine helped her up. She stood, her legs wobbly, her face wet, her body trembling. Catherine did not hug her. She did not kiss her. She simply looked at her, her eyes soft for the first time since Annie had met her—not kind, not warm, but soft, like steel that had been cooled slowly.
 
@@ -226,10 +226,22 @@ Annie's throat tightened. *I'm sorry I lied.*
 
 Annie nodded. She leaned her head against Catherine's shoulder, her eyes burning, her body exhausted. She thought about the rules, about the correction, about the way Catherine had said *Your body is not yours anymore.* She thought about the claim, the kiss, the structure, the safety of being owned.
 
+*Mommy,* Annie whispered.
+
+It came out before she could stop it—small, broken, the word of a child who had been holding it in for years. The room went still. Annie's eyes flew open.
+
+*I'm sorry,* she said. *I didn't mean—*
+
+Catherine's hand did not stop moving through her hair. *I know what you meant,* she said. *Say it again.*
+
+Annie's breath caught. *Mommy.*
+
+*Good,* Catherine said. The word was quiet. It was not a reward and it was not forgiveness. It was a fact being written down.
+
 *Are you still angry?* Annie asked.
 
 *No,* Catherine said. *I am never angry. I am disappointed. And disappointment is worse than anger, because it means you did not live up to what I know you can be.*
 
-Annie thought about that. She thought about the way Catherine had looked at her in the alley, like she was something to be measured, to be claimed, to be kept. She thought about the way Catherine had said *You are here to be found,* as if
+Annie thought about that. She thought about the way Catherine had looked at her in the alley, like she was something to be measured, to be claimed, to be kept. She thought about the way Catherine had said *You are here to be found,* as if being found were the same thing as being safe. It was not. But it was close enough, and she was tired, and she let herself believe it.
 
 *End of Chapter*

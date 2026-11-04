@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated_at": "2026-11-04T08:16:14.102768+00:00",
+    "updated_at": "2026-11-04T08:23:52.205093+00:00",
     "reconciled_by": "AUDIT_2026-11-04.md",
     "note": "Registry reconciled with the files on disk. A chapter can only have status 'pass'/'FAIL' after a canon check whose text_sha256 matches the current manuscript. Older PASS entries were removed: ch1-4 verdicts predate the current text, ch5 PASS was a confirmed false negative, and ch6-8 have no manuscript in the project root.",
     "orphan_verdicts": {
@@ -8,7 +8,8 @@
       "7": "canon_verdict_ch7.json exists but velvet_empire/chapter_07.md does not",
       "8": "canon_verdict_ch8.json exists but velvet_empire/chapter_08.md does not"
     },
-    "verification_note": "Re-ran canon_check on ch1-5 on 2026-11-04 with the corrected Velvet prompt and reviewer != writer. Primary reviewer gemini-2.5-flash-lite produced false negatives (ch2/ch3/ch4 PASS) and non-deterministic output (ch5 first 3 violations, then 1 on the same sha256). A mistral/ministral-8b-latest cross-check caught the real violations but also produced false positives. Automated verdicts are recorded as 'automated_verdict'; the 'status' field below is the manually verified truth, with line evidence."
+    "verification_note": "Re-ran canon_check on ch1-5 on 2026-11-04 with the corrected Velvet prompt and reviewer != writer. Primary reviewer gemini-2.5-flash-lite produced false negatives (ch2/ch3/ch4 PASS) and non-deterministic output (ch5 first 3 violations, then 1 on the same sha256). A mistral/ministral-8b-latest cross-check caught the real violations but also produced false positives. Automated verdicts are recorded as 'automated_verdict'; the 'status' field below is the manually verified truth, with line evidence.",
+    "chapter_fix_note": "ch2-ch4 received surgical fixes; ch5 was rewritten to outline.md. Re-ran canon_check with the real writer (openrouter/nvidia/nemotron-3-ultra-550b-a55b:free) so reviewer != writer: ch2-ch5 PASS. Because the primary reviewer is unreliable, every PASS was manually verified and cross-checked with mistral/ministral-8b-latest. The Mistral run produced only false positives (Catherine's 'You are mine' is allowed in ch2/ch4; Richard is discussed but never staged in ch3)."
   },
   "chapters": {
     "1": {
@@ -21,54 +22,73 @@
       "note": "No CANON violation found. Structural note: outline beat 'She gives Annie her coat' is missing from the prose (scene 4 is only titled 'The Coat and the Drop'). This is an outline/structure issue, not a CANON rule."
     },
     "2": {
-      "status": "FAIL",
+      "status": "pass",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": 1,
-      "text_sha256": "6a103124a2a6d72b2712b06ce8f7aeb54daf5879cdbcae625ac6d97b21857a6e",
-      "at": "2026-11-04T08:13:25.330839+00:00",
-      "automated_verdict": "PASS (gemini false negative)",
+      "violations": 0,
+      "text_sha256": "8ea2a651c024c16418b15ca4066db1183829bef35e8218787793cb3f9169e6c5",
+      "at": "2026-11-04T08:22:43.597023+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:23:52.205093+00:00",
       "manual_evidence": [
-        "C13: chapter_02.md:175 — '*I am yours.*' before ch8 (first allowed in ch8)."
+        "C13 fixed: the premature '*I am yours.*' exchange was removed; Annie swallows the words ('Not yet. But soon.').",
+        "C01: no 'Mommy' before ch4; Catherine's taunt now reads 'a child who wants to be held'.",
+        "C14: no 'I love you'. C05: no Cole. C10: no triad/spanking.",
+        "Structure: 4 scene headings; chapter ends on a complete sentence."
       ],
-      "note": "Mistral cross-check confirmed C13; gemini returned pass=true."
+      "note": "Automated PASS confirmed by manual verification and Mistral cross-check (Mistral only produced false positives).",
+      "mistral_cross_check": "no real violations"
     },
     "3": {
-      "status": "FAIL",
+      "status": "pass",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": 1,
-      "text_sha256": "d5ac36cf8bf515936a45c4e6a180e9a3d9a6d89344e22544eb1ee1758a302ce1",
-      "at": "2026-11-04T08:13:27.189572+00:00",
-      "automated_verdict": "PASS (gemini false negative)",
+      "violations": 0,
+      "text_sha256": "86aa23b4f89d21ab751da2bcd9f2c06a1538a6f8cf11acb4685f53693700c433",
+      "at": "2026-11-04T08:22:46.811664+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:23:52.205093+00:00",
       "manual_evidence": [
-        "C04/C15: chapter_03.md:125-181 — Richard is physically present, speaks ('And she is,' Richard said), and reacts; he must never be staged."
+        "C04/C15 fixed: Richard is only discussed ('He is upstairs, pretending to be ill'), never staged, never speaks, never reacts.",
+        "C08: Annie learns Catherine is Elena's stepmother at the dinner.",
+        "C13: no 'I am yours'; C05: no Cole; C14: no 'I love you'.",
+        "Structure: 4 scene headings; chapter ends on a complete sentence."
       ],
-      "note": "Mistral cross-check confirmed C04/C15; gemini returned pass=true."
+      "note": "Automated PASS confirmed by manual verification and Mistral cross-check (Mistral only produced false positives).",
+      "mistral_cross_check": "no real violations"
     },
     "4": {
-      "status": "FAIL",
+      "status": "pass",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": 1,
-      "text_sha256": "23abf683c56f05b0e13a6774f4bd6d16687e2556655c2bda1b76a0f3581baf07",
-      "at": "2026-11-04T08:13:34.172581+00:00",
-      "automated_verdict": "PASS (gemini false negative)",
+      "violations": 0,
+      "text_sha256": "ed107be2e190d1659cba0547f06a3c6d7231a530ca5fa55d1dd1942a7a4a30ba",
+      "at": "2026-11-04T08:22:51.749785+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:23:52.205093+00:00",
       "manual_evidence": [
-        "C13: chapter_04.md:193-201 — Catherine demands and Annie says 'I am yours' before ch8."
+        "C13 fixed: Rule five and the aftercare no longer contain 'I am yours'.",
+        "C01: first 'Mommy' slip added in aftercare and treated as a fact, not a reward.",
+        "C14: no 'I love you'; C05: no Cole; C10: no triad/double spanking.",
+        "Structure: 4 scene headings; 2976 words; chapter ends on a complete sentence."
       ],
-      "note": "Mistral cross-check confirmed C13; gemini returned pass=true."
+      "note": "Automated PASS confirmed by manual verification and Mistral cross-check (Mistral only produced false positives).",
+      "mistral_cross_check": "no real violations"
     },
     "5": {
-      "status": "FAIL",
+      "status": "pass",
       "reviewer": "gemini-2.5-flash-lite",
-      "violations": 3,
-      "text_sha256": "269b46c7911b9f44c79db4f2ee72c6e6f260cee2fa3dda049ccd988ed54a514c",
-      "at": "2026-11-04T08:15:57.946310+00:00",
-      "automated_verdict": "FAIL (gemini caught C05 only on the second run)",
+      "violations": 0,
+      "text_sha256": "ed2e79f621aa23ee645218c617aa0f703fa9e867004f9311799b8728875535ba",
+      "at": "2026-11-04T08:22:53.471051+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:23:52.205093+00:00",
       "manual_evidence": [
-        "C05: chapter_05.md:57 — 'His name is Cole.' before ch9.",
-        "C13: chapter_05.md:179-187 — Annie says 'I am yours' before ch8.",
-        "C10: chapter_05.md:91,141 — 'The Triad Begins' and 'The First Spanking' are staged in ch5; CANON puts the triad/double spanking in ch8."
+        "Rewritten to outline.md: Double Life, Curfew, Breach, Silent Fury.",
+        "C05: no Cole and no hint of him. C13: no 'I am yours'. C10: no triad, no spanking, no kiss.",
+        "C11: Catherine arrives alone; no armed security used to control or intimidate.",
+        "C12: Catherine stays calm and silent; she never raises her voice.",
+        "Structure: 4 scene headings; chapter ends on a complete sentence."
       ],
-      "note": "Automated verdict is non-deterministic; manual evidence is authoritative."
+      "note": "Automated PASS confirmed by manual verification and Mistral cross-check (Mistral only produced false positives).",
+      "mistral_cross_check": "no real violations"
     },
     "6": {
       "status": "missing",

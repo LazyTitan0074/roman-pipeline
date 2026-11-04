@@ -28,7 +28,7 @@ Elena was waiting by the window. She was wearing a silk dress the color of ash, 
 
 *You asked me to,* Annie said.
 
-*I know.* Elena turned and walked into the room. *Come on. Before he comes down.*
+*I know.* Elena turned and walked into the room. *Come on. We don't have long.*
 
 She led Annie to a small sitting room at the back of the house, away from the main hall. The curtains were heavy. The furniture was covered in linen. It felt like a room that was rarely used, a room where people said things they would not say anywhere else.
 
@@ -64,7 +64,7 @@ Elena swirled the wine in her glass. *She never raises her voice. That's the thi
 
 *I know,* Annie said.
 
-*Do you?* Elena looked at her, and for a moment Annie saw the jealousy in her eyes—not for Catherine, but for Annie. For the way Catherine had looked at Annie at the door, for the way Catherine had said *She is here to be found,* as if Annie were something precious, something Catherine had been missing.
+*Do you?* Elena looked at her, and for a moment Annie saw the jealousy in her eyes—not for Catherine, but for Annie. For the way Catherine had looked at Annie when she arrived, as if Annie were something precious, something Catherine had been missing.
 
 *She found me,* Annie said.
 
@@ -84,7 +84,7 @@ Annie's throat tightened. She thought about the car ride, the silence, the way C
 
 *Then it was never hers to begin with.*
 
-The fire popped. A log shifted. Outside, a car drove past, its headlights sweeping across the curtains. Annie thought about Catherine's voice, low and calm, saying *You do not deserve to be found.* She thought about the way Catherine had looked at her at the dinner table, the way she had smiled when Annie had said *I am not leaving. I am staying.*
+The fire popped. A log shifted. Outside, a car drove past, its headlights sweeping across the curtains. Annie thought about Catherine's voice, low and calm, in the car. She thought about the way Catherine had looked at her in the alley, like she was something to be measured, to be claimed, to be kept.
 
 *She's going to make you choose,* Elena said. *Between her and everything else. Between her and the world. And you're going to choose her. Because that's what she does. She doesn't ask. She just waits for you to realize there's no other option.*
 
@@ -122,55 +122,47 @@ Catherine stood in the doorway, wearing a black dress that looked like it had be
 
 *Yes, Catherine,* Annie said.
 
-*Elena,* Catherine said. Elena flinched. *Richard, this is Annie. She is here to be found.*
+The answer came before Annie could stop it. Elena's head turned. Catherine did not blink.
 
-Richard was standing behind Catherine, his hands in his pockets, his face smooth and empty. He looked at Annie and nodded, the way you nod at furniture.
+*Elena,* Catherine said. Elena flinched. *Richard will not be joining us. He is upstairs, pretending to be ill. He does that when he knows I am going to speak.*
 
-*And she is,* Richard said, without looking up. *I suppose.*
+Elena's jaw tightened. She did not look at the empty chair at the head of the table.
 
-*Is that what you think?* Catherine asked, and her voice was calm. *Have you forgotten how to see?*
-
-*Elena,* Catherine said, and Elena looked up. *You complain about your father. You know what he is. But you do not know what you are.*
+*You complain about your father,* Catherine said. *You know what he is. But you do not know what you are.*
 
 *What am I?* Elena asked.
 
 *You are the daughter of a man who would sell you for a quiet life. You are the stepdaughter of a woman who would burn a house to keep it warm. And you are the reason I am here.*
 
-Elena's face went pale. She looked at her father, but he was not looking at her. He was looking at his phone, his fingers moving over the screen like he was trying to hide something. The phone was a window, and through that window, Elena was seeing something she had never seen before. She was seeing her father, but he was not seeing her.
+Elena's face went pale. She looked at the door, as if her father might walk through it, but the door stayed closed.
 
 *Elena,* Catherine said, *you are terrified of me. You are terrified of the dark, and you are terrified of the light. But you are not weak. You are brave. You are you.*
 
-Elena did not answer. She was too busy trying to figure out what Catherine meant. The room was quiet, and the silence was loud. The wine glasses clinked, the candle flickered, the world was holding its breath.
+Elena did not answer. The room was quiet, and the silence was loud. The wine glasses clinked, the candle flickered, the world was holding its breath.
 
 Catherine moved to the table. She pulled out Annie's chair for her, the way a gentleman would, but her hand on the back of the chair was not gentlemanly. It was possessive. It was absolute.
 
 *Sit,* Catherine said.
 
-Annie sat. Catherine sat across from her, at the head of the table, her hands folded in her lap, her eyes fixed on Annie's face. Elena sat to Catherine's left, her own glass of wine half-empty, her hands trembling slightly as she set it down. Richard sat to Catherine's right, staring at his plate as if it owed him money.
+Annie sat. Catherine sat across from her, at the head of the table, her hands folded in her lap, her eyes fixed on Annie's face. Elena sat to Catherine's left, her own glass of wine half-empty, her hands trembling slightly as she set it down. The chair to Catherine's right stayed empty.
 
 The servants brought out the first course. They moved quietly, efficiently, their faces blank, their eyes on the floor. They did not look at Catherine. They did not look at Annie. They looked at nothing, because looking was dangerous.
 
-*Richard,* Catherine said.
+*You did not tell me,* Annie said.
 
-Richard looked up. *Yes?*
+Catherine's eyes did not move. *Tell you what?*
 
-*Tell Annie what you do for a living.*
+*That you were her stepmother.*
 
-Richard hesitated. His eyes flicked to Catherine, then to Annie, then back to his plate. *I... manage the estate.*
+*You did not ask.*
 
-*No,* Catherine said. Her voice was still calm, still low. *You manage nothing. You sit at the table and smile and pretend you have a voice. You don't. I gave you this house. I gave you this life. I can take it away.*
+*I didn't know there was anything to ask.*
 
-Richard's face went gray. He looked at Elena, but Elena was staring at her wine glass. He looked at Annie, but Annie was looking at Catherine.
+*There is always something to ask,* Catherine said. *That is the first lesson. The second is that you will not hear the answer until you are ready to use it.*
 
-*I'm sorry,* Richard said.
+Annie looked at Elena, at the way Elena's fingers curled around the stem of her glass, at the way she did not meet Annie's eyes. The woman from the alley. The woman from the car. The woman who had claimed her. Elena's stepmother.
 
-*Don't be sorry to me,* Catherine said. *Be sorry to yourself.*
-
-She turned her attention to Elena. *And you. You think you're brave because you sit in this room and listen to me call your father a coward. You're not brave. You're safe. You're my stepdaughter, and I protect what's mine. But you're not brave.*
-
-Elena's eyes filled with tears. She blinked them back, but not before Annie saw them. *I know.*
-
-*You don't,* Catherine said. *But you will.*
+The room rearranged itself around the fact.
 
 ---
 
@@ -178,7 +170,7 @@ Elena's eyes filled with tears. She blinked them back, but not before Annie saw 
 
 The dinner progressed in silence. The servants brought out soup, then fish, then a salad that tasted like nothing. Catherine ate slowly, deliberately, her eyes never leaving Annie's face. Annie ate because she had been told to eat, because not eating would be disobedience, because disobedience had consequences she was not yet ready to test.
 
-Richard said nothing. He pushed food around his plate, his movements mechanical, his face smooth and empty. Elena picked at her salad, her hands shaking, her eyes fixed on the tablecloth. Annie could smell the wine on Elena's breath, sharp and sweet, and she wondered if Elena was already drunk, if this was the night she had been dreading, the night Catherine finally stopped being a stepmother and started being a warden.
+Elena picked at her salad, her hands shaking, her eyes fixed on the tablecloth. She had not spoken since Catherine entered. She drank her wine in small, quick sips, as if she were trying to disappear into the glass.
 
 Catherine set her fork down. The sound was small, but it stopped the room.
 
@@ -200,36 +192,48 @@ Annie set her wine glass down. It made a sound that was too loud in the quiet ro
 
 *And what am I?*
 
-*You are the daughter of a man who would sell you. You are the stepdaughter of a woman who would burn a house to keep it warm. You are the brat who would rather be a child than a woman.*
+*You are the brat who would rather be a child than a woman. You are the stray who bites the hand that feeds her. You are the girl who skipped class to see if I would come.*
 
-*What are you saying?*
+Annie's face burned. *You came.*
 
-*I am saying that you are not what you think you are.*
+*I always come,* Catherine said. *That is not the question. The question is what you will do now that you have been found.*
 
-*And what am I?*
+Elena's glass touched the table. Catherine did not look at her.
 
-*You are the one who wants to be claimed.*
+*Elena,* Catherine said. *Leave us.*
 
-Annie's fingers closed around the stem of the glass. She had not felt this way before. She had felt scared, but she had not felt like she was being watched. Catherine was watching her. Catherine was seeing her. And Catherine was not going to let her go.
+Elena rose. She looked at Annie once, her eyes wet, and then she was gone. The door closed. The room was smaller without her.
 
-*Catherine,* Annie said. Her voice was small, but it was steady.
+Catherine leaned forward. *Come here.*
 
-*And what?*
+Annie stood. She walked around the table, her legs unsteady, and stopped beside Catherine's chair.
 
-*Let me go.*
+*Closer.*
 
-*Oh, Annie.*
+Annie bent down. Catherine's hand closed around her wrist, cool and firm, and drew her in until her ear was level with Catherine's mouth.
 
-*Let me go.*
+*You will not lie to me again,* Catherine whispered. *You will not test me in front of her. You will not make me come to you twice.*
 
-*Catherine,* Annie said. Her voice was quiet, but it did not waver. *I am not leaving. I am staying.*
+Annie's throat closed. She reached for her wine, took a sip to steady herself, and the wine went down the wrong way. She coughed, hard, her hand flying to her mouth, her eyes watering.
 
-*Then you will learn.*
+Catherine did not move. She watched Annie cough, watched her struggle for breath, watched her wipe her mouth with the back of her hand.
 
-*And I will learn.*
+*Good,* Catherine said. *Now you understand.*
 
-*And you will be claimed.*
+Annie straightened, her face hot, her eyes still watering. *Understand what?*
 
-Annie closed her eyes. She could feel the weight of the
+*That you are not in control of anything in this room. Not the wine. Not your breath. Not the girl who just left. Not even the words you say.* Catherine stood. *Brats need discipline. You have been without it for too long.*
+
+She walked to the door. The servants stepped aside. She did not look back.
+
+*Where are you going?* Annie asked.
+
+*Home,* Catherine said. *You will follow when I tell you to.*
+
+The door closed behind her.
+
+Annie stood alone in the dining room, the wine still burning her throat, the whisper still warm against her ear. Outside, the car started. The headlights swept across the curtains, then turned toward the gate, then disappeared.
+
+She did not follow. Not yet. She stood there until her breath came back, and then she sat down in Catherine's empty chair and finished the wine.
 
 *End of Chapter*
