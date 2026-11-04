@@ -325,7 +325,7 @@ class TestLogVerdict:
             log_verdict(base, 1, "writer", "reviewer", verdict)
             
             assert (base / "canon_log.jsonl").exists()
-            assert (base / "canon_verdict_ch1.json").exists()
+            assert (base / "verdicts" / "canon_verdict_ch1.json").exists()
             assert (base / "canon_registry.json").exists()
             
             reg = json.loads((base / "canon_registry.json").read_text())

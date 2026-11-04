@@ -73,14 +73,14 @@ def test_copies_libriscribe_output_to_canonical_path(fake_libriscribe, tmp_path)
     writer = capitol_runner.write_chapter(3, "novel")
 
     assert writer == "fake/writer"
-    target = tmp_path / "canonical" / "chapter_03.md"
+    target = tmp_path / "canonical" / "chapters" / "chapter_03.md"
     assert target.exists()
     assert "fresh draft" in target.read_text(encoding="utf-8")
     assert fake_libriscribe.writes == 1
 
 
 def test_reuses_existing_chapter_without_rewrite(fake_libriscribe, tmp_path):
-    target = tmp_path / "canonical" / "chapter_04.md"
+    target = tmp_path / "canonical" / "chapters" / "chapter_04.md"
     target.parent.mkdir(parents=True)
     target.write_text("existing draft " * 20, encoding="utf-8")
 
@@ -91,7 +91,7 @@ def test_reuses_existing_chapter_without_rewrite(fake_libriscribe, tmp_path):
 
 
 def test_force_rewrite_replaces_rejected_chapter(fake_libriscribe, tmp_path):
-    target = tmp_path / "canonical" / "chapter_05.md"
+    target = tmp_path / "canonical" / "chapters" / "chapter_05.md"
     target.parent.mkdir(parents=True)
     target.write_text("rejected draft " * 20, encoding="utf-8")
 

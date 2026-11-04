@@ -204,7 +204,7 @@ def parse_verdict(raw):
 
 
 def _chapter_path(ch):
-    return PROJ / f"chapter_{ch:02d}.md"
+    return PROJ / "chapters" / f"chapter_{ch:02d}.md"
 
 
 def _run_review(prompt, writer):
@@ -265,7 +265,7 @@ def check_chapter(n, writer, settings=None):
         "at": datetime.now(timezone.utc).isoformat(),
     }
 
-    (BASE / f"canon_verdict_ch{ch}.json").write_text(
+    (BASE / "verdicts" / f"canon_verdict_ch{ch}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     with open(BASE / "canon_log.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(result, ensure_ascii=False) + "\n")

@@ -152,7 +152,7 @@ def test_log_verdict_creates_files(tmp_path: Path) -> None:
     assert log_entry["pass"] is True
 
     # Check canon_verdict_ch1.json
-    verdict_content = (tmp_path / "canon_verdict_ch1.json").read_text(encoding="utf-8")
+    verdict_content = (tmp_path / "verdicts" / "canon_verdict_ch1.json").read_text(encoding="utf-8")
     verdict_entry = json.loads(verdict_content)
     assert verdict_entry["pass"] is True
 

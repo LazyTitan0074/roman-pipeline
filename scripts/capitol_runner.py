@@ -38,7 +38,7 @@ def sync_registry_dq(project_name="velvet_empire"):
 
 def _canonical_chapter_path(ch):
     """Canonical location read by canon_check.py and struct_check_v.py."""
-    return PROJ / f"chapter_{ch:02d}.md"
+    return PROJ / "chapters" / f"chapter_{ch:02d}.md"
 
 
 def _libriscribe_chapter_path(pm, ch):
@@ -118,7 +118,7 @@ def main():
         )
         out = r.stdout if r.stdout else r.stderr
         print(out[-1500:])
-        v = json.loads((BASE / ("canon_verdict_ch" + str(ch) + ".json")).read_text(encoding="utf-8"))
+        v = json.loads((BASE / "verdicts" / ("canon_verdict_ch" + str(ch) + ".json")).read_text(encoding="utf-8"))
         log_attempt(ch, attempt, writer, "PASS" if v["pass"] else "FAIL", len(v["violations"]))
         if v["pass"]:
             print("ch%s PASS din incercarea %d" % (ch, attempt))
@@ -153,7 +153,7 @@ def run_chapter(ch: int, max_attempts: int, settings):
         )
         out = r.stdout if r.stdout else r.stderr
         print(out[-1500:])
-        v = json.loads((BASE / ("canon_verdict_ch" + str(ch) + ".json")).read_text(encoding="utf-8"))
+        v = json.loads((BASE / "verdicts" / ("canon_verdict_ch" + str(ch) + ".json")).read_text(encoding="utf-8"))
         log_attempt(ch, attempt, writer, "PASS" if v["pass"] else "FAIL", len(v["violations"]))
         if v["pass"]:
             print("ch%s PASS din incercarea %d" % (ch, attempt))

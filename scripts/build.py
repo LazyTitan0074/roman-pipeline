@@ -33,7 +33,7 @@ class ManuscriptBuilder:
         total_words = 0
 
         for n in range(1, self.num_chapters + 1):
-            ch_file = self.proj / f"chapter_{n:02d}.md"
+            ch_file = self.proj / "chapters" / f"chapter_{n:02d}.md"
             if not ch_file.exists():
                 raise FileNotFoundError(f"Missing chapter {n} at {ch_file}")
             text = ch_file.read_text(encoding="utf-8").strip()

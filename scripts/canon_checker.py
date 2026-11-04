@@ -476,7 +476,8 @@ def log_verdict(
     log_file.write_text(existing + json.dumps(result, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # canon_verdict_ch{N}.json (per-chapter latest)
-    (base_dir / f"canon_verdict_ch{chapter}.json").write_text(
+    (base_dir / "verdicts").mkdir(parents=True, exist_ok=True)
+    (base_dir / "verdicts" / f"canon_verdict_ch{chapter}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 

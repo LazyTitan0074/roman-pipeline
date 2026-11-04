@@ -67,15 +67,17 @@ def test_load_outline_endings_includes_last_chapter(tmp_path: Path) -> None:
 def test_main_passes_and_writes_verdict(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     proj = tmp_path / "proj"
     proj.mkdir()
+    (proj / "chapters").mkdir()
+    (proj / "verdicts").mkdir()
     _write_outline(proj, [(1, "Annie is hooked on the authority.")])
-    (proj / "chapter_01.md").write_text(_chapter_text(), encoding="utf-8")
+    (proj / "chapters" / "chapter_01.md").write_text(_chapter_text(), encoding="utf-8")
 
     monkeypatch.setattr(sys, "argv", ["struct_check_v.py", "1", "--proj", str(proj)])
     with pytest.raises(SystemExit) as exc:
         sc.main()
 
     assert exc.value.code == 0
-    verdict = json.loads((proj / "struct_verdict_ch01.json").read_text(encoding="utf-8"))
+    verdict = json.loads((proj / "verdicts" / "struct_verdict_ch01.json").read_text(encoding="utf-8"))
     assert verdict["pass"] is True
     assert verdict["cast"]["missing"] == []
     assert verdict["ending"]["expected"] == "Annie is hooked on the authority."
@@ -86,8 +88,10 @@ def test_missing_cast_fails_with_correct_label(
 ) -> None:
     proj = tmp_path / "proj"
     proj.mkdir()
+    (proj / "chapters").mkdir()
+    (proj / "verdicts").mkdir()
     _write_outline(proj, [(1, "Annie is hooked on the authority.")])
-    (proj / "chapter_01.md").write_text(
+    (proj / "chapters" / "chapter_01.md").write_text(
         _chapter_text(include_catherine=False), encoding="utf-8"
     )
 
@@ -100,6 +104,6 @@ def test_missing_cast_fails_with_correct_label(
     assert "[FAIL] cast: missing=['catherine']" in out
     assert "[PASS] cast: missing" not in out
 
-    verdict = json.loads((proj / "struct_verdict_ch01.json").read_text(encoding="utf-8"))
+    verdict = json.loads((proj / "verdicts" / "struct_verdict_ch01.json").read_text(encoding="utf-8"))
     assert verdict["pass"] is False
     assert verdict["cast"]["missing"] == ["catherine"]

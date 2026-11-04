@@ -85,7 +85,7 @@ def main():
     args = parser.parse_args()
 
     proj = Path(args.proj)
-    ch_file = proj / f"chapter_{args.chapter:02d}.md"
+    ch_file = proj / "chapters" / f"chapter_{args.chapter:02d}.md"
     if not ch_file.exists():
         print(f"missing {ch_file} -- cannot check")
         sys.exit(1)
@@ -158,7 +158,8 @@ def main():
         "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
         "at": datetime.now(timezone.utc).isoformat(),
     }
-    verdict_path = proj / f"struct_verdict_ch{args.chapter:02d}.json"
+    verdict_path = proj / "verdicts" / f"struct_verdict_ch{args.chapter:02d}.json"
+    verdict_path.parent.mkdir(parents=True, exist_ok=True)
     verdict_path.write_text(json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"STRUCT {'PASS' if all_pass else 'FAIL'} ch{args.chapter}")

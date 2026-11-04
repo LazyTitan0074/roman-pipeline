@@ -25,7 +25,7 @@ def verify_struct(settings) -> bool:
     
     # Check chapters
     for n in range(1, settings.num_chapters + 1):
-        ch_file = proj / f"chapter_{n:02d}.md"
+        ch_file = proj / "chapters" / f"chapter_{n:02d}.md"
         if not ch_file.exists():
             print(f"  ❌ ch{n}: MISSING")
             ok = False
@@ -62,8 +62,8 @@ def verify_build(settings) -> bool:
     
     # 1. PROJ vs archive (identical?)
     for n in range(1, settings.num_chapters + 1):
-        a = (proj / f"chapter_{n:02d}.md").read_text(encoding="utf-8")
-        b = (archive / f"chapter_{n:02d}.md").read_text(encoding="utf-8") if (archive / f"chapter_{n:02d}.md").exists() else ""
+        a = (proj / "chapters" / f"chapter_{n:02d}.md").read_text(encoding="utf-8")
+        b = (archive / "chapters" / f"chapter_{n:02d}.md").read_text(encoding="utf-8") if (archive / "chapters" / f"chapter_{n:02d}.md").exists() else ""
         same = (a == b)
         print(f"  ch{n} proj==archive: {same} ({len(a.split())} words)")
         ok &= same
@@ -115,7 +115,7 @@ def verify_epub(settings) -> bool:
         
         # Check each chapter content preserved
         for n in range(1, settings.num_chapters + 1):
-            src = norm((settings.proj_dir / f"chapter_{n:02d}.md").read_text(encoding="utf-8"))
+            src = norm((settings.proj_dir / "chapters" / f"chapter_{n:02d}.md").read_text(encoding="utf-8"))
             # Split into paragraphs (skip scene headings)
             paras = [
                 p.strip() for p in re.split(r"\n\s*\n", src) 
