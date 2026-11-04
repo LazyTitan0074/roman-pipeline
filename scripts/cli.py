@@ -7,6 +7,7 @@ import typer
 from pathlib import Path
 from rich.console import Console
 from rich.table import Table
+from dotenv import load_dotenv
 
 # Lazy imports - avoid triggering config validation at import time
 def _get_settings():
@@ -133,6 +134,11 @@ def check(
 ) -> None:
     """Run canon check on an existing chapter."""
     _chdir_to_project()
+    # Load project .env so BASE/PROJ in canon_check resolve correctly
+    from pathlib import Path
+    env_file = Path.cwd() / ".env"
+    if env_file.exists():
+        load_dotenv(env_file)
     from scripts.canon_check import check_chapter
     s = _settings()
     check_chapter(n, writer, s)

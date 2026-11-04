@@ -1,0 +1,51 @@
+{
+    "chapter_number": 6,
+    "axes": [
+        {
+            "name": "cliche_density",
+            "score": 0.8,
+            "flagged_excerpts": [
+                "Annie's pulse kicked. *There it is.*",
+                "The endearment hit Annie's spine like a whip. *Little pup.* Stray. Owned. *Claimed.*",
+                "Annie's heart hammered. *Different. Different. Different.*"
+            ],
+            "recommendation": "Review common emotional and physical reactions for more unique or character-specific descriptions."
+        },
+        {
+            "name": "show_dont_tell_ratio",
+            "score": 0.9,
+            "flagged_excerpts": [
+                "Annie's pulse kicked. *There it is.*",
+                "Annie's nails bit into the marble. The *presumption*. The *control*. The way Catherine rewrote reality with a sentence.",
+                "The endearment hit Annie's spine like a whip. *Little pup.* Stray. Owned. *Claimed.*"
+            ],
+            "recommendation": "While generally strong, consider transforming internal monologue about emotions into further externalized actions or subtle physical reactions."
+        },
+        {
+            "name": "dialogue_voice_consistency",
+            "score": 0.95,
+            "flagged_excerpts": [
+                "\"Is that what you're asking for, little pup?\""
+            ],
+            "recommendation": "Ensure Catherine's dialogue remains consistently clinical and unyielding, even when using terms of endearment, by avoiding any hint of softness or question in her delivery."
+        },
+        {
+            "name": "sentence_variety",
+            "score": 0.8,
+            "flagged_excerpts": [
+                "Annie didn't turn. She lifted the glass, let the amber liquid catch the city lights through the floor-to-ceiling windows.",
+                "Annie's legs moved. She walked down the hallway, the silk shirt brushing her thighs, Catherine's footsteps silent behind her.",
+                "She released Annie's chin. Stepped back. The absence of her touch was a physical ache."
+            ],
+            "recommendation": "Vary sentence beginnings and structures more frequently to enhance flow and avoid a repetitive rhythm, particularly with sequences of subject-verb sentences."
+        },
+        {
+            "name": "scene_function_clarity",
+            "score": 1.0,
+            "flagged_excerpts": [],
+            "recommendation": "No recommendation needed; the scene effectively advances character dynamics and tension."
+        }
+    ],
+    "overall_score": 0.89,
+    "priority_fix": "Review common emotional and physical reactions for more unique or character-specific descriptions."
+}

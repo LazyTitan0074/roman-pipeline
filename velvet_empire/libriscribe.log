@@ -1,0 +1,146 @@
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (empty_response): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned an empty response.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to empty_response.
+Fallback succeeded: using google_ai_studio/gemini-2.5-flash after previous route failure.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 13 new facts from chapter 4.
+Extracted 13 new narrative facts from chapter 4.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (invalid_json_after_repair): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned invalid JSON after repair.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to invalid_json_after_repair.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 15 new facts from chapter 4.
+Extracted 15 new narrative facts from chapter 4.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 9 new facts from chapter 4.
+Extracted 9 new narrative facts from chapter 4.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 14 new facts from chapter 4.
+Narrative graph: 14 new facts from chapter 4.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Pacing report saved (overall=0.680).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 12 new facts from chapter 5.
+Extracted 12 new narrative facts from chapter 5.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 11 new facts from chapter 5.
+Narrative graph: 11 new facts from chapter 5.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (empty_response): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned an empty response.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to empty_response.
+LLM route google_ai_studio/gemini-2.5-flash failed on attempt 1 (provider_server_error): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Fallback succeeded: using google_ai_studio/gemini-2.5-flash after previous route failure.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 17 new facts from chapter 6.
+Extracted 17 new narrative facts from chapter 6.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 12 new facts from chapter 6.
+Narrative graph: 12 new facts from chapter 6.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Pacing report saved (overall=0.570).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (empty_response): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned an empty response.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to empty_response.
+Fallback succeeded: using google_ai_studio/gemini-2.5-flash after previous route failure.
+Quality report saved for chapter 6 (overall=0.900).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Saving project data...
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 14 new facts from chapter 6.
+Extracted 14 new narrative facts from chapter 6.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 12 new facts from chapter 6.
+Narrative graph: 12 new facts from chapter 6.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Pacing report saved (overall=0.440).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (empty_response): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned an empty response.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to empty_response.
+Fallback succeeded: using google_ai_studio/gemini-2.5-flash after previous route failure.
+Quality report saved for chapter 6 (overall=0.920).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (empty_response): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned an empty response.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to empty_response.
+Fallback succeeded: using google_ai_studio/gemini-2.5-flash after previous route failure.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 11 new facts from chapter 6.
+Extracted 11 new narrative facts from chapter 6.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 10 new facts from chapter 6.
+Narrative graph: 10 new facts from chapter 6.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Pacing report saved (overall=0.630).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (empty_response): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned an empty response.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to empty_response.
+Fallback succeeded: using google_ai_studio/gemini-2.5-flash after previous route failure.
+Quality report saved for chapter 6 (overall=0.890).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Saving project data...
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM route openrouter/nvidia/nemotron-3-ultra-550b-a55b:free failed on attempt 1 (empty_response): openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned an empty response.
+Falling back from openrouter/nvidia/nemotron-3-ultra-550b-a55b:free to google_ai_studio/gemini-2.5-flash due to empty_response.
+Fallback succeeded: using google_ai_studio/gemini-2.5-flash after previous route failure.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 14 new facts from chapter 6.
+Extracted 14 new narrative facts from chapter 6.
+Saving project data...
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Narrative graph updated: 10 new facts from chapter 6.
+Narrative graph: 10 new facts from chapter 6.
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Pacing report saved (overall=0.600).
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"

@@ -136,6 +136,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
         # Disable automatic env file loading to avoid JSON parsing of comma-separated values
         env_nested_delimiter="__",
+        enable_decoding=False,
     )
 
     @classmethod

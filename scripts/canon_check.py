@@ -1,8 +1,4 @@
-"""Canon check pe lista de fapte (NU pe 'citeste biblia').
-Reviewer = model DIFERIT de writer. Primar: gemini-2.5-flash-lite. Fallback: modelul
-ne-folosit-la-scriere dintre {gpt-oss-120b (Groq), ministral-8b}.
-Orice abatere => respins, fara netezire. Uz: python canon_check.py <nr_cap> [writer_model]
-"""
+"""Canon check pe lista de fapte (NU pe 'citeste biblia').\nReviewer = model DIFERIT de writer. Primar: gemini-2.5-flash-lite. Fallback: modelul\nne-folosit-la-scriere dintre {gpt-oss-120b (Groq), ministral-8b}.\nOrice abatere => respins, fara netezire. Uz: python canon_check.py <nr_cap> [writer_model]\n"""
 import json
 import os
 import re
@@ -12,10 +8,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+load_dotenv()  # Load .env from cwd before computing BASE/PROJ
+
 import os
-BASE = Path(os.getenv("BASE_DIR", r"C:\Users\bizoi\libriscribe-roman"))
-PROJ = Path(os.getenv("PROJ_DIR", r"C:\Users\bizoi\AppData\Roaming\Python\Python314\projects\leah_si_lara"))
-load_dotenv(BASE / ".env")
+BASE = Path(os.getenv("BASE_DIR", str(Path.cwd() / "workspace")))
+PROJ = Path(os.getenv("PROJ_DIR", str(Path.cwd() / "projects" / "my_novel")))
+load_dotenv(BASE / ".env")  # Project-specific .env overrides
 
 PROMPT = """You are a canon continuity checker for the novel "The Glass Crown".
 AUTHORITATIVE STORY FACTS (any contradiction = fail):
@@ -28,6 +26,7 @@ Compare EVERY factual claim about named people, ages, relationships, parentage, 
 who-killed-whom, world rules, numbers, and timeline (who appears when).
 Return ONLY this JSON, nothing else:
 {{"pass": true/false, "violations": [{{"fact": "C##", "quote": "<exact chapter quote>", "why": "<what it contradicts>"}}]}}
+
 Rules: a single contradiction (names, ages, parentage, events, anachronistic appearance, e.g. Lara before ch4) => pass=false. Prose quality is NOT your job. Do not smooth over contradictions. Empty violations + pass=true only if fully clean.
 ANTI-FALSE-POSITIVE RULES (binding, take precedence):
 - Only DECLARED facts count (names/ages/filiation/events/numbers/chronological appearances). Behaviour, voice, or implied maturity is NEVER a violation (e.g. Leah seeming young/frightened does NOT contradict C01 age 20).
@@ -120,12 +119,10 @@ def parse_verdict(raw):
         except Exception:
             pass
     # Truncation-proof fallback: harvest complete violation objects.
-    # Drop hedged non-findings ("no violation", "correct", ...) — the small
-    # reviewer often lists facts just to conclude they are fine.
-    objs = re.findall(r'\{[^{}]*"fact"\s*:\s*"([^"]+)"[^{}]*\}', s)
+    objs = re.findall(r'\{[^{}]*"fact"\s*:\s*"([\^"]+)"[^{}]*}', s)
     if objs:
         out = []
-        for m in re.finditer(r'\{\s*"fact"\s*:\s*"([^"]+)"\s*,\s*"quote"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"why"\s*:\s*"((?:[^"\\]|\\.)*)"\s*\}', s):
+        for m in re.finditer(r'\{[^{}]*"fact"\s*:\s*"([\^"]+)"\s*,\s*"quote"\s*:\s*"([\^"]*)"\s*,\s*"why"\s*:\s*"([\^"]*)"\s*\}', s):
             why = m.group(3)
             if re.search(r'no violation|not a violation|no pre-ch\d violation|is correct|no issue|correct per|no contradiction|confirmed post-ch\d|allowed|permitted|as required|as expected', why, re.I):
                 continue
@@ -140,23 +137,21 @@ def parse_verdict(raw):
     return {"pass": False, "violations": [{"fact": "PARSE", "quote": raw[:200], "why": "unparseable verdict"}]}
 
 
-def main():
-    ch = sys.argv[1]
-    writer = sys.argv[2] if len(sys.argv) > 2 else "unknown"
+def check_chapter(n, writer, settings):
+    """Run canon check on an existing chapter file. Used by CLI."""
+    ch = int(n)
     facts = (BASE / "CANON.md").read_text(encoding="utf-8")
-    text = (PROJ / f"chapter_{ch}.md").read_text(encoding="utf-8")
+    text = (PROJ / f"chapter_{ch:02d}.md").read_text(encoding="utf-8")
     prompt = PROMPT.format(facts=facts, ch=ch, text=text)
 
     raw, reviewer = None, None
-    # Reviewer must differ from writer. Primary: Flash-Lite, then FREE local
-    # Ollama (unlimited, private), then Groq/ministral. Last resort: ministral
-    # (same-model review is weak; the human spot-check remains the real gate).
     order = [check_flash_lite, check_ollama]
     if "120b" in writer or "groq" in writer:
         order.append(check_ministral)
     else:
         order.append(check_groq)
     order.append(check_ministral if order[-1] is check_groq else check_groq)
+
     err = None
     for fn in order:
         try:
@@ -164,34 +159,86 @@ def main():
             break
         except Exception as e:
             err = f"{fn.__name__}: {str(e)[:150]}"
+
     if raw is None:
         verdict = {"pass": False, "violations": [{"fact": "REVIEWER-DOWN", "quote": "", "why": err or "all reviewers failed"}]}
         reviewer = "none"
     else:
         verdict = parse_verdict(raw)
-        # Filter hedged non-findings on EVERY path (small reviewers list facts
-        # just to conclude they are fine — those are not violations).
         kept = [v for v in verdict.get("violations", []) if not is_hedge(str(v.get("why", "")))]
         verdict = {"pass": len(kept) == 0, "violations": kept}
 
-    result = {"chapter": int(ch), "writer": writer, "reviewer": reviewer,
+    result = {"chapter": ch, "writer": writer, "reviewer": reviewer,
               "pass": bool(verdict.get("pass")), "violations": verdict.get("violations", []),
               "at": datetime.now(timezone.utc).isoformat()}
-    (BASE / f"canon_verdict_ch{ch}.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    (BASE / f"canon_verdict_ch{ch}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     with open(BASE / "canon_log.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(result, ensure_ascii=False) + "\n")
 
     # registry update
     regp = BASE / "canon_registry.json"
-    reg = json.loads(regp.read_text(encoding="utf-8"))
-    reg["chapters"][str(ch)] = {"status": "pass" if result["pass"] else "FAIL",
-                                "reviewer": reviewer,
-                                "violations": len(result["violations"])}
-    regp.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    if regp.exists():
+        reg = json.loads(regp.read_text(encoding="utf-8"))
+        reg["chapters"][str(ch)] = {"status": "pass" if result["pass"] else "FAIL",
+                                    "reviewer": reviewer, "violations": len(result["violations"])}
+        regp.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"chapter={ch} writer={writer} reviewer={reviewer} "
-          f"verdict={'PASS' if result['pass'] else 'FAIL'} violations={len(result['violations'])}")
+    print(f"chapter={ch} writer={writer} reviewer={reviewer} verdict={'PASS' if result['pass'] else 'FAIL'} violations={len(result['violations'])}")
+    for v in result["violations"][:10]:
+        print(f" - [{v.get('fact')}] {str(v.get('why'))[:160]}")
+
+    return result
+
+
+def main():
+    ch = int(sys.argv[1])
+    writer = sys.argv[2] if len(sys.argv) > 2 else "unknown"
+    facts = (BASE / "CANON.md").read_text(encoding="utf-8")
+    text = (PROJ / f"chapter_{ch:02d}.md").read_text(encoding="utf-8")
+    prompt = PROMPT.format(facts=facts, ch=ch, text=text)
+
+    raw, reviewer = None, None
+    order = [check_flash_lite, check_ollama]
+    if "120b" in writer or "groq" in writer:
+        order.append(check_ministral)
+    else:
+        order.append(check_groq)
+    order.append(check_ministral if order[-1] is check_groq else check_groq)
+
+    err = None
+    for fn in order:
+        try:
+            raw, reviewer = fn(prompt)
+            break
+        except Exception as e:
+            err = f"{fn.__name__}: {str(e)[:150]}"
+
+    if raw is None:
+        verdict = {"pass": False, "violations": [{"fact": "REVIEWER-DOWN", "quote": "", "why": err or "all reviewers failed"}]}
+        reviewer = "none"
+    else:
+        verdict = parse_verdict(raw)
+        kept = [v for v in verdict.get("violations", []) if not is_hedge(str(v.get("why", "")))]
+        verdict = {"pass": len(kept) == 0, "violations": kept}
+
+    result = {"chapter": ch, "writer": writer, "reviewer": reviewer,
+              "pass": bool(verdict.get("pass")), "violations": verdict.get("violations", []),
+              "at": datetime.now(timezone.utc).isoformat()}
+
+    (BASE / f"canon_verdict_ch{ch}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    with open(BASE / "canon_log.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(result, ensure_ascii=False) + "\n")
+
+    # registry update
+    regp = BASE / "canon_registry.json"
+    if regp.exists():
+        reg = json.loads(regp.read_text(encoding="utf-8"))
+        reg["chapters"][str(ch)] = {"status": "pass" if result["pass"] else "FAIL",
+                                    "reviewer": reviewer, "violations": len(result["violations"])}
+        regp.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"chapter={ch} writer={writer} reviewer={reviewer} verdict={'PASS' if result['pass'] else 'FAIL'} violations={len(result['violations'])}")
     for v in result["violations"][:10]:
         print(f" - [{v.get('fact')}] {str(v.get('why'))[:160]}")
 
