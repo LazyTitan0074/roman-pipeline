@@ -4,7 +4,7 @@
       "name": "Annie",
       "age": "21",
       "physical_description": "College student; bratty on purpose but starved for maternal affection.",
-      "personality_traits": "Provocative on purpose, but the provocation is hunger for structure and discipline. 'Mommy' slip only after months of correction; becomes a constant. Eats, cries, pleads, then obeys without argument. NEVER: 'I don't need anyone.' 'I'm strong.' 'I'm not afraid.'",
+      "personality_traits": "Provocative on purpose, but the provocation is hunger for structure and discipline. First 'Mommy' slip in ch4; after that it becomes a constant. Eats, cries, pleads, then obeys without argument. NEVER: 'I don't need anyone.' 'I'm strong.' 'I'm not afraid.'",
       "background": "College student who intentionally acts out to provoke Catherine because she wants the structure, discipline, and 'Mommy' energy Catherine provides.",
       "motivations": "To be claimed, to have a firm hand, to feel safe through discipline.",
       "relationships": { "general": "Annie -> Catherine (student to claimed-mommy); Annie <-> Elena (best friends); Annie -> Catherine (ritual/claim); Annie -> Richard (useless) "},
@@ -22,7 +22,7 @@
       "motivations": "Absolute order, control, protection through discipline. Her love language is control and protection.",
       "relationships": { "general": "Catherine -> Annie (claimed-mommy); Catherine -> Elena (stepmother/authority); Catherine -> Richard (trophy husband, unfeeling); Catherine -> Cole (ex-sub, still subordinate)"},
       "role": "Antagonist / Interlocutor / Dominant figure",
-      "internal_conflicts": "Control vs the need to be needed; the line between care and possession; will she ever say she loves Annie?",
+      "internal_conflicts": "Control vs the need to be needed; the line between care and possession. She never says 'I love you'—her love language is control and protection.",
       "external_conflicts": "Cole's blackmail; Richard's irrelevance; rival enemies; the triad's stability.",
       "character_arc": "From ruthless logistics boss to the Velvet Empress whose absolute control becomes the empire's foundation."
     },
@@ -47,10 +47,10 @@
       "background": "Elena's father. To save himself from debt, he became Catherine's trophy husband. Catherine feels nothing for him.",
       "motivations": "To keep his debt away, to please Catherine, to disappear into irrelevance.",
       "relationships": { "general": "Richard -> Elena (father, irrelevant); Richard -> Catherine (trophy husband, unfeeling); Richard -> the empire (non-entity)"},
-      "role": "Non-entity / Trophies",
+      "role": "Non-entity / trophy husband",
       "internal_conflicts": "None material to the plot; his irrelevance is the point.",
-      "external_conflicts": "None; he is shut down by Catherine and forgotten.",
-      "character_arc": "From threatening husband to a pathetic trophy Catherine casually dismisses."
+      "external_conflicts": "None; he is shut down by Catherine off-page and forgotten.",
+      "character_arc": "Trophy husband from the start: weak, kept for appearances, never a plot driver. He is discussed, never staged, and never becomes a threat."
     },
     {
       "name": "Cole",

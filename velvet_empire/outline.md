@@ -1,5 +1,7 @@
 # Book Summary — The Velvet Empire
 
+> **Chronology gates:** `CANON.md` §Chapter Gates is authoritative. This outline must match it.
+
 Annie is a bratty college student who intentionally provokes Catherine, a ruthless 38-year-old logistics boss, to earn her strict maternal discipline. When Annie discovers Catherine is her best friend Elena's stepmother, the taboo deepens. The dynamic expands into a triad when Elena's drunken kiss forces Catherine to discipline them both. Meanwhile, Catherine neutralizes threats not with violence, but with absolute psychological dominance—including a former submissive who is now an FBI agent.
 
 # Chapter List
@@ -8,7 +10,7 @@ Annie is a bratty college student who intentionally provokes Catherine, a ruthle
 # Chapter Details
 ## Chapter 1: The Rescue
 ### Summary
-Annie is cornered by thugs after walking home at night. Catherine's entrance is calm, unhurried, and absolute: bodyguards handle the thugs, Catherine handles Annie. In the car ride, Catherine sees through Annie's tough act instantly. She gives Annie her coat and drops her off.
+Annie is cornered by thugs after walking home at night. Catherine's entrance is calm, unhurried, and absolute: she handles the thugs personally, without weapons. In the car ride, Catherine sees through Annie's tough act instantly. She gives Annie her coat and drops her off.
 
 ### Key Events
 - Annie is cornered by thugs.
@@ -102,10 +104,10 @@ Agent Cole (Catherine's ex-sub) tries to blackmail Catherine using his FBI resou
 
 ## Chapter 10: The Fallout
 ### Summary
-Richard tries to make a scene, but Catherine shuts him down. The three of them sit at the dinner table—the new dynamic is official. A rival business enemy tries to strike, but Catherine, Annie, and Elena (now trained by Catherine) dismantle them. The final scene: Catherine in the armchair, Annie on one knee, Elena on the other. The Velvet Empire is secure.
+Richard tries to make a scene, but Catherine shuts him down off-page—he is never staged. The three of them sit at the dinner table—the new dynamic is official. A rival business enemy tries to strike, but Catherine, Annie, and Elena (now trained by Catherine) dismantle them. The final scene: Catherine in the armchair, Annie on one knee, Elena on the other. The Velvet Empire is secure.
 
 ### Key Events
-- Richard makes a scene; Catherine shuts him down.
+- Richard tries to make a scene off-page; Catherine shuts him down without staging him.
 - Dinner table—the triad is official.
 - Rival enemy—Catherine, Annie, and Elena dismantle them.
 - Final scene: Catherine in the armchair, Annie on one knee, Elena on the other.

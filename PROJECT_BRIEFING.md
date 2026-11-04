@@ -37,7 +37,7 @@ The pipeline is the repo **roman-pipeline** at `/home/vlad/roman-pipeline` (gith
 │   └── ...                   <- build, verify, logs, etc.
 ├── velvet_empire/
 │   ├── .env                  <- environment variables (keys, paths, models)
-│   ├── CANON.md              <- canonical story facts (C01-C16, locked objects)
+│   ├── CANON.md              <- canonical story facts + chronology gates (C01-C15)
 │   ├── VOICE.md              <- character voices reference
 │   ├── BEAT_SHEET.md         <- 4-scene beat structure per chapter
 │   ├── characters.json       <- character roster (Annie, Catherine, Elena, ...)
@@ -46,7 +46,7 @@ The pipeline is the repo **roman-pipeline** at `/home/vlad/roman-pipeline` (gith
 │   ├── canon_registry.json   <- per-chapter status (status, reviewer, violations)
 │   ├── canon_verdict_chN.json <- machine-readable canon verdict for chapter N
 │   ├── canon_log.jsonl       <- append-only verification log
-│   ├── chapter_01.md through chapter_08.md  <- chapter texts (current state)
+│   ├── chapter_01.md through chapter_05.md  <- existing chapter texts (ch6-ch10 pending)
 │   └── (scenes/ may appear for intermediate artifacts)
 ├── venv/                     <- Python virtual environment (python 3.14)
 └── README.md                 <- pipeline command reference
@@ -68,7 +68,7 @@ Run commands from `/home/vlad/roman-pipeline` (repo root). Activate venv: `cd /h
 | Reviewer fallback | `OLLAMA/qwen2.5:7b`, then `GROQ/gpt-oss-120b`, then `MISTRAL/ministral-8b` | If primary reviewer fails or returns ambiguous |
 | Human spot-check | **Vlad** (the user) | Mandatory final review — reviewers miss ~50%. Never skip. |
 | Structural checker | `scripts/struct_check_v.py` (python) | Scene count, word count, cast presence, ending keywords |
-| Canon checker | `scripts/canon_check.py` (python) | Compliance with CANON.md rules C01-C16 |
+| Canon checker | `scripts/canon_check.py` (python) | Compliance with CANON.md rules C01-C15 |
 
 **Rule: reviewer model must differ from writer model.** The primary reviewer (gemini-2.5-flash-lite) must never be the same model that wrote the chapter.
 
@@ -186,32 +186,28 @@ These rules are enforced by the canon checker. **Only DECLARED facts in CANON.md
 
 ### Character rules
 
-- **Catherine** is clinical and quiet. She never raises her voice (C12). She never says "I love you" (C14). She never uses a weapon or a goon (C11). She shows no affection toward Richard (C15).
-- **Annie** never says "I love you" (C14). She is provocative but starved for structure. She says "I am yours" only after Catherine's correction (C13).
-- **Elena** is Annie's best friend; she is drunk at the party (ch4). She is the stepdaughter of Catherine.
-- **Richard** is a non-entity — zero presence in the text.
-- **Cole** appears from Chapter 9 onward only. Any mention of Cole before ch9 is a violation (C05).
-- **Sera** is named only in ch9 Lara-context scenes (C15).
+- **Catherine** is clinical and quiet. She never raises her voice (C12). She never says "I love you" (C14). She never uses a gun or a goon to solve a problem (C11). She feels nothing for Richard (C15).
+- **Annie** never says "I love you" (C14). She is provocative but starved for structure. She says "I am yours" for the first time only after Catherine's correction in **ch8** (C13). Her first "Mommy" slip is in **ch4** (C01).
+- **Elena** is Annie's best friend and Catherine's stepdaughter (C03). She gets drunk at the **ch7** party and kisses Annie (C10). She is not married.
+- **Richard** is a non-entity trophy husband. He may be discussed in dialogue or backstory, but he is never staged: no presence, no dialogue, no reaction (C04/C15).
+- **Cole** appears and is named only from **Chapter 9** onward. Any mention of Cole before ch9 is a violation (C05).
 
 ### Timeline rules
 
-- **C11 (Armed control):** Cars as transport are allowed. Only armed goons or guns as tools of control violate C11.
-- **C12 (Voice):** Catherine never raises her voice. A shouted line by Catherine is a real violation.
-- **C13 (Annie's submission):** Annie says "I am yours" after Catherine's correction (ch8). Before ch8, Annie may flirt or provoke, but must not claim ownership until Catherine's correction.
+- **C05 (Cole):** Cole may be named or appear only from ch9 onward. No "hints" and no name-drop in ch1–8. A vague reference to "her past" without the name is not a violation.
+- **C04/C15 (Richard):** Richard is never physically present, never speaks, never reacts. Mentioning him in backstory/dialogue is allowed; staging him is a violation.
+- **C13/C10 (Ownership):** Annie says "I am yours" only from ch8 onward, after Catherine's correction. Before ch8 she may flirt or provoke but must not claim ownership. Catherine saying "You are mine" is allowed in ch2 and ch4.
+- **C12 (Voice):** Catherine never raises her voice. A shouted or yelled line by Catherine is a violation.
+- **C11 (Power):** A car used as transport is allowed. Thugs carrying weapons is not a violation. Catherine directing armed security to control, threaten, or intimidate someone IS a violation.
 - **C14 (Never say "I love you"):** Neither Catherine nor Annie says "I love you" in any chapter.
-- **C15 (Richard):** Richard is a non-entity — zero presence. Never a plot driver, never shown affection toward him.
-- **C16 (Mira/Vela):** Mira and Vela appear from ch4 onward. Before ch4, they must not appear or be named (except vague "eastern-host" rumors in ch1-3).
-- **C10 (Kiss claim):** The "you are mine" claim belongs to Catherine (ch2, ch4). Elena's kiss is a separate event (ch7). Also, Annie saying "I am yours" before Catherine's correction (ch8) is a violation.
-- **C06 (The rescue):** The rescue event (ch1) is established. If a chapter contradicts the rescue, the checker flags it (e.g. mentioning a different rescue, or a contradiction in who saved whom).
-- **C09 (Brothel clients):** Pre-ch4 brothel clients must be young/experienced, rushed/clumsy, and never tend to the client's pleasure. A tender/attentive client before ch4 IS a C09 violation.
-- **C05 (Cole):** Cole appears from ch9 onward only. Any mention of Cole before ch9 IS a violation.
-- **C15 (Sera):** Sera is named only in ch9 Lara-context scenes. Any mention of Sera before ch9 IS a violation.
-- **C07 (Elowen):** Elowen appears/interacts with Leah in ch1 (Red Velvet Inn recognition) — CORRECT per C07. Never flag Elowen under C08.
-- **C08 (Lara):** Lara (Elowen) has no appearance, no name, no messages before ch4. After ch4, Lara may interact without naming (pronouns, "you", titles) — CORRECT, never flag under C08.
+- **C08 (Reveal):** Annie learns that Catherine is Elena's stepmother in **ch3**, at the dinner. After the reveal, later references are correct.
+- **C09 (The dynamic):** Annie's safeword "Red" exists and is honoured; she almost never uses it because structure is her safety.
+- **C06 (The rescue):** The rescue happens in ch1; Catherine handles the thugs personally, without weapons. A chapter that contradicts who saved whom is a violation.
+- **C01 (Mommy):** The word "Mommy" does not appear before ch4. First slip is in ch4; afterwards it becomes a constant.
 
 ### Timing gate
 
-For the chapter currently being checked, the checker must NOT claim the chapter is "pre-chN" when N >= 1. Everything allowed "from this chapter onward" is correct.
+For the chapter currently being checked, anything allowed "from chapter N onward" is correct when the checked chapter >= N. Do not call a chapter "pre-chN" when N >= 1.
 
 ---
 
@@ -233,11 +229,15 @@ Encoded in `struct_check_v.py`:
 ```json
 {
   "chapters": {
-    "1": {"status": "pass", "reviewer": "gemini-2.5-flash-lite", "violations": 0},
-    "2": {"status": "fail", "reviewer": "mistral/ministral-8b-latest", "violations": 3}
+    "1": {"status": "pass", "reviewer": "gemini-2.5-flash-lite", "violations": 0,
+          "text_sha256": "<sha256 of the exact text that was checked>", "at": "<iso timestamp>"}
   }
 }
 ```
+
+A `pass` is only valid while `text_sha256` matches the current chapter file. If the file changes,
+the entry is stale and must be re-checked. Other statuses used during reconciliation:
+`stale`, `invalid`, `missing`, `not_started`.
 
 Both `canon_check.py` and `struct_check_v.py` update this file automatically.
 
@@ -248,9 +248,9 @@ Both `canon_check.py` and `struct_check_v.py` update this file automatically.
 0. **Read `AUDIT_2026-11-04.md` first.** It supersedes the old status claims in
    this document (ch6–8 do not exist; ch1–5 verdicts are stale or invalid).
 1. **Read this document fully** — you have everything you need to act.
-2. **Check current state** — run `scripts/struct_check_v.py` and `scripts/canon_check.py` on each chapter to verify the latest status.
-3. **Fix ch1 canon** — identify the violation (likely C06 or C13), rewrite the chapter text, re-run checks.
-4. **Proceed in priority order** — ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10.
+2. **Check current state** — run `scripts/struct_check_v.py` and `scripts/canon_check.py` on each existing chapter to verify the latest status.
+3. **Re-run canon checks on ch1–ch5** with the corrected Velvet prompt (the story bible is reconciled; old verdicts are stale/invalid). Fix the text where the checker flags a real violation.
+4. **Write ch6–ch10** in order, following `CANON.md` §Chapter Gates.
 5. **After each chapter passes both checks**, update `canon_registry.json` and move to the next.
 6. **Report** — when all chapters are done, show the registry and the build command.
 

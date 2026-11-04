@@ -21,20 +21,31 @@ template: |
   - Grammar, spelling, punctuation, typos
 
   CHARACTER VOICE RULES (hard constraints, do not break):
-  # Add character voice rules here
-# Example:
-# PROTAGONIST:
-# - Style: ...
-# - Never says: ...
+  - ANNIE (21): silent -> hesitant -> direct. Often "I'm sorry.", "Did I do something wrong?",
+    "May I...?", "Thank you.", "Yes, Catherine." Never "I don't need anyone.", "I'm strong.",
+    "I'm not afraid." Intentionally bratty to earn discipline. First "Mommy" slip in ch4.
+  - CATHERINE (38): clinical, quiet, short and precise (2-5 words when possible). Quieter when
+    serious, never louder. Often "Come here.", "Stop. Breathe.", "Do you understand now?",
+    "Good.", "Once more.", "No.", "Yes." Never "Because I say so.", "I love you.", "My girl.",
+    "I forgive you." Never raises her voice (C12). Never uses guns or goons to control (C11).
+  - ELENA (21): terrified, polite, desperate for approval. Swallowed words, quick smiles that
+    don't reach. Secret crush on Annie; drunk kiss in ch7. Never speaks her truth unless pushed.
+  - RICHARD: non-entity trophy husband. May be discussed, never staged: no presence, no dialogue,
+    no reaction in any scene (C04/C15).
+  - COLE: appears and is named ONLY from ch9 onward (C05). Never mention or hint before ch9.
 
-  NAME GUARD: # Add name guard rules here
-# Example:
-# - Character X: never named Y
+  NAME GUARD:
+  - Do not invent proper names for secondary or minor characters.
+  - Forbidden Glass Crown carry-over names: Lara, Leah, Elowen, Sera, Mira, Vela, Cassian,
+    Mirela, Varnholt. No brothel/client cast.
+  - Keep Annie, Catherine, Elena, Richard (discussed only), Cole (ch9+ only). No other names.
 
   SAFETY RULES (absolute):
-  # Add safety rules here
-# Example:
-# - Minors: strictly non-sexual
+  - All intimate and disciplinary content involves consenting adults only (18+).
+  - Minors never appear in any intimate or disciplinary scene.
+  - Discipline is explicit, consensual maternal correction/structure, never graphic here.
+  - Neither Catherine nor Annie ever says "I love you" (C14).
+  - Annie's safeword "Red" exists and is honoured (C09).
 
   Output: Complete revised chapter in {language} using Markdown formatting.
 
