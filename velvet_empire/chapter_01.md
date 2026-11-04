@@ -3,456 +3,331 @@
 **Date:** October 30, 2026
 **Scene count:** 4
 **Language:** English
+
 ---
+
 ### Scene 1 — Walking Home
 
-The streetlights were the only things still on. The rest of the city had gone quiet. Annie could hear the hum of the distant highway, the wail of a siren far off, the rustle of wind through the trees. She could feel the cold seeping through her jacket, see her breath misting, and feel the weight of the day pressing down on her shoulders.
+The streetlights were the only things still on. The rest of the city had gone quiet. Annie could hear the hum of the distant highway, the wail of a siren far off, the rustle of wind through the bare trees. The cold came up through her shoes and settled in her bones.
 
-Annie had taken the long way home because the bridge path was known turf. Thugs patrolled the underpasses. Weren't we all kids supposed to stay in the lit zones and learn our corners? She had done both. Knows the corners, still got caught. She thought about the class she had skipped, the exam she had failed, the phone call she had not made to Catherine. She thought about Elena, her best friend, who would be waiting for her at the apartment. She thought about the structure she was running from and the structure she was starving for, and she was not sure which one was worse.
+She had taken the long way home because the short way was known turf. Thugs patrolled the underpasses, and everyone knew which corners to avoid. Annie knew all of them. She had still managed to get caught.
 
-A shadow shifted off to the left, and she stopped breathing.
+She had skipped class. She had failed the exam. There was a number in her phone she had not called, a name she had been given and had not used. She told herself she would call tomorrow. She had been telling herself that for a week.
 
-Three of them came down the alley, spread out across the street like a fence. Leather jackets, boots, hard edges. Annie stepped into the gutters, heart hammering, hands staying where they were—nothing tucked into pockets, because there wasn't anywhere to hide.
+Elena had texted twice. Annie had not answered.
 
-The lead one stopped directly in front of her. Looked down at her. Didn't look at her eyes. Looked at her mouth.
+A shadow shifted to her left, and she stopped breathing.
 
-"Hey."
+Three of them came out of the alley ahead of her, spread out across the pavement like a fence. Leather jackets, boots, hard edges. Annie stopped, her heart hammering, her hands where they were. There was nowhere to hide.
 
-The shadow over her did not loosen. It tightened.
+The lead one stopped in front of her. He looked down at her. He did not look at her eyes. He looked at her mouth.
 
-"Shop, shop," the man said. His voice was flat. Not a question, not a threat yet—just a statement of intent. "Shoplift. We don't ask where from. We don't ask what with it. We only count what you bring out the other side."
+*Hey.*
 
-Annie's hand twitched. She had a phone in her pocket—that was the whole problem. A phone meant a number, and a trace, and the long way around. She did not look at him. She looked at the street, at the empty pavement, at the space between her and death.
+*I don't have anything,* Annie said.
 
-"You're an idiot," she said.
+*Empty your pockets.*
 
-The man blinked. "What's wrong with you?"
+*I'm telling you, I don't—*
 
-"Learning life." An invitation to an easier death.
+*Then we'll take what you do have.*
 
-The other two crossed the line. One raised a hand; the others braced.
+The other two moved. One of them grabbed her shoulder, and the warmth of his hand was worse than the cold. Annie's breath came short. She thought about the phone in her pocket, the number in it, the name she had not called.
 
-Annie knew she had two seconds to run or nothing else would matter. She stepped backward into the shadow of the wall, and the unerring hand came through the gloom.
+*Let go of me,* she said.
 
-She made no noise. She made no move. She held her breath. The cold bit through her sweater, the pavement seeped through her shoes, and the man's breath smelled of beer and tobacco.
+The man laughed.
 
-The guy in front of her put a hand on her shoulder, warm and shockingly so. She felt the instant creep of something coming down behind her neck—and fell. Down on her knees.
+Then the air changed.
 
-"Shh."
+*Shh.*
 
-A voice. Low. Cold. It sat just behind the panic, steady, anchoring her. It was the kind of voice that made you stop breathing without telling you to stop.
+The voice came from the doorway behind them. Low. Cold. It sat just behind the panic, steady, anchoring her. It was the kind of voice that made you stop breathing without telling you to stop.
 
-"What are you doing?" she said. Her voice came out more steady than she felt. Her throat burned.
+The man holding Annie turned. He did not finish the turn.
 
-The man from the alley was already gone—swept away in a blur. He dropped to the ground right in the path Annie took to fall. She stared at him. He was not moving, not breathing. Just... gone.
+The woman came out of the doorway without hurrying. She was wearing a black coat, her chestnut hair rolled back from her face, her eyes bright and polished and utterly calm. She did not look at the other two. She looked at the hand on Annie's shoulder.
 
-"Don't look at me," a woman said, but her voice didn't tell him to stop.
+*Let go,* she said.
 
-"Like what?"
+The man did not let go.
 
-"No."
+She moved. Her hand closed around his wrist, turned it, and the man folded with a sound that was not quite a word. The second one came at her, and she stepped inside his reach, and he went down against the wall. The third pulled a knife.
 
-"Like what do you mean?"
+The woman stopped.
 
-The woman had come around the corner—exactly as she looked on the club posters, sleek black of the security uniforms: elegant, impossible, unhurrying. Chestnut hair rolled back from a peach-skin face. Eyes that looked polished but had not been cut.
+*Put it down,* she said.
 
-She looked down at Annie. She did not lean in. She did not touch her. She watched her for a half a second too long—and that half a second was all Annie needed to understand this was not a rescue.
+The man did not put it down.
 
-"Get up," the woman said.
+She took it from him. Annie did not see how. One moment the knife was in his hand, the next it was on the ground, and the woman's knee was in his stomach, and he was on the pavement, curling around himself.
 
-"When?"
+It had taken less than a minute.
 
-Because the man from the alley was still down there, and the air was getting cold, and the robbery went from a stall to a trip, and Annie did not know whether to watch the fall or count her heartbeats.
+The woman straightened her coat. She did not look at the men on the ground. She looked at Annie.
 
-"Don't," the woman said.
+*Get up,* she said.
 
-She did not move. She did not speak. She only watched.
+Annie realized she was on her knees. She did not remember falling. She stood, her legs unsteady, her breath ragged, and looked at the woman.
 
-The man from the alley fought her, a second before he stopped, because there was always a counter to a counter, and the counter came from the place where the air went quiet for a breath.
+*Are you police?*
 
-Annie felt her own body go limp.
+*No.*
 
-And when she stood, she did not look at the woman. She looked at the street. And she was afraid. She did not know it yet, but she was afraid.
+*Then who are you?*
+
+The woman looked at her for a moment. *Someone you were supposed to call.*
+
+Annie's stomach dropped.
+
+*Come,* the woman said, and walked toward the street.
+
 ---
+
 ### Scene 2 — The Entrance
 
-She never ran.
+Annie followed because the alternative was standing in an alley with three men on the ground.
 
-That was the first thing Annie understood about Catherine. The second was that Catherine had never once looked at her like a terrified girl. The third was that she did not ask where she was going, did not ask who got her here. The fourth was that she moved like someone who had already decided what would happen, and the world simply rearranged itself to fit her decision.
+The woman led her around the corner to a private garage. A black car waited under the lights. A driver in a dark suit stood by the door, his hands folded. Another man stood near the entrance with an earpiece in his ear. He did not look at Annie. He looked at the street.
 
-Annie walked backward under the shadow of the building, and when the woman turned the corner, she was already in front of her.
+The woman opened the car door herself.
 
-"Come."
+*Get in.*
 
-"With you?"
+Annie stopped. *Where are we going?*
 
-"Don't."
+*In.*
 
-Annie's question died in her throat.
+*That's not an answer.*
 
-Catherine did not answer, neither did she look away. She kept moving, a river moving over stones, and Annie followed because the sound of her footsteps was the only sound that made the panic stop rising.
+*No.*
 
-The steps twisted. The lights flickered. Downstairs, the air smelled of antiseptic and polish and something sharper.
+Annie looked at the car, at the driver, at the man with the earpiece. She should have run. She knew she should have run. Instead she heard herself say, *If you wanted to hurt me, you would not have bothered with the alley.*
 
-Catherine stopped at a door. She did not knock. She stepped up onto the hallway mat and held out her hand.
+The woman's mouth moved, almost a smile. *Get in.*
 
-"Get in."
+Annie got in.
 
-"Should I?"
+The car was warm and dark and smelled of leather and something clean. The woman sat beside her, not close, her hands folded in her lap. The driver closed the door, and the garage slid away.
 
-"Yes."
+*Who were they?* the woman asked.
 
-"What if—"
+*I don't know.*
 
-"Don't."
+*Why were you walking alone?*
 
-"Get in."
+*I always do.*
 
-Annie stepped up.
+*Not anymore.*
 
-The door opened.
+Annie turned her head. The woman was looking straight ahead.
 
-Inside, the air was thin and cool. A marble floor. A low ceiling. A security platform at the top, its lights buzzing with a quiet hum. Down below, the corridor was black and white with steel frames and blue motion lamps. Annie could see cameras in the corners, their red lights blinking like eyes. She could hear the hum of electricity, the faint crackle of speakers, the sound of a world that was always watching.
+*How do you know my name?*
 
-Catherine turned and walked toward the door. She did not look back. She did not look at the platform. She did not look at the guns. She did not look at the girl.
+*You were supposed to call me.*
 
-She held out her hand again.
+*I lost the number.*
 
-"Get in," she said.
+*No, you didn't.*
 
-Annie stepped up.
+Annie's face burned. She looked out the window. The city moved past, all gold and wet.
 
-The door opened. She walked through. He did not ask where she was going. She did not ask where he was going. They just walked.
+*What do you want?*
 
-The door closed behind them.
+*I want you to stop running.*
 
-Silence. The hum of the lights.
+*I'm not running.*
 
-"What?"
+The woman turned. Her eyes were the same color as the streetlights, and just as unreadable.
 
-"You came with me," Catherine said.
+*You skipped class. You failed an exam. You walked the long way home. You are running.*
 
-"You said don't."
+*From what?*
 
-"And you came," she said.
+*From the only person who would come for you.*
 
-"Because you told me to."
+Annie's throat closed. She wanted to say something sharp. She wanted to open the door and step out into the cold. She did neither.
 
-"That's not what you said."
+*You are not going anywhere,* the woman said.
 
-"It is."
+*That's a threat.*
 
-"No."
+*No. That is a promise.*
 
-"That's what I said."
+The car turned onto a wider street. The lights of the university district came up ahead, and Annie felt something in her chest loosen, and something else tighten.
 
-"I understood it differently."
-
-Catherine stopped. She turned. She looked at Annie.
-
-"You look at me like I'm giving you an order," Catherine said.
-
-"It is. So—should I have run away? Should I have stayed on the street and got killed?"
-
-"Why do you think I told you to come?"
-
-"I don't know."
-
-"That's the wrong answer."
-
-She moved toward the platform. The lights went on, one by one, until the space under the glass was a gallery of steel and shadow. A single chair. A glass. A vase with no flower.
-
-"What is this?"
-
-"A place to sit," Catherine said.
-
-"And the chair?"
-
-"Life is waiting."
-
-Annie looked at the chair. It was a plain chair, metal frame, leather seat, no cushions, no warmth. It looked like a chair that had been placed there for someone who was not supposed to be comfortable.
-
-"Are you going to save me?"
-
-"I saved you."
-
-"So why are you sending me to the cops?"
-
-"Because I told you to," Catherine said.
-
-Annie felt the words hit her, not cruel, but true. She was an idiot. She was twenty-one years old. She was afraid. And it was the last thing a grown woman needed.
-
-"Look at me," Catherine said.
-
-Annie looked at her.
-
-Catherine did not smile. She did not frown. She did not raise her voice. She simply said, "I did not send you out. I am the one who comes to you."
-
-Annie said nothing. She was too busy being afraid.
 ---
+
 ### Scene 3 — The Car Ride
 
-The car smelled of leather and synthetic air. It moved through streets that felt too clean for a city that never slept, with windows so dark you couldn't tell if the street was empty or if the sun was still up.
+They did not speak for three blocks.
 
-Catherine sat in the front seat. Annie in the back. The door closed. The engine ran. The road was silent.
+Annie watched the woman in the glass. She was not looking at Annie. She was looking at the city as if it were a map she had already memorized. Her hands were still. Her breathing was even. She did not fill the silence, and the silence did not seem to cost her anything.
 
-"Annie."
+*Three men,* the woman said.
 
-"Yeah."
+Annie blinked. *What?*
 
-"Who was chasing you?"
+*There were three.*
 
-"They were going to make me—such-you."
+*Yes.*
 
-"Come in. Mask."
+*Did they touch you?*
 
-A single plastic thing in her hand. Annie took it. It smelled of bleach and nothing else. She put it on.
+*One of them grabbed my shoulder.*
 
-The road blurred past the window. The rain had stopped. The road was dry. The city was asleep.
+*Which one?*
 
-"Who was chasing you?" Catherine repeated.
+*My left.*
 
-"Thugs."
+The woman looked at her shoulder. She did not reach out. She looked, and then she looked away.
 
-"How many?"
+*They won't touch you again.*
 
-"Three."
+*Did you kill them?*
 
-"Good. Then I saved you."
+*No.*
 
-"You did not do anything."
+*What did you do?*
 
-"I did."
+*I made them understand.*
 
-"Then why are you wearing a mask?"
+Annie looked at her hands. They were shaking. She put them between her knees to stop them.
 
-"Because I do not want you to see me."
+*Why did you save me?*
 
-"Why?"
+*Because you are worth saving.*
 
-"Because I want you to see me with your eyes."
+*You don't know me.*
 
-"That's not an answer."
+*I know enough.*
 
-"No."
+*What do you want from me?*
 
-"Then what's the good of a rescue if you're not going to look at me?"
+*I want you to stop running.*
 
-Catherine slowed. The car went straight. She did not flinch.
+*You said that already.*
 
-"You know who I am, Annie."
+*I meant it.*
 
-"I know you're the one I got in the back of the car after the thugs went down."
+The car stopped at a red light. The engine was silent. Outside, a group of students crossed the street, laughing, their breath white in the cold. Annie watched them the way you watch people from the wrong side of a window.
 
-"I know you survived it."
+*I was doing fine,* she said.
 
-"And now?"
+*You were on your knees in an alley.*
 
-Catherine looked at her. She did not say anything. She did not need to.
+*That's not fair.*
 
-"You are scared."
+*No. It is accurate.*
 
-"You don't know that."
+Annie's eyes burned. She looked away so the woman would not see.
 
-"I know it."
+*I don't have money,* she said. *I can't pay you.*
 
-"Then why are you not telling me to get out?"
+*I did not ask for money.*
 
-"Because you are not going anywhere."
+*Then what do you want?*
 
-"That's a threat."
+The woman was quiet for a moment. The light turned green. The car moved.
 
-"No. That is a promise."
+*I want you to call me tomorrow,* she said. *Before nine. You will tell me where you are, and what you are doing, and you will not lie to me.*
 
-Annie: "I am just a student. You don't even know me."
-Catherine: "You are twenty-one, a student at the city university, entirely out of your depth," Catherine said. Her voice was flat, factual, as if she were reading from a file she had already memorized.
+*And if I don't?*
 
-"And that's not the point."
+*I will come to you.*
 
-"Then what is?"
+Annie looked at her. *You don't even know where I live.*
 
-"Someone was waiting for you."
+*I know where you live.*
 
-"Foreign?"
+*What's your name?*
 
-"Was."
+*Catherine.*
 
-Catherine's eyes moved to the backseat.
+Annie said it back, quietly, testing the shape of it. *Catherine.*
 
-"Did you think I wouldn't notice?"
+*Yes.*
 
-"Of course I did."
+The car turned again. Annie's stomach turned with it.
 
-"Was it a friend?"
-
-"Maybe."
-
-"Or an enemy?"
-
-"Maybe."
-
-"Someone you love?"
-
-"Maybe."
-
-"That doesn't make it safer."
-
-"No."
-
-"Someone you love tries to keep you close. Someone you love tries to kill you. In my world, love isn't a shield. It's a reason to step in."
-
-"And now?"
-
-"Now you are in the car with me."
-
-"Why are we in a car?"
-
-"That is where I keep people."
-
-"For how long?"
-
-"Until they do not need to be kept."
-
-"Until they don't need to be kept?"
-
-"Until they can walk out of my doors and not need to."
-
-"I am not a dog," Annie said.
-
-"Yet."
-
-"Not a dog."
-
-"Not yet."
-
-Catherine stopped the car at a red light. The engine was silent. The cabin was cold. Annie could see her own breath in the air, could see the streetlights reflecting in the dark windows, could see the city passing by like a dream she was not part of.
-
-"You came with me," she said again.
-
-"And you told me to."
-
-"And I meant it."
-
-"Did you?"
-
-"Yes."
-
-Annie felt the silence build, like a kettle about to whistle. She did not know whether to be angry or relieved or scared. It was all the same.
-
-"Why did you save me?" she asked.
-
-Catherine did not answer. She just looked at her, a different look than before. The clinical look. The unyielding look.
-
-"Because you needed saving."
-
-"And I needed something else?"
-
-Catherine said nothing. The light stayed red.
 ---
+
 ### Scene 4 — The Coat and the Drop
 
-Catherine parked at the curb near the university. The lights were already on. Students were walking across the quads, laughing, phones in hands. The world was normal, and the world was not normal, and the woman in the driving seat looked like she belonged to a different species than the one that lived on this street.
+The car stopped at the curb near the university. The lights in the dormitories were on. Students moved behind the windows like figures in a film. The world was normal, and the world was not normal, and Catherine beside her did not look like she belonged to the same species as the people on the street.
 
-"Here," Catherine said.
+*Here,* Catherine said.
 
-Annie stepped out. The pavement was cold.
+Annie did not move. *You said you'd come to me.*
 
-"Ms. Estia," a security lieutenant said behind her. He took off his cap, a crisp salute.
+*I said I would. I did not say when.*
 
-"Ms. Estia?" The lieutenant froze. "I— I didn't know. I'm going to get an after-report."
+*That's not—*
 
-"I'll take it," Catherine said. "Ms. Estia is the name, remember."
+*Annie.*
 
-"Of course."
+The word stopped her. Catherine had not raised her voice. She had not even changed it. She had simply said her name, and Annie's whole body had gone still.
 
-"The lieutenant was wrong. The girl was right. It's me."
+*You will call me tomorrow,* Catherine said. *Before nine. And you will not make me come to you again.*
 
-"Sorry, Ms. Estia. The kids—"
+Annie opened the door. The cold hit her like a wall.
 
-"You don't know what your kids are doing. And neither do I."
+She stepped out. The pavement was freezing through her shoes. She turned back, because she did not know what else to do, and Catherine stepped out after her.
 
-Catherine stepped out of the car. Anna followed. There were a few heads turning—students, a guard, a clerk. A moment. A judgment.
+*You're leaving?*
 
-"Get in," Catherine said.
+*I am dropping you off.*
 
-"I'm not getting in."
+*That's not what I—*
 
-"Come."
+Catherine took off her coat.
 
-Annie hesitated. Catherine was waiting, and the waiting was colder than the cold. She stepped back into the car.
+She did it without ceremony, without asking. She stepped close, close enough that Annie could smell her—expensive soap, cold steel, something faintly like tobacco—and settled the coat over Annie's shoulders.
 
-"Get in," Catherine said again, and this time she was not asking.
+The coat was heavy. It was warm. It hung past Annie's hands and swallowed her, and it smelled like the woman who had stepped out of the doorway and changed the shape of the night.
 
-"In car?"
+*You will return it,* Catherine said.
 
-"Miss Estia. You are not here by accident. You are here to be found."
+*When?*
 
-"That doesn't sound like a person who's been saved before."
+*When I ask.*
 
-"I am not a person who saves you. I am a person who saves you from yourself."
+*Why are you giving it to me?*
 
-Annie got in. The doors locked.
+*Because you are cold.*
 
-"Who?" Annie said.
+Annie looked up at her. Catherine's face was calm. It was not kind. It was not warm. It was the face of someone who had already decided what would happen, and was waiting for the world to catch up.
 
-"Stop."
+*Will I see you again?* Annie asked.
 
-"No."
+*You will call me.*
 
-"Who?" Catherine repeated, quieter.
+*And if I don't?*
 
-"Who is going to save you?"
+*I will come to you.*
 
-"I said stop."
+Annie's throat tightened. *Why?*
 
-"Who?"
+Catherine looked at her for a long moment. The streetlight made her eyes bright. *Because you don't want to be saved, little pup,* she said. *You want to be claimed.*
 
-"Don't."
+Annie's breath caught.
 
-"It will take five seconds of questions."
+Catherine turned and got back into the car. The window rolled down. She looked up at Annie one last time.
 
-"I know."
+*Who is going to save you?*
 
-"Who?"
+Annie did not answer. She did not know how.
 
-"Five seconds."
+The window rolled up. The car pulled away from the curb, and the red lights shrank, and the city swallowed it.
 
-"Annie."
+Annie stood on the pavement in a coat that was too big for her. She should have been afraid. She had been cornered by three men, and a stranger had taken her into a car, and now she was standing alone in the dark with the stranger's coat around her shoulders and a number in her phone she had not called.
 
-"Okay."
+She was not afraid.
 
-"Good."
+She pulled the coat tighter. It was warm. It smelled like Catherine.
 
-Catherine looked at her. She did not smile. She did not lower her voice. She simply said, "If you want to be safe, you will do what I say. And if you want to be safe, you will not move."
+She walked home. She did not call the number that night.
 
-"Now?"
-
-"Now."
-
-"Will you keep me?"
-
-"Yes."
-
-"Why did you save me?"
-
-"Because you are worth saving."
-
-"Then why is it so cold in here?"
-
-"Because we are in a car."
-
-"Then you will walk."
-
-"And I'll be free."
-
-"No."
-
-"You'll be mine."
-
-"Then you will cry."
-
-Annie stared at her. The car was silent. She thought about the thugs, the alley, and the way Catherine had appeared out of nowhere.
-
-"Who is going to save you?"
+She did not have to. She knew she would see her again.
 
 *End of Chapter*

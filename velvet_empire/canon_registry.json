@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated_at": "2026-11-04T08:31:03.843011+00:00",
+    "updated_at": "2026-11-04T08:41:08.032574+00:00",
     "reconciled_by": "AUDIT_2026-11-04.md",
     "note": "Registry reconciled with the files on disk. A chapter can only have status 'pass'/'FAIL' after a canon check whose text_sha256 matches the current manuscript. Older PASS entries were removed: ch1-4 verdicts predate the current text, ch5 PASS was a confirmed false negative, and ch6-8 have no manuscript in the project root.",
     "orphan_verdicts": {
@@ -11,17 +11,30 @@
     "verification_note": "Re-ran canon_check on ch1-5 on 2026-11-04 with the corrected Velvet prompt and reviewer != writer. Primary reviewer gemini-2.5-flash-lite produced false negatives (ch2/ch3/ch4 PASS) and non-deterministic output (ch5 first 3 violations, then 1 on the same sha256). A mistral/ministral-8b-latest cross-check caught the real violations but also produced false positives. Automated verdicts are recorded as 'automated_verdict'; the 'status' field below is the manually verified truth, with line evidence.",
     "chapter_fix_note": "ch2-ch4 received surgical fixes; ch5 was rewritten to outline.md. Re-ran canon_check with the real writer (openrouter/nvidia/nemotron-3-ultra-550b-a55b:free) so reviewer != writer: ch2-ch5 PASS. Because the primary reviewer is unreliable, every PASS was manually verified and cross-checked with mistral/ministral-8b-latest. The Mistral run produced only false positives (Catherine's 'You are mine' is allowed in ch2/ch4; Richard is discussed but never staged in ch3).",
     "chapter_6_note": "ch6 written to outline.md and BEAT_SHEET.md. Automated PASS (groq/gpt-oss-120b). Manual verification and mistral/ministral-8b-latest cross-check found only false positives: 'I want you to keep me' is the required admission, not the banned 'I am yours'; 'Mommy' is allowed from ch4; 'That's not the same as love' is a negation, not 'I love you'; Richard is discussed, never staged.",
-    "chapter_7_note": "ch7 written to outline.md and BEAT_SHEET.md. Automated PASS (gemini-2.5-flash-lite). Manual verification and mistral/ministral-8b-latest cross-check found only non-findings: security is present for protection and never used to control or intimidate; Richard is not staged; no 'I am yours'; 'love' appears only in questions, never as 'I love you'; Catherine never raises her voice."
+    "chapter_7_note": "ch7 written to outline.md and BEAT_SHEET.md. Automated PASS (gemini-2.5-flash-lite). Manual verification and mistral/ministral-8b-latest cross-check found only non-findings: security is present for protection and never used to control or intimidate; Richard is not staged; no 'I am yours'; 'love' appears only in questions, never as 'I love you'; Catherine never raises her voice.",
+    "chapter_1_note": "ch1 fully rewritten: the previous text was corrupt (Anna, Ms. Estia, broken dialogue), not merely missing the coat beat. New text keeps the canonical beats: thugs corner Annie; Catherine saves her personally, no weapons; the coat; the little-pup line; Annie is hooked on the authority. The name 'Catherine' is only used after Annie learns it in the car. Automated PASS (gemini-2.5-flash-lite); mistral/ministral-8b-latest cross-check returned 0 violations.",
+    "reviewer_policy": "Automated reviewer is advisory; manual verification is mandatory."
   },
   "chapters": {
     "1": {
       "status": "pass",
       "reviewer": "gemini-2.5-flash-lite",
       "violations": 0,
-      "text_sha256": "e9530c1ecec917e96021b53db6ce2eaa10d5eeeec65b2cfd6ab31a2b1f10953f",
-      "at": "2026-11-04T08:13:19.483922+00:00",
-      "automated_verdict": "PASS",
-      "note": "No CANON violation found. Structural note: outline beat 'She gives Annie her coat' is missing from the prose (scene 4 is only titled 'The Coat and the Drop'). This is an outline/structure issue, not a CANON rule."
+      "text_sha256": "086ae9759340f308f67b10ebab917b5ef19ac0131c6235c8829b7a54d6b93a65",
+      "at": "2026-11-04T08:40:33.501953+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:41:08.032574+00:00",
+      "manual_evidence": [
+        "C11: Catherine saves Annie personally and without weapons; the thug's knife is disarmed, no gun appears, and the security staff are present only for protection.",
+        "Coat beat: Catherine takes off her coat and puts it on Annie at the drop-off.",
+        "C01: Annie is a college student; no 'Mommy' before ch4; no age contradiction.",
+        "C12: Catherine never raises her voice. C13: no 'I am yours'. C14: no 'I love you'. C05: no Cole. C15: no Richard.",
+        "POV: the narration calls her 'the woman' until Annie asks her name; 'Catherine' appears only after the reveal in the car.",
+        "Canonical lines present: 'You are not going anywhere.' / 'That is a promise.' / 'You don't want to be saved, little pup. You want to be claimed.'",
+        "Structure: 4 scene headings; 1901 words; chapter ends on a complete sentence."
+      ],
+      "mistral_cross_check": "0 violations (final text)",
+      "note": "Automated PASS confirmed by manual verification; full rewrite removes the corrupt legacy text."
     },
     "2": {
       "status": "pass",
