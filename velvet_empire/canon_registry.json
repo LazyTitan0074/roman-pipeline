@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated_at": "2026-11-04T08:55:49.486430+00:00",
+    "updated_at": "2026-11-04T08:59:35.469202+00:00",
     "reconciled_by": "AUDIT_2026-11-04.md",
     "note": "Registry reconciled with the files on disk. A chapter can only have status 'pass'/'FAIL' after a canon check whose text_sha256 matches the current manuscript. Older PASS entries were removed: ch1-4 verdicts predate the current text, ch5 PASS was a confirmed false negative, and ch6-8 have no manuscript in the project root.",
     "orphan_verdicts": {
@@ -16,7 +16,8 @@
     "reviewer_policy": "Automated reviewer is advisory; manual verification is mandatory.",
     "chapter_2_note": "ch2 setting repaired after the ch1 rewrite: the chapter now runs dorm (morning) -> campus (noon) -> penthouse study (night), instead of mixing a house with a driveway, a hallway, and 'Come home'. References to ch1 were aligned (the alley, 'You are not going anywhere', 'That is a promise', the coat put on her shoulders). Annie no longer answers 'Yes' to 'You are mine'; she stays silent and swallows the words, so C13 is unambiguous. Automated PASS; Mistral cross-check produced only false positives (its own text says 'no violation' while still counting the item).",
     "chapter_8_note": "ch8 written from BEAT_SHEET.md and outline.md (Version A): The Setup, Elena's Discipline, Annie's Discipline, The Triad. Elena is corrected first for getting drunk and endangering herself; Annie second for letting the kiss happen and not stopping it. The safeword 'Red' and an explicit open door come before any discipline, so the scene is consensual. Annie says 'I am yours' for the first time only after her correction. No Cole, no Richard, no literal 'I love you'. Automated PASS; Mistral cross-check returned 0 violations.",
-    "chapter_9_note": "ch9 written from BEAT_SHEET.md and outline.md: Cole Arrives, The Threat, The Correction, The New Order. Cole is named for the first time, with no earlier appearance in ch1-ch8. He threatens Catherine with an FBI file, is defeated by being put over her knee, and is sent away; no weapons, no goons. Annie and Elena watch, and Catherine explains afterward. Automated PASS; mistral/ministral-8b-latest cross-check returned 0 violations."
+    "chapter_9_note": "ch9 written from BEAT_SHEET.md and outline.md: Cole Arrives, The Threat, The Correction, The New Order. Cole is named for the first time, with no earlier appearance in ch1-ch8. He threatens Catherine with an FBI file, is defeated by being put over her knee, and is sent away; no weapons, no goons. Annie and Elena watch, and Catherine explains afterward. Automated PASS; mistral/ministral-8b-latest cross-check returned 0 violations.",
+    "chapter_10_note": "ch10 written from BEAT_SHEET.md and outline.md: The Morning After, The Choice, The Conversation, The Ending. Richard's attempt to make a scene is reported, never staged: he is discussed in dialogue and stays upstairs. The triad becomes official at dinner, Annie and Elena help dismantle the rival Marlowe with paper and phone calls, and the final image is Catherine in the armchair with both girls at her knees. Cole is neither named nor present. No 'I love you'. Automated PASS; Mistral cross-check returned only self-contradicting false positives."
   },
   "chapters": {
     "1": {
@@ -192,9 +193,25 @@
       "note": "Automated PASS (groq/gpt-oss-120b, reviewer != writer) confirmed by manual verification."
     },
     "10": {
-      "status": "not_started",
-      "reviewer": null,
-      "violations": null
+      "status": "pass",
+      "reviewer": "groq/gpt-oss-120b",
+      "violations": 0,
+      "text_sha256": "200689bc5159f76f33a6dd3e75905fc1dd62d50ea11e8c9bb211950d03bae24d",
+      "at": "2026-11-04T08:59:04.867461+00:00",
+      "manual_verified": true,
+      "manual_verified_at": "2026-11-04T08:59:35.469202+00:00",
+      "manual_evidence": [
+        "C15/C04: Richard is only discussed ('He made a scene last night', 'He is upstairs'); he never appears, speaks, or reacts on the page.",
+        "C05: Cole is neither named nor present; the Bureau has 'gone quiet'.",
+        "C14: no literal 'I love you' from Catherine or Annie.",
+        "C11: no weapons or goons; the rival Marlowe is dismantled with a port call, an insurance clause, and a bank call.",
+        "C12: Catherine never raises her voice.",
+        "C13: Annie says 'I want to stay' and negotiates terms; she does not repeat an ownership claim in this chapter.",
+        "Outline payoff: Richard's scene is off-page, the triad is official at dinner, the rival is dismantled, and the final image is Catherine in the armchair with Annie on one knee and Elena on the other.",
+        "Structure: 4 scene headings; 2353 words; ends on 'The triad was official, and the Velvet Empire was secure.'"
+      ],
+      "mistral_cross_check": "9 items, all self-contradicting false positives (each says 'no violation' in its own text)",
+      "note": "Automated PASS (groq/gpt-oss-120b, reviewer != writer) confirmed by manual verification."
     }
   }
 }
