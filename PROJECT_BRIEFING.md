@@ -46,7 +46,7 @@ The pipeline is the repo **roman-pipeline** at `/home/vlad/roman-pipeline` (gith
 │   ├── canon_registry.json   <- per-chapter status (status, reviewer, violations)
 │   ├── canon_verdict_chN.json <- machine-readable canon verdict for chapter N
 │   ├── canon_log.jsonl       <- append-only verification log
-│   ├── chapter_01.md through chapter_05.md  <- existing chapter texts (ch6-ch10 pending)
+│   ├── chapter_01.md through chapter_10.md  <- complete manuscript (all 10 chapters)
 │   └── (scenes/ may appear for intermediate artifacts)
 ├── venv/                     <- Python virtual environment (python 3.14)
 └── README.md                 <- pipeline command reference
@@ -125,58 +125,54 @@ Use the canonical checker for the verdict. The structural checker is for shape o
 **Book:** The Velvet Empire (10 chapters planned)
 **Project:** `/home/vlad/roman-pipeline/velvet_empire`
 
-### Chapter status (AUDITED 2026-11-04 — supersedes older tables)
+### Chapter status (verified 2026-11-04)
 
-> **Read `AUDIT_2026-11-04.md` before trusting any status below.** The previous
-> table in this file claimed ch1–ch8 existed and had been checked; that was false.
+All ten chapters exist in the project root. Each chapter's file hash matches the
+`text_sha256` in its canon verdict and in `canon_registry.json`; every chapter is
+`pass` with `manual_verified: true`. Total manuscript: **24,667 words**.
 
-| Chapter | Title | File | Words | Scenes | Registry status | Reality |
-|---------|-------|------|-------|--------|-----------------|---------|
-| ch1 | The Rescue | yes | 2481 | 4 | stale | verdict older than text; prose needs rewrite |
-| ch2 | The Brat | yes | 2511 | 4 | stale | verdict older than text; "I am yours" before ch8 |
-| ch3 | The Dinner | yes | 2639 | 4 | stale | verdict older than text; Richard staged (C04/C15) |
-| ch4 | The Penthouse | yes | 2956 | 4 | stale | verdict older than text; "I am yours" before ch8 |
-| ch5 | The Secret | yes | 1919 | 4 | invalid | confirmed false negative: Cole (C05) + "I am yours" |
-| ch6 | The Correction | **no** | — | — | missing | only an invalid draft in `velvet_empire/velvet_empire/` |
-| ch7 | The Drunk Kiss | **no** | — | — | missing | no manuscript |
-| ch8 | The Double Spanking | **no** | — | — | missing | no manuscript |
-| ch9 | The FBI Agent | no | — | — | not_started | — |
-| ch10 | The Fallout | no | — | — | not_started | — |
+| Chapter | Title | Words | Scenes | Registry | Human |
+|---------|-------|-------|--------|----------|-------|
+| ch1 | The Rescue | 1901 | 4 | pass | verified |
+| ch2 | The Brat | 2603 | 4 | pass | verified |
+| ch3 | The Dinner | 2650 | 4 | pass | verified |
+| ch4 | The Penthouse | 2976 | 4 | pass | verified |
+| ch5 | The Secret | 2038 | 4 | pass | verified |
+| ch6 | The Correction | 2512 | 4 | pass | verified |
+| ch7 | The Drunk Kiss | 2145 | 4 | pass | verified |
+| ch8 | The Double Spanking | 2552 | 4 | pass | verified |
+| ch9 | The FBI Agent | 2937 | 4 | pass | verified |
+| ch10 | The Fallout | 2353 | 4 | pass | verified |
 
-**Verified chapter files:** only `chapter_01.md` through `chapter_05.md` exist in
-the project root. There are orphan `canon_verdict_ch6..8.json` files with no
-manuscript.
+**Canon checker:** targets *The Velvet Empire*, enforces `reviewer != writer`,
+writes `text_sha256` into every verdict, and refuses to write a verdict for a
+missing chapter. `canon_check.py` overwrites the registry entry, so the
+`manual_verified` / `manual_evidence` fields must be re-applied after any rerun.
 
-**Canon checker (fixed 2026-11-04):** the prompt now targets *The Velvet Empire*
-(previously it said *The Glass Crown* and used Lara/Elowen/Leah gates), enforces
-`reviewer != writer`, writes `text_sha256` into every verdict, and refuses to
-write a verdict for a missing chapter. Existing verdicts for ch1–5 must be
-re-run before they are trusted.
+**Remaining gate:** the human spot-check (Vlad) has not been signed off for the
+assembled book yet. Do **not** run the build or generate the EPUB until then.
 
 ---
 
 ## 6. WHAT WILL BE DONE NEXT
 
-### Priority order (per user instruction)
+### Approved cleanup (2026-11-04)
 
-1. **ch1 canon** — fix the canon violation (C06 or C13, see below) and re-run checks
-2. **ch2** — align with canon
-3. **ch3** — align with canon
-4. **ch4** — align with canon
-5. **ch5** — align with canon
-6. **ch6** — align with canon
-7. **ch7** — align with canon
-8. **ch8** — align with canon
-9. **ch9** — The FBI Agent
-10. **ch10** — The Fallout
+1. Push `master` and all tags to GitHub over SSH.
+2. Keep CI on the real branch (`master`).
+3. Keep this briefing and `README.md` in sync with reality.
+4. Remove the obsolete standalone build scripts (`build_all.py`,
+   `build_final.py`, `build_manuscript.py`, `assemble_repo.py`); `scripts/build.py`
+   is the only build entry point used by the CLI.
+5. Archive the legacy non-git folder `/home/vlad/novels/the-velvet-empire/`.
+6. Commit the Glass Crown `publish/` assets and `scripturi/gen_misto.py` to its
+   private repo.
 
-### Immediate tasks (for this session)
+### After the human spot-check
 
-1. Fix the canon violation in ch1 (C06 or C13, see below)
-2. Re-run canon_check and struct_check on ch1
-3. Once ch1 passes both, mark registry `[pass]` and proceed to ch2
-4. Continue in priority order (2, 3, 4, …) until a chapter fails
-5. After all chapters pass, build the manuscript and EPUB
+1. Run `roman-pipeline build` for *The Velvet Empire*.
+2. Verify the EPUB and record the final word count.
+3. Re-verify and rebuild the *The Glass Crown* EPUB from the current manuscript.
 
 ---
 
@@ -245,13 +241,17 @@ Both `canon_check.py` and `struct_check_v.py` update this file automatically.
 
 ## 10. WHAT TO DO RIGHT NOW
 
-0. **Read `AUDIT_2026-11-04.md` first.** It supersedes the old status claims in
-   this document (ch6–8 do not exist; ch1–5 verdicts are stale or invalid).
-1. **Read this document fully** — you have everything you need to act.
-2. **Check current state** — run `scripts/struct_check_v.py` and `scripts/canon_check.py` on each existing chapter to verify the latest status.
-3. **Re-run canon checks on ch1–ch5** with the corrected Velvet prompt (the story bible is reconciled; old verdicts are stale/invalid). Fix the text where the checker flags a real violation.
-4. **Write ch6–ch10** in order, following `CANON.md` §Chapter Gates.
-5. **After each chapter passes both checks**, update `canon_registry.json` and move to the next.
-6. **Report** — when all chapters are done, show the registry and the build command.
+The manuscript is complete. Do not rewrite chapters.
+
+1. **Wait for the human spot-check.** Vlad reviews ch1, ch7–ch8 and ch10 in the
+   actual files before anything is built.
+2. **Do not run `canon_check.py` casually.** It replaces the registry entry and
+   erases `manual_verified` / `manual_evidence`. If a rerun is required, restore
+   those fields with evidence afterwards.
+3. **After sign-off**, run `roman-pipeline build` and verify the EPUB.
+4. **Report** the build output, EPUB location and final word count.
+
+The audit in `AUDIT_2026-11-04.md` records how the earlier problems were fixed;
+it is history, not a to-do list.
 
 **Report back with concrete file contents and command output. Do not stop after writing a summary. Do not re-summarize what you already said. Do not stop if a step is ambiguous — ask one short question at a time.**

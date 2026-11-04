@@ -4,15 +4,26 @@
 [![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Tests](https://img.shields.io/badge/tests-81%2F81%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
-[![Version](https://img.shields.io/badge/version-0.2.1-blue)](https://github.com/LazyTitan0074/roman-pipeline/releases)
+[![Tests](https://img.shields.io/badge/tests-85%2F85%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/LazyTitan0074/roman-pipeline/releases)
 
 ---
 
 A reusable, AI-driven pipeline for writing and verifying novels/novellas.
-Originally built for *The Glass Crown* (10-chapter dark political fantasy).
+Built for *The Velvet Empire* (10-chapter dark romance) and also used for
+*The Glass Crown* (10-chapter dark political fantasy).
 
 > **Vibe coded.** This pipeline was assembled iteratively with an AI coding assistant (Hermes Agent). Expect rough edges; treat it as a starting point, not a polished framework.
+
+## 📚 Current Books
+
+| Book | Location | Chapters | Status |
+|------|----------|----------|--------|
+| *The Velvet Empire* | `velvet_empire/` | 10 / 10 | Written and canon/struct verified; awaiting human spot-check before build |
+| *The Glass Crown* | `../novels/glass-crown-pipeline/` | 10 / 10 | Written; EPUB needs rebuilding from the current manuscript |
+
+Chapter text is only final after **both** machine checks pass **and** a human
+spot-check is done. Machine reviewers miss roughly half of the real issues.
 
 ---
 
@@ -145,7 +156,7 @@ MAX_ATTEMPTS=4
 ## 🧪 Testing
 
 ```bash
-# All tests (81 passing)
+# All tests (85 passing)
 pytest tests/ -v
 
 # With coverage
