@@ -1,0 +1,32 @@
+{
+  "chapter": 1,
+  "pass": true,
+  "scenes": {
+    "found": 4,
+    "expected": 4,
+    "pass": true
+  },
+  "words": {
+    "count": 2481,
+    "expected": 2000,
+    "tolerance": 1000,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "annie",
+      "catherine"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": "Annie is hooked on the authority.",
+    "hits": [
+      "annie"
+    ],
+    "pass": true
+  },
+  "text_sha256": "e9530c1ecec917e96021b53db6ce2eaa10d5eeeec65b2cfd6ab31a2b1f10953f",
+  "at": "2026-11-04T08:34:18.334797+00:00"
+}

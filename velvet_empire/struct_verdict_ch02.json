@@ -1,0 +1,33 @@
+{
+  "chapter": 2,
+  "pass": true,
+  "scenes": {
+    "found": 4,
+    "expected": 4,
+    "pass": true
+  },
+  "words": {
+    "count": 2596,
+    "expected": 2000,
+    "tolerance": 1000,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "annie",
+      "catherine"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": "First kiss—the claim.",
+    "hits": [
+      "first",
+      "claim"
+    ],
+    "pass": true
+  },
+  "text_sha256": "8ea2a651c024c16418b15ca4066db1183829bef35e8218787793cb3f9169e6c5",
+  "at": "2026-11-04T08:34:18.399970+00:00"
+}

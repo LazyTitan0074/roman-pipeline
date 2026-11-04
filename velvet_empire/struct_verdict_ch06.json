@@ -1,0 +1,33 @@
+{
+  "chapter": 6,
+  "pass": true,
+  "scenes": {
+    "found": 4,
+    "expected": 4,
+    "pass": true
+  },
+  "words": {
+    "count": 2512,
+    "expected": 2000,
+    "tolerance": 1000,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "annie",
+      "catherine"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": "The slate is clean.",
+    "hits": [
+      "slate",
+      "clean"
+    ],
+    "pass": true
+  },
+  "text_sha256": "f8917b892a8b202e4c5f1349aee23d31856b9d38a98019a070abe3c192cb95e1",
+  "at": "2026-11-04T08:34:18.664660+00:00"
+}

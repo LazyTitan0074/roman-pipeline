@@ -4,8 +4,8 @@
 Checks:
   1. SCENES - scene-heading count (### Scene N) matches expected
   2. WORDS  - word count within tolerance of (n_scenes * words-per-scene)
-  3. CAST   - every characters.json character appears >=1 (staging-banned
-              names absent -- velvet has no strict pre-chN gates)
+  3. CAST   - per-chapter expected cast present (mirrors CANON Chapter Gates;
+              Richard is never staged, so he is never required)
   4. ENDING - the chapter lands where the outline says (last-scene keywords
               present in the closing tail)
 
@@ -22,16 +22,30 @@ Stdlib only, UTF-8.
 """
 
 import argparse
+import hashlib
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_PROJ = SCRIPT_DIR / "velvet_empire"
 
-# Characters that MUST appear in every chapter (per canons C01-C16)
-MAIN_CHARS = ["annie", "catherine", "elena"]
+# Cast that must be present, per chapter (mirrors CANON.md Chapter Gates).
+# Richard is intentionally absent: he is discussed, never staged.
+EXPECTED_CAST = {
+    1: ["annie", "catherine"],
+    2: ["annie", "catherine"],
+    3: ["annie", "catherine", "elena"],
+    4: ["annie", "catherine"],
+    5: ["annie", "catherine", "elena"],
+    6: ["annie", "catherine"],
+    7: ["annie", "catherine", "elena"],
+    8: ["annie", "catherine", "elena"],
+    9: ["annie", "catherine", "elena", "cole"],
+    10: ["annie", "catherine", "elena"],
+}
 
 
 STOPWORDS = set("""
@@ -39,10 +53,6 @@ STOPWORDS = set("""
 a an and are as at be but by for from had has have her his him in into is it
 its of on or she that the their them they this to was were will with you your
 """.split())
-
-
-def norm_name(n):
-    return n.strip().lower()
 
 
 def keywords(text, limit=8):
@@ -58,7 +68,7 @@ def keywords(text, limit=8):
 def load_outline_endings(outline_path):
     text = outline_path.read_text(encoding="utf-8")
     endings = {}
-    for m in re.finditer(r"^## Chapter (\d+):.*?(?=^## Chapter |\\Z)", text, re.M | re.S):
+    for m in re.finditer(r"^## Chapter (\d+):.*?(?=^## Chapter |\Z)", text, re.M | re.S):
         ch = int(m.group(1))
         bullets = re.findall(r"^- (.+)$", m.group(0), re.M)
         if bullets:
@@ -100,51 +110,57 @@ def main():
     word_pass = abs(words - expected_words) <= word_tol
     print(f"[{'PASS' if word_pass else 'FAIL'}] words: {words} (expected ~{expected_words}, tol ±{int(word_tol)})")
 
-    # 3. Cast presence - only MAIN_CHARS must appear in every chapter
-    chars_file = proj / "characters.json"
-    cast_pass = True
-    if chars_file.exists():
-        try:
-            data = json.loads(chars_file.read_text(encoding="utf-8"))
-            character_list = data.get("characters", data if isinstance(data, list) else [])
-            names = [c.get("name", "") for c in character_list if isinstance(c, dict)]
-            main_names = [n for n in names if norm_name(n) in MAIN_CHARS]
-            if main_names:
-                missing = [n for n in main_names if norm_name(n) not in text.lower()]
-                cast_pass = len(missing) == 0
-                if not cast_pass:
-                    print(f"[{'FAIL' if cast_pass else 'PASS'}] cast: missing major={missing}")
-                else:
-                    print(f"[{'PASS' if cast_pass else 'FAIL'}] cast: major present")
-            else:
-                cast_pass = True
-                print(f"[{'PASS' if cast_pass else 'FAIL'}] cast: no major characters")
-        except Exception as e:
-            cast_pass = True
-            print(f"[{'PASS' if cast_pass else 'FAIL'}] cast: error ({e})")
+    # 3. Cast presence - per-chapter expected cast from CANON Chapter Gates
+    expected_cast = EXPECTED_CAST.get(args.chapter, [])
+    lowered = text.lower()
+    missing = [n for n in expected_cast if n not in lowered]
+    cast_pass = len(missing) == 0
+    if cast_pass:
+        print(f"[PASS] cast: expected present={expected_cast}")
     else:
-        cast_pass = True
-        print(f"[{'PASS' if cast_pass else 'FAIL'}] cast: no characters.json")
+        print(f"[FAIL] cast: missing={missing} expected={expected_cast}")
 
     # 4. Ending keywords
     outline = proj / "outline.md"
     end_pass = True
+    hits = []
+    expected_ending = None
     if outline.exists():
         endings = load_outline_endings(outline)
-        if args.chapter in endings:
+        expected_ending = endings.get(args.chapter)
+        if expected_ending is not None:
             tail = " ".join(lines[-50:])
-            key_words = keywords(endings[args.chapter], limit=6)
+            key_words = keywords(expected_ending, limit=6)
             hits = [w for w in key_words if w in tail.lower()]
             end_pass = len(hits) >= 1
-            print(f"[{'PASS' if end_pass else 'FAIL'}] ending: hits={hits}")
+            print(f"[{'PASS' if end_pass else 'FAIL'}] ending: hits={hits} expected={expected_ending!r}")
         else:
             end_pass = True
-            print(f"[{'PASS' if end_pass else 'FAIL'}] ending: no expected ending for ch{args.chapter}")
+            print(f"[PASS] ending: no expected ending for ch{args.chapter}")
     else:
         end_pass = True
-        print(f"[{'PASS' if end_pass else 'FAIL'}] ending: no outline.md")
+        print("[PASS] ending: no outline.md")
 
     all_pass = scene_pass and word_pass and cast_pass and end_pass
+
+    verdict = {
+        "chapter": args.chapter,
+        "pass": all_pass,
+        "scenes": {"found": scene_count, "expected": expected_scenes, "pass": scene_pass},
+        "words": {
+            "count": words,
+            "expected": expected_words,
+            "tolerance": int(word_tol),
+            "pass": word_pass,
+        },
+        "cast": {"expected": expected_cast, "missing": missing, "pass": cast_pass},
+        "ending": {"expected": expected_ending, "hits": hits, "pass": end_pass},
+        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "at": datetime.now(timezone.utc).isoformat(),
+    }
+    verdict_path = proj / f"struct_verdict_ch{args.chapter:02d}.json"
+    verdict_path.write_text(json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     print(f"STRUCT {'PASS' if all_pass else 'FAIL'} ch{args.chapter}")
     sys.exit(0 if all_pass else 1)
 

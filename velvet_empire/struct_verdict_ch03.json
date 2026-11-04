@@ -1,0 +1,35 @@
+{
+  "chapter": 3,
+  "pass": true,
+  "scenes": {
+    "found": 4,
+    "expected": 4,
+    "pass": true
+  },
+  "words": {
+    "count": 2650,
+    "expected": 2000,
+    "tolerance": 1000,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "annie",
+      "catherine",
+      "elena"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": "Catherine's whispered command—Annie chokes on her wine.",
+    "hits": [
+      "catherine",
+      "whispered",
+      "annie"
+    ],
+    "pass": true
+  },
+  "text_sha256": "86aa23b4f89d21ab751da2bcd9f2c06a1538a6f8cf11acb4685f53693700c433",
+  "at": "2026-11-04T08:34:18.465016+00:00"
+}

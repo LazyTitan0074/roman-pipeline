@@ -1,0 +1,34 @@
+{
+  "chapter": 4,
+  "pass": true,
+  "scenes": {
+    "found": 4,
+    "expected": 4,
+    "pass": true
+  },
+  "words": {
+    "count": 2976,
+    "expected": 2000,
+    "tolerance": 1000,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "annie",
+      "catherine"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": "First \"Mommy\" slip and aftercare.",
+    "hits": [
+      "first",
+      "mommy",
+      "aftercare"
+    ],
+    "pass": true
+  },
+  "text_sha256": "ed107be2e190d1659cba0547f06a3c6d7231a530ca5fa55d1dd1942a7a4a30ba",
+  "at": "2026-11-04T08:34:18.532364+00:00"
+}
