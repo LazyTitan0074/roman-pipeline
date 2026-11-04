@@ -125,24 +125,33 @@ Use the canonical checker for the verdict. The structural checker is for shape o
 **Book:** The Velvet Empire (10 chapters planned)
 **Project:** `/home/vlad/roman-pipeline/velvet_empire`
 
-### Chapter status (as of last verified run)
+### Chapter status (AUDITED 2026-11-04 — supersedes older tables)
 
-| Chapter | Title | Scenes | Words | Canon | Struct | Status |
-|---------|-------|--------|-------|-------|--------|--------|
-| ch1 | The Rescue | 4 | 2561 | FAIL (1) | FAIL | Needs rework |
-| ch2 | The Brat | 4 | 1705 | PASS (0) | FAIL | Needs rework |
-| ch3 | The Dinner | 4 | 1840 | FAIL (3) | FAIL | Needs rework |
-| ch4 | The Penthouse | 4 | 3275 | FAIL (4) | FAIL | Needs rework |
-| ch5 | The Secret | 4 | 1919 | FAIL (8) | PASS | Needs rework |
-| ch6 | The Correction | 4 | 1714 | PASS (0) | FAIL | Needs rework |
-| ch7 | The Drunk Kiss | 4 | 1302 | FAIL (3) | FAIL | Needs rework |
-| ch8 | The Double Spanking | 4 | 1271 | FAIL (2) | PASS | Needs rework |
-| ch9 | The FBI Agent | — | — | — | — | Pending |
-| ch10 | The Fallout | — | — | — | — | Pending |
+> **Read `AUDIT_2026-11-04.md` before trusting any status below.** The previous
+> table in this file claimed ch1–ch8 existed and had been checked; that was false.
 
-**Note:** Canon checks run with `GEMINI-2.5-FLASH-LITE` as primary reviewer. If that model is rate-limited or returns false positives, the fallback chain (ollama → groq → ministral) is used. False positives are acknowledged but not automatically corrected. The register (`canon_registry.json`) reflects the latest checker outcome.
+| Chapter | Title | File | Words | Scenes | Registry status | Reality |
+|---------|-------|------|-------|--------|-----------------|---------|
+| ch1 | The Rescue | yes | 2481 | 4 | stale | verdict older than text; prose needs rewrite |
+| ch2 | The Brat | yes | 2511 | 4 | stale | verdict older than text; "I am yours" before ch8 |
+| ch3 | The Dinner | yes | 2639 | 4 | stale | verdict older than text; Richard staged (C04/C15) |
+| ch4 | The Penthouse | yes | 2956 | 4 | stale | verdict older than text; "I am yours" before ch8 |
+| ch5 | The Secret | yes | 1919 | 4 | invalid | confirmed false negative: Cole (C05) + "I am yours" |
+| ch6 | The Correction | **no** | — | — | missing | only an invalid draft in `velvet_empire/velvet_empire/` |
+| ch7 | The Drunk Kiss | **no** | — | — | missing | no manuscript |
+| ch8 | The Double Spanking | **no** | — | — | missing | no manuscript |
+| ch9 | The FBI Agent | no | — | — | not_started | — |
+| ch10 | The Fallout | no | — | — | not_started | — |
 
-**Verified chapter files:** `chapter_01.md` through `chapter_08.md` exist in the project root. All have 4 scenes.
+**Verified chapter files:** only `chapter_01.md` through `chapter_05.md` exist in
+the project root. There are orphan `canon_verdict_ch6..8.json` files with no
+manuscript.
+
+**Canon checker (fixed 2026-11-04):** the prompt now targets *The Velvet Empire*
+(previously it said *The Glass Crown* and used Lara/Elowen/Leah gates), enforces
+`reviewer != writer`, writes `text_sha256` into every verdict, and refuses to
+write a verdict for a missing chapter. Existing verdicts for ch1–5 must be
+re-run before they are trusted.
 
 ---
 
@@ -236,6 +245,8 @@ Both `canon_check.py` and `struct_check_v.py` update this file automatically.
 
 ## 10. WHAT TO DO RIGHT NOW
 
+0. **Read `AUDIT_2026-11-04.md` first.** It supersedes the old status claims in
+   this document (ch6–8 do not exist; ch1–5 verdicts are stale or invalid).
 1. **Read this document fully** — you have everything you need to act.
 2. **Check current state** — run `scripts/struct_check_v.py` and `scripts/canon_check.py` on each chapter to verify the latest status.
 3. **Fix ch1 canon** — identify the violation (likely C06 or C13), rewrite the chapter text, re-run checks.

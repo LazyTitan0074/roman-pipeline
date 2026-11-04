@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .env
+venv/
+*.egg-info/
+velvet_empire/velvet_empire/.libriscribe-write.lock

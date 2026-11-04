@@ -141,7 +141,9 @@ def check(
         load_dotenv(env_file)
     from scripts.canon_check import check_chapter
     s = _settings()
-    check_chapter(n, writer, s)
+    result = check_chapter(n, writer, s)
+    if not result.get("pass"):
+        raise typer.Exit(code=1)
 
 
 @app.command()
