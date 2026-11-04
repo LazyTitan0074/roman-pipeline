@@ -1,10 +1,11 @@
-"""Unified build system: manuscript assembly, formatting, EPUB, cover."""
+"""Unified build system: manuscript assembly, EPUB (deterministic, no AI rewrite)."""
 from __future__ import annotations
 
+import json
+import shutil
 from pathlib import Path
 
 from .config import get_settings
-from .make_cover import generate_cover
 from .make_epub import generate_epub
 
 
@@ -15,11 +16,22 @@ class ManuscriptBuilder:
         self.base = settings.base_dir
         self.num_chapters = settings.num_chapters
 
+    def _title(self) -> str:
+        project_data = self.base / self.settings.project_name / "project_data.json"
+        if project_data.exists():
+            try:
+                data = json.loads(project_data.read_text(encoding="utf-8"))
+                if data.get("title"):
+                    return str(data["title"])
+            except Exception:
+                pass
+        return self.settings.project_name.replace("_", " ").title()
+
     def assemble(self) -> Path:
         """Assemble chapters → manuscript.md in base_dir."""
-        parts = ["# The Glass Crown\n\n_A novel in ten chapters._\n"]
+        parts = [f"# {self._title()}\n\n_A novel in {self.num_chapters} chapters._\n"]
         total_words = 0
-        
+
         for n in range(1, self.num_chapters + 1):
             ch_file = self.proj / f"chapter_{n:02d}.md"
             if not ch_file.exists():
@@ -27,7 +39,7 @@ class ManuscriptBuilder:
             text = ch_file.read_text(encoding="utf-8").strip()
             total_words += len(text.split())
             parts.append("\n\n---\n\n" + text)
-        
+
         ms = "\n".join(parts) + "\n"
         out = self.base / "manuscript.md"
         out.write_text(ms, encoding="utf-8")
@@ -35,56 +47,27 @@ class ManuscriptBuilder:
         return out
 
     def format_official(self) -> Path:
-        """Run LibriScribe format_book on manuscript.md → manuscript_official.md."""
-        # Monkey-patch typer.confirm for non-interactive runs
-        import typer
-        typer.confirm = lambda *a, **k: True
-        import libriscribe.main as m
-        m.typer.confirm = lambda *a, **k: True
-        from libriscribe.agents.project_manager import ProjectManagerAgent
-
-        pm = ProjectManagerAgent(llm_client=None)
-        pm.load_project_data(self.settings.project_name)
-
-        # Use writer model for formatting
-        pm.initialize_llm_client(self.settings.writer_provider, self.settings.writer_model)
-        print(f"format client: {self.settings.writer_provider} / {self.settings.writer_model}")
-        
-        pm.format_book("manuscript.md")  # reads base/manuscript.md, writes base/manuscript_official.md
-        pm.checkpoint()
-        
-        official = self.base / "manuscript_official.md"
-        if not official.exists():
-            raise FileNotFoundError("Formatting failed: manuscript_official.md not created")
-        
-        # Also copy to archive location
-        archive = Path.home() / "roman" / "manuscript_official.md"
-        archive.parent.mkdir(exist_ok=True)
-        import shutil
-        shutil.copy2(official, archive)
-        print(f"copied to archive: {archive}")
-        
-        return official
+        """Copy manuscript.md → manuscript_official.md (no AI rewriting)."""
+        src = self.base / "manuscript.md"
+        if not src.exists():
+            raise FileNotFoundError("manuscript.md not found; run assemble first")
+        dst = self.base / "manuscript_official.md"
+        shutil.copy2(src, dst)
+        print(f"formatted: copied {src} -> {dst}")
+        return dst
 
     def make_epub(self) -> Path:
         """Generate EPUB from formatted manuscript."""
-        epub_path = generate_epub(self.base, self.settings.project_name, self.num_chapters)
+        epub_path = generate_epub(self.base, self.settings.project_name, self.num_chapters, title=self._title())
         print(f"EPUB generated: {epub_path}")
         return epub_path
 
-    def make_cover(self) -> Path:
-        """Generate cover image."""
-        cover_path = generate_cover(self.base, self.settings.project_name)
-        print(f"Cover generated: {cover_path}")
-        return cover_path
-
 
 def build_all(settings) -> None:
-    """Run complete build pipeline."""
+    """Run complete build pipeline (no cover generation)."""
     builder = ManuscriptBuilder(settings)
     builder.assemble()
     builder.format_official()
-    builder.make_cover()
     builder.make_epub()
     print("BUILD OK")
 

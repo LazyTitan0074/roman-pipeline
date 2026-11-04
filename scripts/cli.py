@@ -171,10 +171,6 @@ def build(
         console.print("[cyan]Generating EPUB...[/cyan]")
         builder.make_epub()
     
-    if target in ("all",):
-        console.print("[cyan]Building cover...[/cyan]")
-        builder.make_cover()
-    
     console.print("[green]Build complete![/green]")
 
 
