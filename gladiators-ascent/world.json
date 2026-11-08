@@ -1,0 +1,35 @@
+{
+  "world": {
+    "setting": "Rome, alternate history — an empire that never was",
+    "era": "Imperial Rome (adapted for fiction)",
+    "geography": {
+      "locations": [
+        "The Ludus (gladiator school)",
+        "Lucretia's Villa",
+        "The Imperial Palace",
+        "The Senate",
+        "The Subura (freedwoman school)",
+        "The Praetorian Barracks",
+        "The Arena"
+      ]
+    },
+    "culture": {
+      "society": "Roman imperial society with adapted institutions",
+      "power_structure": "Empress Aurelia rules alone (widowed). Senate is advisory. Praetorian Guard is military power.",
+      "economy": "Grain supply is fiction (ch15). Ledgers rotting. Egypt harvests are key (ch23).",
+      "religion": "Roman pantheon (adapted)"
+    },
+    "rules": {
+      "discipline": "The Code: psychology before choreography; consent as surrendered authority; pain has grammar",
+      "succession": "NOBODY inherits by blood. Adoption (ch27) → coronation (ch29)",
+      "minors": "Never in intimate scenes, never sensualized, never disciplined erotically"
+    },
+    "organizations": [
+      "The Ludus (gladiator school)",
+      "The Praetorian Guard",
+      "The Senate",
+      "The Imperial Court",
+      "Lucretia's household (villa)"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "chapter": 30,
+  "writer": "unknown",
+  "reviewer": "mistral/ministral-8b-latest",
+  "pass": false,
+  "violations": [
+    {
+      "fact": "C04",
+      "quote": "\"Livia 14 servant, 16yo maid, 15/17yo boys, Gaius 16 succession rival\"",
+      "why": "Livia is explicitly stated as 14 at start (ch30 scene 4) but canon says minors exist ONLY as background, never in intimate scenes or disciplined erotically. Here, Livia is shown in intimate discipline (ch30 scene 5)."
+    },
+    {
+      "fact": "C05",
+      "quote": "\"Tertia (trainer)\"",
+      "why": "Tertia is listed as a supporting character but is NOT named in the chapter gates (ch30). No prior chapter confirms her as a trainer in the Freedwoman School."
+    },
+    {
+      "fact": "C11",
+      "quote": "\"The school stood where a tavern had once sold sour wine... KALLISTA'S SCHOOL FOR THE FREE\"",
+      "why": "No prior chapter confirms the Freedwoman School's existence or Kallista's role as founder. This contradicts the canon timeline (adoption/ch27, coronation/ch29)."
+    },
+    {
+      "fact": "C11",
+      "quote": "\"The ledger records not only the wounds we inflict, but the strength we restore\"",
+      "why": "Ledgers are only mentioned in ch15 (grain fiction). No prior chapter establishes ledgers as a training tool or discipline record."
+    },
+    {
+      "fact": "C12",
+      "quote": "\"The iron hinges of the door creaked a low greeting... the faint light of oil lamps spilled onto the threshold\"",
+      "why": "No motif of 'doors opening on act turns' is referenced in ch30. This is a new motif not declared in C12."
+    },
+    {
+      "fact": "C13",
+      "quote": "\"The air smelled of sweat, of old leather, of iron that had not yet been forged into a blade\"",
+      "why": "No prior chapter confirms 'iron' as a motif or world detail. Iron is not a declared motif in C12."
+    },
+    {
+      "fact": "C14",
+      "quote": "\"The school's graduates are skilled artisans, ready to replace the broken guilds that had failed the city's economy\"",
+      "why": "No prior chapter mentions guilds, economy, or Kallista's role in economic reform. This contradicts the canon focus on grain/debt (C10)."
+    },
+    {
+      "fact": "C07",
+      "quote": "\"Bend over... Livia's hands gripping the far edge with white-knuckled intensity... Kallista's hand rose, the muscles in her forearm coiling like a spring, then came down with a crack...\"",
+      "why": "Intimate discipline (bending over) occurs in ch30, but canon states no explicit intimacy before ch5 sunset transfer + purification (ch6)."
+    },
+    {
+      "fact": "C08",
+      "quote": "\"The ledger is their choice to sign... We do not force. We offer surrender\"",
+      "why": "No prior chapter confirms ledgers as a consent mechanism. Discipline must attach to power shifts (C08)."
+    },
+    {
+      "fact": "C09",
+      "quote": "\"The trainer, a woman named Tertia, was patient but unyielding. Livia's sloppy strikes... drew no flinch—only waiting\"",
+      "why": "No prior chapter confirms Tertia's role as a trainer in the Freedwoman School. She is not named in C05 gates."
+    },
+    {
+      "fact": "C11",
+      "quote": "\"The arena does not forgive hesitation, yet it does not deny the chance to correct it\"",
+      "why": "Arena is not referenced in ch30. This contradicts the canon timeline (Kallista's gladiator arc ends at ch1)."
+    }
+  ],
+  "text_sha256": "bfe86be640e6c3d6287a76dc33882f96ab4ab80a3440b9dcfd3427adc271104e",
+  "text_words": 4598,
+  "at": "2026-11-05T11:08:34.933217+00:00"
+}

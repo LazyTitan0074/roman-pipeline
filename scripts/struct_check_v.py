@@ -90,6 +90,23 @@ def main():
         print(f"missing {ch_file} -- cannot check")
         sys.exit(1)
 
+    # Load per-project config if available
+    config_path = proj / "struct_config.json"
+    if config_path.exists():
+        _config = json.loads(config_path.read_text(encoding="utf-8"))
+        if "expected_cast" in _config:
+            expected_cast = _config["expected_cast"].get(str(args.chapter), [])
+        else:
+            expected_cast = EXPECTED_CAST.get(args.chapter, [])
+        wps = _config.get("words_per_scene", args.words_per_scene)
+        tol = _config.get("tol", args.tol)
+        expected_scenes = _config.get("expected_scenes", 4)
+    else:
+        expected_cast = EXPECTED_CAST.get(args.chapter, [])
+        wps = args.words_per_scene
+        tol = args.tol
+        expected_scenes = 4
+
     text = ch_file.read_text(encoding="utf-8")
     lines = text.splitlines()
     words = len(text.split())
@@ -97,21 +114,21 @@ def main():
     # 1. Scene count
     scenes = [line for line in lines if re.match(r"^#{2,4}\s+Scene\s+\d", line, re.I)]
     scene_count = len(scenes)
-    expected_scenes = 4
+    # Support per-chapter expected_scenes from config (dict or int)
+    if isinstance(expected_scenes, dict):
+        expected_scenes = expected_scenes.get(str(args.chapter), expected_scenes.get("default", 4))
     scene_pass = scene_count == expected_scenes
     print(f"[{'PASS' if scene_pass else 'FAIL'}] scenes: found={scene_count} expected={expected_scenes}")
 
     # 2. Word count
-    wps = args.words_per_scene
     expected_words = expected_scenes * wps
-    tol = expected_words * args.tol
+    tol_val = expected_words * tol
     # Allow wider tolerance for chapters with fewer scenes or different pacing
-    word_tol = max(tol, expected_words * 0.5)
+    word_tol = max(tol_val, expected_words * 0.5)
     word_pass = abs(words - expected_words) <= word_tol
     print(f"[{'PASS' if word_pass else 'FAIL'}] words: {words} (expected ~{expected_words}, tol ±{int(word_tol)})")
 
     # 3. Cast presence - per-chapter expected cast from CANON Chapter Gates
-    expected_cast = EXPECTED_CAST.get(args.chapter, [])
     lowered = text.lower()
     missing = [n for n in expected_cast if n not in lowered]
     cast_pass = len(missing) == 0

@@ -54,7 +54,7 @@ if _env_file is not None:
 BASE = Path(os.getenv("BASE_DIR", str(Path.cwd() / "workspace")))
 PROJ = Path(os.getenv("PROJ_DIR", str(Path.cwd() / "projects" / "my_novel")))
 
-PROMPT = """You are a canon continuity checker for the novel "The Velvet Empire".
+PROMPT = """You are a canon continuity checker for the novel (see CANON.md).
 AUTHORITATIVE STORY FACTS (any contradiction = fail):
 {facts}
 
@@ -68,15 +68,7 @@ Return ONLY this JSON, nothing else:
 
 Rules: a single contradiction in a declared fact => pass=false. Prose quality is NOT your job. Do not smooth over contradictions. Empty violations + pass=true only if fully clean.
 
-TIMING AND CHARACTER GATES (binding for this book):
-- C05 COLE: Cole may be named or appear ONLY from chapter 9 onward. Any mention of Cole in chapters 1-8 IS a violation. Vague references to "her past" without the name are NOT a violation.
-- C04/C15 RICHARD: Richard is a non-entity. He must never be staged as physically present, speaking, or reacting. A mention of his name in backstory or dialogue is NOT itself a violation; putting him in a scene IS.
-- C13/C10 OWNERSHIP: Annie may say "I am yours" (or an equivalent ownership claim) ONLY from chapter 8 onward, after Catherine's correction. Before chapter 8, such a claim by Annie IS a violation. Catherine saying "You are mine" is allowed in ch2 and ch4.
-- C12 VOICE: Catherine NEVER raises her voice. A shouted or yelled line by Catherine IS a violation.
-- C11 POWER: Catherine does not use guns or goons to solve problems. A car used as transport is NOT a violation. Thugs carrying weapons is NOT a violation. Catherine directing armed security to control someone IS a violation.
-- C14: Neither Catherine nor Annie says "I love you". Any such line IS a violation.
-- C08 REVEAL: Annie learning that Catherine is Elena's stepmother is correct once revealed; later references are NOT violations.
-- C09: Annie's safeword "Red" exists and is honoured. She rarely uses it because structure is her safety.
+TIMING AND CHARACTER GATES (binding for this book): see AUTHORITATIVE STORY FACTS above. Apply any chapter-specific gates declared there.
 
 ANTI-FALSE-POSITIVE RULES (binding, take precedence):
 - Only DECLARED facts count: names, ages, filiation, events, numbers, chronological appearances.

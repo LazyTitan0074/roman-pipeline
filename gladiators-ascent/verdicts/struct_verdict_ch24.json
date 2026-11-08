@@ -1,0 +1,31 @@
+{
+  "chapter": 24,
+  "pass": true,
+  "scenes": {
+    "found": 7,
+    "expected": 7,
+    "pass": true
+  },
+  "words": {
+    "count": 10762,
+    "expected": 10500,
+    "tolerance": 5250,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "kallista",
+      "lucretia",
+      "aurelia"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": null,
+    "hits": [],
+    "pass": true
+  },
+  "text_sha256": "d286a645f7c1687aab2c39843a689a8bff11726374ee64625d174adb53675720",
+  "at": "2026-11-04T21:43:11.275174+00:00"
+}

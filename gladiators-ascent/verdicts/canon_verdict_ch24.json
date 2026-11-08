@@ -1,0 +1,61 @@
+{
+  "chapter": 24,
+  "writer": "unknown",
+  "reviewer": "mistral/ministral-8b-latest",
+  "pass": false,
+  "violations": [
+    {
+      "fact": "C01",
+      "quote": "\\\"The bronze gates of the palace groaned under the weight of the wind, their hinges shrieking like a dying beast. Kallista pressed her palm against the cold metal, feeling the vibration hum through he",
+      "why": "Kallista is 23 at auction (ch1), not a seasoned palace commander with authority over Praetorian Guard."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The captain had remained. Captain Varro. A name she had memorized from the roster, a face she had studied in the torchlight of the guardroom.\\\"",
+      "why": "Varro is a Praetorian captain (C05), but Kallista cannot have studied his face from the guardroom—she’s not yet Protector (ch20)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The veterans at her back shifted, their armor groaning like old men. They had fought beside her in the arena, bled for her in the streets.\\\"",
+      "why": "Veterans are Praetorians (C05), but Kallista cannot command them before ch24 (Praetorian betrayal)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The captain’s cloak pooled around him, the crimson fabric dark with sweat. His fingers splayed against the cold stone, seeking purchase where there was none.\\\"",
+      "why": "Captain’s cloak is Praetorian insignia (C05), but Kallista cannot strip him of command before ch24."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The veterans are restless. They’ve heard the rumors. They know the gates were sold.\\\"",
+      "why": "Veterans are Praetorians (C05), but Kallista cannot command them before ch24."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The message in her belt burned. Three cohorts of the Ninth. Moving at midnight.\\\"",
+      "why": "Ninth Legion appears in ch25 (knives reversed), not ch24."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The captain’s voice was a low murmur, but the wind carried it to her—slick, practiced, the words dripping with the precision of a man who had rehearsed them.\\\"",
+      "why": "Captain’s dialogue contradicts his later confession of betrayal (ch24 gates sold)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The captain’s companion—a merchant in a fur-lined cloak, his fingers thick with rings—turned at the last moment, his mouth opening in a silent gasp.\\\"",
+      "why": "Merchant’s rings imply wealth, but Lucretia’s gold is only introduced in ch15 (ledgers)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The captain’s hand rested on the pommel of his gladius, fingers white-knuckled. A nervous man. A careful man. The worst kind.\\\"",
+      "why": "Captain’s nervousness contradicts his later defiance (ch24 discipline scene)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\\\"The captain’s face was pale, his lips pressed into a thin line.\\\"",
+      "why": "Captain’s face is pale *after* discipline (ch24), not before."
+    }
+  ],
+  "text_sha256": "d286a645f7c1687aab2c39843a689a8bff11726374ee64625d174adb53675720",
+  "text_words": 10762,
+  "at": "2026-11-05T11:06:45.254630+00:00"
+}

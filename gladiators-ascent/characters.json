@@ -1,0 +1,164 @@
+{
+  "characters": [
+    {
+      "name": "Kallista",
+      "age": 23,
+      "description": "Thracian-born, 1.70m, hypertrophic musculature rare for the arena. Captured in a border raid, sold when her master's gambling debts liquidated his household. Illiterate at start.",
+      "personality": "Autonomous to the bone. Her freedom is her religion. Silent → direct → commanding. Observes, calculates, acts. Does not beg, does not flatter.",
+      "background": "Born in Thrace, captured in a border raid. Sold as property when her master's gambling debts liquidated his household.",
+      "motivations": "Freedom, autonomy, understanding the power structure that owns her.",
+      "relations": "Lucretia (owner/patroness), Aurelia (Empress, first equal), Tertia (trainer), Tutors (education)",
+      "arc": "property → ward → initiate → bodyguard → Protector → adopted heir → Augustus → founder"
+    },
+    {
+      "name": "Lucretia",
+      "age": 40,
+      "description": "Patroness, immense wealth, Empress's confidante. Cold aesthetic eye. Administers correction as ceremony.",
+      "personality": "Short, precise, elegant sentences. Never raises her voice. Warmth rare and earned. Speaks in declarations, not questions. Never explains herself.",
+      "background": "Immensely wealthy Roman patroness. Secret: her fortune is leveraged — the Empire's finances are rotting, and she knows it.",
+      "motivations": "Power, beauty, control. Secretly: keeping the Empire from collapse.",
+      "relations": "Kallista (property → ward → initiate), Aurelia (confidante), Valens + Drusus (rivals)",
+      "arc": "Patroness → Chief Advisor → ruler behind the throne"
+    },
+    {
+      "name": "Aurelia",
+      "age": 45,
+      "description": "Widowed Empress ruling alone. Languid in linen, surgical in politics. Bored of flattery, starved of equals.",
+      "personality": "Speaks in fragments — half-sentences that carry full meaning. Does not repeat herself. Does not justify. Commands through presence, not volume.",
+      "background": "Empress of Rome, widowed, ruling alone. Heirless until she adopts Kallista.",
+      "motivations": "Power, legacy, finding an equal. Starved of genuine connection.",
+      "relations": "Lucretia (confidante), Kallista (first equal → adopted heir)",
+      "arc": "Empress alone → finds equal → nearly dies → adopts heir → coronation"
+    },
+    {
+      "name": "Tertia",
+      "age": null,
+      "description": "Trainer at the ludus. Blunt, no-nonsense.",
+      "personality": "Practical, direct, no-nonsense. Arena metaphors.",
+      "background": "Gladiator trainer at the ludus where Kallista was trained.",
+      "motivations": "Training fighters, survival.",
+      "relations": "Kallista (trainer → trainee)",
+      "arc": "Trainer"
+    },
+    {
+      "name": "The Lanista",
+      "age": null,
+      "description": "Owner of the ludus where Kallista trained. Gruff, practical.",
+      "personality": "Gruff, practical, speaks in arena metaphors.",
+      "background": "Runs the ludus (gladiator school).",
+      "motivations": "Profit, survival of the ludus.",
+      "relations": "Kallista (owner → sold), Lucretia (buyer)",
+      "arc": "Lanista"
+    },
+    {
+      "name": "Praetorian Captain",
+      "age": null,
+      "description": "Captain of the Praetorian Guard. Resents Kallista (ch11), sells palace gates (ch24).",
+      "personality": "Resentful, terse, military precision.",
+      "background": "Praetorian Guard captain. Resents Kallista for being a woman, foreigner, former slave.",
+      "motivations": "Power, resentment, betrayal.",
+      "relations": "Kallista (resentment → betrayal)",
+      "arc": "Captain → traitor"
+    },
+    {
+      "name": "Valens",
+      "age": null,
+      "description": "Grain conspirator.",
+      "personality": "Speaks in half-truths and euphemisms.",
+      "background": "Part of the grain conspiracy against Aurelia.",
+      "motivations": "Power, grain monopoly.",
+      "relations": "Drusus (co-conspirator), Lucretia (rival)",
+      "arc": "Conspirator"
+    },
+    {
+      "name": "Drusus",
+      "age": null,
+      "description": "Grain conspirator.",
+      "personality": "Speaks in half-truths and euphemisms.",
+      "background": "Part of the grain conspiracy against Aurelia.",
+      "motivations": "Power, grain monopoly.",
+      "relations": "Valens (co-conspirator), Lucretia (rival)",
+      "arc": "Conspirator"
+    },
+    {
+      "name": "Captain Varro",
+      "age": null,
+      "description": "Loyal military officer.",
+      "personality": "Loyal, direct, military.",
+      "background": "Military officer loyal to Kallista.",
+      "motivations": "Duty, loyalty.",
+      "relations": "Kallista (loyal subordinate)",
+      "arc": "Loyal officer"
+    },
+    {
+      "name": "Drusilla",
+      "age": null,
+      "description": "Salon fixture, gossipy, observant.",
+      "personality": "Gossipy, observant.",
+      "background": "Fixture of Lucretia's salon.",
+      "motivations": "Social advancement, information.",
+      "relations": "Lucretia (salon guest)",
+      "arc": "Salon fixture"
+    },
+    {
+      "name": "Titus",
+      "age": null,
+      "description": "Young officer (ch7 only).",
+      "personality": "Young officer.",
+      "background": "Young officer, appears in ch7.",
+      "motivations": "Duty.",
+      "relations": "Kallista",
+      "arc": "Young officer (ch7 only)"
+    },
+    {
+      "name": "Dromo",
+      "age": null,
+      "description": "Old threshold slave (ch7).",
+      "personality": "Old slave.",
+      "background": "Old threshold slave, appears in ch7.",
+      "motivations": "Survival.",
+      "relations": "Kallista",
+      "arc": "Threshold slave (ch7 only)"
+    },
+    {
+      "name": "Severus",
+      "age": null,
+      "description": "Prince (ch9).",
+      "personality": "Prince.",
+      "background": "Prince, appears in ch9.",
+      "motivations": "Power.",
+      "relations": "Aurelia",
+      "arc": "Prince (ch9 only)"
+    },
+    {
+      "name": "Felix",
+      "age": null,
+      "description": "Night archivist (ch22).",
+      "personality": "Night archivist.",
+      "background": "Night archivist, appears in ch22.",
+      "motivations": "Knowledge.",
+      "relations": "Kallista",
+      "arc": "Night archivist (ch22 only)"
+    },
+    {
+      "name": "Livia",
+      "age": 14,
+      "description": "Servant, 14 years old. Minor — never in intimate scenes, never sensualized, never disciplined erotically.",
+      "personality": "Servant.",
+      "background": "Young servant in the villa.",
+      "motivations": "Survival.",
+      "relations": "Kallista",
+      "arc": "Servant (background only)"
+    },
+    {
+      "name": "Gaius",
+      "age": 16,
+      "description": "Succession rival, 16 years old. Minor — never in intimate scenes.",
+      "personality": "Succession rival.",
+      "background": "16-year-old succession rival.",
+      "motivations": "Power, succession.",
+      "relations": "Aurelia",
+      "arc": "Succession rival (never emperor)"
+    }
+  ]
+}

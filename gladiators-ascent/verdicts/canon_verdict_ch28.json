@@ -1,0 +1,10 @@
+{
+  "chapter": 28,
+  "writer": "unknown",
+  "reviewer": "groq/gpt-oss-120b",
+  "pass": true,
+  "violations": [],
+  "text_sha256": "0766cb12e81c34e84bc5d68aef598ad53d3247faa5d39e5c293e1326db238b75",
+  "text_words": 4650,
+  "at": "2026-11-05T11:07:46.652425+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "chapter": 3,
+  "writer": "unknown",
+  "reviewer": "gemini-2.5-flash-lite",
+  "pass": true,
+  "violations": [],
+  "text_sha256": "0bcc7218703681ea69cb7f0ba52a7800d55bfdd7189bf5a287a26ae68290d6b9",
+  "text_words": 9853,
+  "at": "2026-11-05T11:02:54.248490+00:00"
+}

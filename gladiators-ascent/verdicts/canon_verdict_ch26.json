@@ -1,0 +1,56 @@
+{
+  "chapter": 26,
+  "writer": "unknown",
+  "reviewer": "mistral/ministral-8b-latest",
+  "pass": false,
+  "violations": [
+    {
+      "fact": "C01",
+      "quote": "\\\"You don't give orders here.\\\" Aurelia to Kallista (Scene 1).",
+      "why": "Aurelia is not heirless until ch26 (per C11 anchor beats)."
+    },
+    {
+      "fact": "C01",
+      "quote": "Kallista: \\\"The throne is empty.\\\" (Scene 1).",
+      "why": "Aurelia is still alive in ch26 (per C11 anchor beats)."
+    },
+    {
+      "fact": "C01",
+      "quote": "Aurelia: \\\"The throne is empty... An heirless Empress is not a queen without an heir. She is a corpse with a crown.\\\" (Scene 1).",
+      "why": "Aurelia is not heirless until ch26 (per C11 anchor beats)."
+    },
+    {
+      "fact": "C01",
+      "quote": "Aurelia: \\\"The throne is empty.\\\" (Scene 1).",
+      "why": "Aurelia is still alive in ch26 (per C11 anchor beats)."
+    },
+    {
+      "fact": "C01",
+      "quote": "Aurelia: \\\"The throne is empty...\\\" (Scene 1).",
+      "why": "Aurelia is not heirless until ch26 (per C11 anchor beats)."
+    },
+    {
+      "fact": "C02",
+      "quote": "Lucretia is mentioned as a patroness and Empress's confidante (Scene 1: \\\"Varro has already sent his clients to the Praetorian camp. Lucilla writes letters...\\\").",
+      "why": "Lucretia is 40 (C02), but the name is misspelled as 'Lucilla' (C02: patroness is Lucretia)."
+    },
+    {
+      "fact": "C02",
+      "quote": "Lucretia's fortune is leveraged (C02), but no mention of her wealth or financial rot in ch26.",
+      "why": "Lucretia's secret (C02) is never referenced in ch26."
+    },
+    {
+      "fact": "C03",
+      "quote": "Aurelia is dying in ch26 (Scene 1).",
+      "why": "Aurelia is not heirless until ch26 (per C11 anchor beats)."
+    },
+    {
+      "fact": "C03",
+      "quote": "Aurelia: \\\"The throne is empty.\\\" (Scene 1).",
+      "why": "Aurelia is still alive in ch26 (per C11 anchor beats)."
+    }
+  ],
+  "text_sha256": "e19c9af2c43175ad60a609d4049981bb830f655baa1d2c1e0bb21c450385c57a",
+  "text_words": 6221,
+  "at": "2026-11-05T11:07:40.714284+00:00"
+}

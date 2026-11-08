@@ -1,0 +1,30 @@
+{
+  "chapter": 26,
+  "pass": true,
+  "scenes": {
+    "found": 6,
+    "expected": 6,
+    "pass": true
+  },
+  "words": {
+    "count": 6221,
+    "expected": 9000,
+    "tolerance": 4500,
+    "pass": true
+  },
+  "cast": {
+    "expected": [
+      "kallista",
+      "aurelia"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": null,
+    "hits": [],
+    "pass": true
+  },
+  "text_sha256": "e19c9af2c43175ad60a609d4049981bb830f655baa1d2c1e0bb21c450385c57a",
+  "at": "2026-11-04T21:43:11.411847+00:00"
+}

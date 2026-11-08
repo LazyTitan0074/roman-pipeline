@@ -1,0 +1,29 @@
+{
+  "chapter": 9,
+  "pass": false,
+  "scenes": {
+    "found": 6,
+    "expected": 6,
+    "pass": true
+  },
+  "words": {
+    "count": 4471,
+    "expected": 9000,
+    "tolerance": 4500,
+    "pass": false
+  },
+  "cast": {
+    "expected": [
+      "kallista"
+    ],
+    "missing": [],
+    "pass": true
+  },
+  "ending": {
+    "expected": null,
+    "hits": [],
+    "pass": true
+  },
+  "text_sha256": "e0e90e0822d408919c45bf856258fc9430f388748894353a0873fd3c742f2f49",
+  "at": "2026-11-04T21:43:10.230577+00:00"
+}

@@ -1,0 +1,91 @@
+{
+  "chapter": 13,
+  "writer": "unknown",
+  "reviewer": "mistral/ministral-8b-latest",
+  "pass": false,
+  "violations": [
+    {
+      "fact": "C01",
+      "quote": "\"Kallista exhaled through her nose. The air tasted of dust and old parchment.\"",
+      "why": "Kallista is Thracian-born; no mention of her speaking Latin fluently yet (ch13)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\"The first tutor arrived at the next hour, a gaunt man with ink-stained fingers and a voice like dry parchment, his name was Gaius,\"",
+      "why": "Names locked: Gaius is NOT a tutor (C05: Gaius-16 is 16yo succession rival)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\"The room itself seemed to hold its breath. Stone walls, rough and damp, bore the faint imprint of centuries of footfalls.\"",
+      "why": "No mention of Kallista’s age (23) or her illiteracy (ch1)."
+    },
+    {
+      "fact": "C01",
+      "quote": "\"The wax tablet was cool beneath Kallista’s palm, smooth as a river stone.\"",
+      "why": "Kallista’s hands are calloused from sword training (C01: ex-gladiatrix)."
+    },
+    {
+      "fact": "C02",
+      "quote": "\"Lucretia stood before her, draped in dark blue wool, her posture rigid as a drawn bowstring.\"",
+      "why": "Lucretia’s age (40) and role as patroness (C02) are correct, but no mention of her secret (empire’s finances rotting)."
+    },
+    {
+      "fact": "C05",
+      "quote": "\"The first tutor arrived at the next hour, a gaunt man with ink-stained fingers and a voice like dry parchment, his name was Gaius,\"",
+      "why": "Gaius is NOT a tutor; he’s a 16yo succession rival (C05)."
+    },
+    {
+      "fact": "C05",
+      "quote": "\"The night archivist = Felix ch22\" (implied by context, but Felix not named in ch13)",
+      "why": "Felix is named in ch22 only (C05)."
+    },
+    {
+      "fact": "C07",
+      "quote": "\"Lucretia took Kallista's wrist, turning the palm upward. The stylus's tip pressed into the soft flesh of her inner wrist.\"",
+      "why": "Discipline scene (ch13) violates C07: no correction without attached power shift (Lucretia’s authority is implied but not explicitly tied to a power shift)."
+    },
+    {
+      "fact": "C08",
+      "quote": "\"The stylus is not for violence. It is for inscription.\" (Lucretia)",
+      "why": "Contradicts C08: discipline must include a psychological power shift (no explicit surrender/authority dynamic here)."
+    },
+    {
+      "fact": "C11",
+      "quote": "\"The first tutor arrived at the next hour, a gaunt man with ink-stained fingers and a voice like dry parchment,\"",
+      "why": "No anchor beat (ch15 ledgers) or ch12 blood (assassination attempt) in ch13."
+    },
+    {
+      "fact": "C12",
+      "quote": "\"The wax tablet was cool beneath Kallista’s palm, smooth as a river stone.\"",
+      "why": "No motif (chalk/ledgers, linen/wine, doors) explicitly referenced in ch13."
+    },
+    {
+      "fact": "C14",
+      "quote": "\"The wax tablet was cool beneath Kallista’s palm, smooth as a river stone. She turned it over in her fingers, feeling the weight of it,\"",
+      "why": "Sensory repetition (weight/balance) violates C14 trim target (cut sensory repetition)."
+    },
+    {
+      "fact": "C14",
+      "quote": "\"The wax, still warm from the lamp's heat, clung to the tip, leaving a faint sheen on her fingers.\"",
+      "why": "Sensory repetition (wax/warmth) violates C14 trim target."
+    },
+    {
+      "fact": "C14",
+      "quote": "\"The room seemed to hold its breath. Stone walls, rough and damp, bore the faint imprint of centuries of footfalls.\"",
+      "why": "Overlong introspection (stone walls/footfalls) violates C14 trim target."
+    },
+    {
+      "fact": "C14",
+      "quote": "\"The wax no longer resisted her. It yielded, as if recognizing the resolve that had been forged in the quiet hours before sunrise.\"",
+      "why": "Overlong introspection (resolve/quiet hours) violates C14 trim target."
+    },
+    {
+      "fact": "C14",
+      "quote": "\"The numbers lingered, a seed planted in the fertile soil of her thoughts.\"",
+      "why": "Overlong metaphor (seed/fertile soil) violates C14 trim target."
+    }
+  ],
+  "text_sha256": "5a96713eb6f806b2e36e7e94f59f14bfdb717c899d7bafae14850e237e2f554f",
+  "text_words": 5254,
+  "at": "2026-11-05T11:05:33.526487+00:00"
+}

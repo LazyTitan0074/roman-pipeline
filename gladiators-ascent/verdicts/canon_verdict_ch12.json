@@ -1,0 +1,16 @@
+{
+  "chapter": 12,
+  "writer": "unknown",
+  "reviewer": "none",
+  "pass": false,
+  "violations": [
+    {
+      "fact": "REVIEWER-DOWN",
+      "quote": "",
+      "why": "check_groq: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions"
+    }
+  ],
+  "text_sha256": "091ccb61fb9a0b0810f4edf8dfcc2a5c0e9a9dbbd4ef4f563bbea362d4a1ad0b",
+  "text_words": 7439,
+  "at": "2026-11-05T11:27:25.884802+00:00"
+}

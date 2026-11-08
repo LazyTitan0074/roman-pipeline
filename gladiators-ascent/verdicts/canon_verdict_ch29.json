@@ -1,0 +1,61 @@
+{
+  "chapter": 29,
+  "writer": "unknown",
+  "reviewer": "mistral/ministral-8b-latest",
+  "pass": false,
+  "violations": [
+    {
+      "fact": "C01",
+      "quote": "The Patroness waited. Her posture was a blade unsheathed—rigid, unyielding. Her hair, the color of midnight, fell in a tight braid that reached to her waist.",
+      "why": "Age 40 (C01) contradicts 'midnight' hair (typically associated with older women, but canon specifies 40 as fixed)"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Praetorian Prefect stood beside her, his face a mask of controlled disdain.",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Praetorian Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect drew a small ceremonial dagger...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect's voice was a knife...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect stepped forward, his armor catching the sun...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect's hand upon her shoulder...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect stood at the foot of the throne...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect's silence...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect, a man of stern countenance...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    },
+    {
+      "fact": "C05",
+      "quote": "The Prefect's palm had been warm...",
+      "why": "Prefect's name locked as 'Varro' (C05), not generic 'Prefect'"
+    }
+  ],
+  "text_sha256": "c23a97f61a934ea74eb1c8cb64dc2722ba939bbf9361c341e7e7d3a7b2f3b479",
+  "text_words": 4560,
+  "at": "2026-11-05T11:08:19.789436+00:00"
+}
