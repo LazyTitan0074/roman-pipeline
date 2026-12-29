@@ -3,15 +3,88 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from rich.console import Console
 from rich.table import Table
 
+from .io_utils import append_jsonl
+
 console = Console()
 
 
-def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> None:
+def append_cost_entry(
+    base_dir: Path,
+    *,
+    stage: str,
+    model: str,
+    prompt_tokens: int = 0,
+    completion_tokens: int = 0,
+    cost_usd: float = 0.0,
+    chapter: int | None = None,
+) -> Path:
+    """Append a token/cost record to cost_log.jsonl."""
+    record = {
+        "at": datetime.now(timezone.utc).isoformat(),
+        "stage": stage,
+        "model": model,
+        "chapter": chapter,
+        "prompt_tokens": int(prompt_tokens),
+        "completion_tokens": int(completion_tokens),
+        "total_tokens": int(prompt_tokens) + int(completion_tokens),
+        "cost_usd": round(float(cost_usd), 8),
+    }
+    return append_jsonl(base_dir / "cost_log.jsonl", record)
+
+
+def summarize_costs(base_dir: Path, chapter: int | None = None) -> dict[str, object]:
+    """Aggregate token and USD totals from cost_log.jsonl."""
+    cost_log = base_dir / "cost_log.jsonl"
+    summary = {
+        "entries": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "by_model": {},
+    }
+    if not cost_log.exists():
+        return summary
+    by_model: dict[str, dict[str, float | int]] = {}
+    for line in cost_log.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if chapter is not None and entry.get("chapter") != chapter:
+            continue
+        pt = int(entry.get("prompt_tokens", 0))
+        ct = int(entry.get("completion_tokens", 0))
+        tt = int(entry.get("total_tokens", pt + ct))
+        cu = float(entry.get("cost_usd", 0.0))
+        summary["entries"] = int(summary["entries"]) + 1
+        summary["prompt_tokens"] = int(summary["prompt_tokens"]) + pt
+        summary["completion_tokens"] = int(summary["completion_tokens"]) + ct
+        summary["total_tokens"] = int(summary["total_tokens"]) + tt
+        summary["cost_usd"] = round(float(summary["cost_usd"]) + cu, 8)
+        m = str(entry.get("model", "unknown"))
+        bucket = by_model.setdefault(m, {"entries": 0, "total_tokens": 0, "cost_usd": 0.0})
+        bucket["entries"] = int(bucket["entries"]) + 1
+        bucket["total_tokens"] = int(bucket["total_tokens"]) + tt
+        bucket["cost_usd"] = round(float(bucket["cost_usd"]) + cu, 8)
+    summary["by_model"] = by_model
+    return summary
+
+
+def show_logs(
+    base_dir: Path,
+    chapter: int | None = None,
+    limit: int = 20,
+    show_costs: bool = False,
+) -> None:
     """Show retry and canon logs."""
 
     # Retry log
@@ -101,6 +174,19 @@ def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> No
                 console.print()
             except json.JSONDecodeError:
                 pass
+
+
+    if show_costs:
+        summary = summarize_costs(base_dir, chapter=chapter)
+        console.print("\n[bold cyan]Cost / Token Summary[/bold cyan]")
+        if not summary["entries"]:
+            console.print("[dim]No cost_log.jsonl entries found[/dim]")
+        else:
+            console.print(
+                f"  Entries: {summary['entries']} | Tokens: {summary['total_tokens']} "
+                f"(prompt: {summary['prompt_tokens']}, completion: {summary['completion_tokens']}) | "
+                f"Cost: ${summary['cost_usd']:.6f}"
+            )
 
 
 if __name__ == "__main__":

@@ -57,3 +57,19 @@ def append_jsonl(path: Path, record: dict[str, Any], encoding: str = "utf-8") ->
     with path.open("a", encoding=encoding) as handle:
         handle.write(line)
     return path
+
+
+def project_title(settings) -> str:
+    """Book title from project_data.json, falling back to the project name."""
+    for candidate in (
+        Path(settings.base_dir) / settings.project_name / "project_data.json",
+        Path(settings.base_dir) / "project_data.json",
+    ):
+        if candidate.is_file():
+            try:
+                data = json.loads(candidate.read_text(encoding="utf-8"))
+                if data.get("title"):
+                    return str(data["title"]).strip()
+            except (OSError, ValueError):
+                pass
+    return settings.project_name.replace("_", " ").title()

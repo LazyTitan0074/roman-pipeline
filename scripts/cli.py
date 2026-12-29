@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -12,6 +13,12 @@ from rich.table import Table
 
 if TYPE_CHECKING:
     from .config import Settings
+
+# Global CLI runtime state (set by callback)
+_CLI_STATE: dict[str, object] = {
+    "project": None,
+    "json": False,
+}
 
 
 # Lazy imports - avoid triggering config validation at import time
@@ -57,11 +64,30 @@ def _find_project_root() -> Path:
 
 
 def _chdir_to_project():
-    """Change to project directory if not already there."""
+    """Change to explicit --project directory or auto-discovered project root."""
+    explicit = _CLI_STATE.get("project")
+    if explicit is not None:
+        target = Path(str(explicit)).expanduser().resolve()
+        if target.is_file():
+            os.environ["ROMAN_PIPELINE_ENV_FILE"] = str(target)
+            project_root = target.parent
+        elif target.is_dir():
+            env_file = target / ".env"
+            if env_file.is_file():
+                os.environ["ROMAN_PIPELINE_ENV_FILE"] = str(env_file)
+            project_root = target
+        else:
+            console.print(f"[red]Project path not found: {target}[/red]")
+            raise typer.Exit(code=1)
+        if project_root != Path.cwd():
+            os.chdir(project_root)
+        return
+
     project_root = _find_project_root()
     if project_root != Path.cwd():
         os.chdir(project_root)
-        print(f"[dim]Changed to project directory: {project_root}[/dim]")
+        if not _CLI_STATE.get("json"):
+            print(f"[dim]Changed to project directory: {project_root}[/dim]")
 
 
 app = typer.Typer(
@@ -80,6 +106,19 @@ def _settings() -> "Settings":
 
 def _print_config() -> None:
     s = _settings()
+    if _CLI_STATE.get("json"):
+        payload = {
+            "base_dir": str(s.base_dir),
+            "proj_dir": str(s.proj_dir),
+            "project_name": s.project_name,
+            "num_chapters": s.num_chapters,
+            "writer_provider": s.writer_provider,
+            "writer_model": s.writer_model,
+            "reviewer_primary": s.reviewer_primary,
+            "max_attempts": s.max_attempts,
+        }
+        typer.echo(json.dumps(payload, indent=2))
+        return
     table = Table(title="Pipeline Configuration", show_header=True, header_style="bold cyan")
     table.add_column("Setting", style="yellow")
     table.add_column("Value", style="green")
@@ -149,6 +188,8 @@ def check(
 
     s = _settings()
     result = check_chapter(n, writer, s, use_cache=not fresh)
+    if _CLI_STATE.get("json"):
+        typer.echo(json.dumps(result, indent=2, default=str))
     if not result.get("pass"):
         raise typer.Exit(code=1)
 
@@ -209,21 +250,40 @@ def verify(
 def logs(
     chapter: int | None = typer.Option(None, "--chapter", "-ch", help="Filter by chapter"),
     limit: int = typer.Option(20, "--limit", "-l", help="Number of entries to show"),
+    costs: bool = typer.Option(False, "--costs", help="Include cost/token summary"),
 ) -> None:
     """Show retry / canon logs."""
     _chdir_to_project()
-    from scripts.logs import show_logs
+    from scripts.logs import show_logs, summarize_costs
 
     s = _settings()
-    show_logs(s.base_dir, chapter, limit)
+    if _CLI_STATE.get("json"):
+        payload: dict[str, object] = {
+            "base_dir": str(s.base_dir),
+            "costs": summarize_costs(s.base_dir, chapter=chapter),
+        }
+        typer.echo(json.dumps(payload, indent=2))
+        return
+    show_logs(s.base_dir, chapter, limit, show_costs=costs)
 
 
 @app.callback(invoke_without_command=True)
-def main(ctx: typer.Context) -> None:
+def main(
+    ctx: typer.Context,
+    project: Path | None = typer.Option(
+        None, "--project", "-p", help="Explicit project directory or .env file"
+    ),
+    json_output: bool = typer.Option(
+        False, "--json", help="Emit machine-readable JSON output where supported"
+    ),
+) -> None:
+    _CLI_STATE["project"] = project
+    _CLI_STATE["json"] = json_output
     if ctx.invoked_subcommand is None:
         _chdir_to_project()
         _print_config()
-        console.print("\n[dim]Use --help for commands[/dim]")
+        if not json_output:
+            console.print("\n[dim]Use --help for commands[/dim]")
 
 
 if __name__ == "__main__":
