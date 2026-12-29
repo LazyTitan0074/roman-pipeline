@@ -25,7 +25,7 @@
       "reviewer": "gemini-2.5-flash-lite",
       "violations": 0,
       "text_sha256": "086ae9759340f308f67b10ebab917b5ef19ac0131c6235c8829b7a54d6b93a65",
-      "at": "2026-11-04T08:40:33.501953+00:00",
+      "at": "2026-12-29T12:39:26.348487+00:00",
       "manual_verified": true,
       "manual_verified_at": "2026-11-04T08:41:08.032574+00:00",
       "manual_evidence": [
@@ -45,7 +45,7 @@
       "reviewer": "gemini-2.5-flash-lite",
       "violations": 0,
       "text_sha256": "391c1c224e368d9410b9c220522336c885329ce45c3f811be3096bcda85b04ce",
-      "at": "2026-11-04T08:44:55.187565+00:00",
+      "at": "2026-12-29T12:39:27.655548+00:00",
       "manual_verified": true,
       "manual_verified_at": "2026-11-04T08:45:30.463458+00:00",
       "manual_evidence": [
@@ -64,7 +64,7 @@
       "reviewer": "gemini-2.5-flash-lite",
       "violations": 0,
       "text_sha256": "86aa23b4f89d21ab751da2bcd9f2c06a1538a6f8cf11acb4685f53693700c433",
-      "at": "2026-11-04T08:22:46.811664+00:00",
+      "at": "2026-12-29T12:39:28.908281+00:00",
       "manual_verified": true,
       "manual_verified_at": "2026-11-04T08:23:52.205093+00:00",
       "manual_evidence": [
@@ -81,7 +81,7 @@
       "reviewer": "gemini-2.5-flash-lite",
       "violations": 0,
       "text_sha256": "ed107be2e190d1659cba0547f06a3c6d7231a530ca5fa55d1dd1942a7a4a30ba",
-      "at": "2026-11-04T08:22:51.749785+00:00",
+      "at": "2026-12-29T12:39:30.110971+00:00",
       "manual_verified": true,
       "manual_verified_at": "2026-11-04T08:23:52.205093+00:00",
       "manual_evidence": [
@@ -98,7 +98,7 @@
       "reviewer": "gemini-2.5-flash-lite",
       "violations": 0,
       "text_sha256": "ed2e79f621aa23ee645218c617aa0f703fa9e867004f9311799b8728875535ba",
-      "at": "2026-11-04T08:22:53.471051+00:00",
+      "at": "2026-12-29T12:39:31.509878+00:00",
       "manual_verified": true,
       "manual_verified_at": "2026-11-04T08:23:52.205093+00:00",
       "manual_evidence": [
@@ -113,10 +113,10 @@
     },
     "6": {
       "status": "pass",
-      "reviewer": "groq/gpt-oss-120b",
+      "reviewer": "gemini-2.5-flash-lite",
       "violations": 0,
       "text_sha256": "f8917b892a8b202e4c5f1349aee23d31856b9d38a98019a070abe3c192cb95e1",
-      "at": "2026-11-04T08:27:13.555157+00:00",
+      "at": "2026-12-29T12:39:32.717498+00:00",
       "manual_verified": true,
       "manual_verified_at": "2026-11-04T08:27:36.308720+00:00",
       "manual_evidence": [

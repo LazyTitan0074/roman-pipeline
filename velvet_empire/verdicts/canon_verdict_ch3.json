@@ -1,10 +1,10 @@
 {
   "chapter": 3,
-  "writer": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "writer": "unknown",
   "reviewer": "gemini-2.5-flash-lite",
   "pass": true,
   "violations": [],
+  "at": "2026-12-29T12:39:28.908281+00:00",
   "text_sha256": "86aa23b4f89d21ab751da2bcd9f2c06a1538a6f8cf11acb4685f53693700c433",
-  "text_words": 2650,
-  "at": "2026-11-04T08:22:46.811664+00:00"
+  "text_words": 2650
 }
