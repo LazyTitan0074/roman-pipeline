@@ -1,4 +1,5 @@
 """Unified CLI for roman-pipeline. Single entry point for all operations."""
+
 from __future__ import annotations
 
 import os
@@ -6,7 +7,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import typer
-from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
 
@@ -15,13 +15,11 @@ if TYPE_CHECKING:
 
 
 # Lazy imports - avoid triggering config validation at import time
-def _get_settings():
-    from .config import get_settings
-    return get_settings()
-
 def _validate_env_or_die():
     from .config import validate_env_or_die
+
     return validate_env_or_die()
+
 
 def _find_project_root() -> Path:
     """Find the project directory by looking for .env file in current, parent, or subdirectories."""
@@ -31,7 +29,7 @@ def _find_project_root() -> Path:
         env_file = Path(env_file_path).expanduser().resolve()
         if env_file.exists():
             return env_file.parent
-    
+
     # Check current directory and parents
     for path in [Path.cwd()] + list(Path.cwd().parents):
         env_file = path / ".env"
@@ -42,7 +40,7 @@ def _find_project_root() -> Path:
                     return path
             except Exception:
                 pass
-    
+
     # Check subdirectories (project folders)
     for subdir in Path.cwd().iterdir():
         if subdir.is_dir() and not subdir.name.startswith("."):
@@ -54,8 +52,9 @@ def _find_project_root() -> Path:
                         return subdir
                 except Exception:
                     pass
-    
+
     return Path.cwd()
+
 
 def _chdir_to_project():
     """Change to project directory if not already there."""
@@ -114,17 +113,23 @@ def init(
 ) -> None:
     """Create a new project from templates."""
     from scripts.init_project import create_project
-    create_project(name, target, title or name.replace("_", " ").title(), genre, language, author, num_chapters)
+
+    create_project(
+        name, target, title or name.replace("_", " ").title(), genre, language, author, num_chapters
+    )
 
 
 @app.command()
 def chapter(
     n: int = typer.Argument(..., help="Chapter number (1-based)"),
-    max_attempts: int = typer.Option(None, "--max-attempts", "-m", help="Override max retry attempts"),
+    max_attempts: int = typer.Option(
+        None, "--max-attempts", "-m", help="Override max retry attempts"
+    ),
 ) -> None:
     """Run production for one chapter: sync → write → canon check → retry."""
     _chdir_to_project()
     from scripts.capitol_runner import run_chapter
+
     s = _settings()
     attempts = max_attempts or s.max_attempts
     run_chapter(n, attempts, s)
@@ -137,12 +142,8 @@ def check(
 ) -> None:
     """Run canon check on an existing chapter."""
     _chdir_to_project()
-    # Load project .env so BASE/PROJ in canon_check resolve correctly
-    from pathlib import Path
-    env_file = Path.cwd() / ".env"
-    if env_file.exists():
-        load_dotenv(env_file)
     from scripts.canon_check import check_chapter
+
     s = _settings()
     result = check_chapter(n, writer, s)
     if not result.get("pass"):
@@ -151,26 +152,29 @@ def check(
 
 @app.command()
 def build(
-    target: str = typer.Option("all", "--target", "-t", help="Target: manuscript | format | epub | all"),
+    target: str = typer.Option(
+        "all", "--target", "-t", help="Target: manuscript | format | epub | all"
+    ),
 ) -> None:
     """Build manuscript, format, and/or EPUB."""
     _chdir_to_project()
     from scripts.build import ManuscriptBuilder
+
     s = _settings()
     builder = ManuscriptBuilder(s)
-    
+
     if target in ("manuscript", "all"):
         console.print("[cyan]Assembling manuscript...[/cyan]")
         builder.assemble()
-    
+
     if target in ("format", "all"):
         console.print("[cyan]Formatting official manuscript...[/cyan]")
         builder.format_official()
-    
+
     if target in ("epub", "all"):
         console.print("[cyan]Generating EPUB...[/cyan]")
         builder.make_epub()
-    
+
     console.print("[green]Build complete![/green]")
 
 
@@ -179,17 +183,21 @@ def sync() -> None:
     """Sync all project data: scenes, outline, worldbuilding → LibriScribe project_data.json."""
     _chdir_to_project()
     from scripts.sync_all import sync_all
+
     s = _settings()
     sync_all(s)
 
 
 @app.command()
 def verify(
-    check: str = typer.Option("all", "--check", "-c", help="What to verify: struct | build | epub | review | all"),
+    check: str = typer.Option(
+        "all", "--check", "-c", help="What to verify: struct | build | epub | review | all"
+    ),
 ) -> None:
     """Run verification checks."""
     _chdir_to_project()
     from scripts.verify import run_verification
+
     s = _settings()
     run_verification(check, s)
 
@@ -202,6 +210,7 @@ def logs(
     """Show retry / canon logs."""
     _chdir_to_project()
     from scripts.logs import show_logs
+
     s = _settings()
     show_logs(s.base_dir, chapter, limit)
 

@@ -1,4 +1,5 @@
 """Create a new project from templates."""
+
 from __future__ import annotations
 
 import shutil
@@ -53,20 +54,24 @@ TEMPLATE_PLACEHOLDERS = {
 }
 
 
-def create_project(name: str, target_dir: Path, title: str, genre: str = "Fantasy", language: str = "English", author: str = "Author Name", num_chapters: int = 10) -> Path:
+def create_project(
+    name: str,
+    target_dir: Path,
+    title: str,
+    genre: str = "Fantasy",
+    language: str = "English",
+    author: str = "Author Name",
+    num_chapters: int = 10,
+) -> Path:
     """Create a new project from templates."""
     templates_dir = Path(__file__).parent.parent / "templates"
     proj_dir = target_dir / name
-    
+
     if proj_dir.exists():
         raise FileExistsError(f"Project already exists: {proj_dir}")
-    
+
     proj_dir.mkdir(parents=True)
-    
-    # Create workspace and projects directories
-    (proj_dir / "workspace").mkdir(parents=True, exist_ok=True)
-    (proj_dir / "projects" / name).mkdir(parents=True, exist_ok=True)
-    
+
     # Context for template rendering
     context = {
         "project_name": name,
@@ -88,9 +93,9 @@ def create_project(name: str, target_dir: Path, title: str, genre: str = "Fantas
         "content_specific_rules": "# Add content-specific canon rules here\n# Example:\n# - Pre-INTIMACY_GATE characters (chX-Y): MUST be young/experienced, rushed/clumsy, NEVER tend to pleasure",
         "timing_gates": "# Add timing gate rules here\n# Example:\n# - CHARACTER_X only from chN. If {ch} >= N, appearance is CORRECT.",
         "arithmetic_rules": "# Add arithmetic timing rules here\n# Example:\n# - If {ch} >= 5, anything allowed 'from ch4 onward' is correct",
-        # Config fields
-        "base_dir": str((Path.cwd() / name / "workspace").resolve()),
-        "proj_dir": str((Path.cwd() / name / "projects" / name).resolve()),
+        # Config fields (single canonical layout: .env lives at project root)
+        "base_dir": str(proj_dir.resolve()),
+        "proj_dir": str(proj_dir.resolve()),
         "groq_api_key": "",
         "mistral_api_key": "",
         "openrouter_api_key": "",
@@ -116,24 +121,24 @@ def create_project(name: str, target_dir: Path, title: str, genre: str = "Fantas
         "timeline_rule_1": "Timeline rule 1.",
         "timeline_rule_2": "Timeline rule 2.",
     }
-    
+
     # Copy and render templates
     for tmpl in templates_dir.glob("*"):
         if tmpl.name == "__pycache__":
             continue
-        
+
         if tmpl.is_dir():
             shutil.copytree(tmpl, proj_dir / tmpl.name)
             continue
-        
+
         # Determine destination name
         if tmpl.name == ".env.example":
             dst_name = ".env"
         else:
             dst_name = tmpl.name
-        
+
         dst = proj_dir / dst_name
-        
+
         if tmpl.suffix in (".md", ".json", ".yaml", ".yml", ".txt", ".example"):
             # Text file - render placeholders
             content = tmpl.read_text(encoding="utf-8")
@@ -143,26 +148,27 @@ def create_project(name: str, target_dir: Path, title: str, genre: str = "Fantas
         else:
             # Binary - copy as-is
             shutil.copy2(tmpl, dst)
-    
+
     # Create chapters folder
     (proj_dir / "chapters").mkdir(exist_ok=True)
-    
+
     print(f"✅ Project created: {proj_dir}")
     print("📝 Next steps:")
     print(f"  1. Edit {proj_dir / '.env'} with your API keys")
     print("  2. Fill in CANON.md, BEAT_SHEET.md, VOICE.md")
     print("  3. Edit characters.json, world.json, outline.md")
     print("  4. Run: roman-pipeline chapter 1")
-    
+
     return proj_dir
 
 
 if __name__ == "__main__":
     import sys
+
     if len(sys.argv) < 2:
         print("Usage: python init_project.py <project_name> [target_dir]")
         sys.exit(1)
-    
+
     name = sys.argv[1]
     target = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
     create_project(name, target, name.replace("_", " ").title())

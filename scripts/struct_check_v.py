@@ -48,11 +48,13 @@ EXPECTED_CAST = {
 }
 
 
-STOPWORDS = set("""
+STOPWORDS = set(
+    """
 
 a an and are as at be but by for from had has have her his him in into is it
 its of on or she that the their them they this to was were will with you your
-""".split())
+""".split()
+)
 
 
 def keywords(text, limit=8):
@@ -118,7 +120,9 @@ def main():
     if isinstance(expected_scenes, dict):
         expected_scenes = expected_scenes.get(str(args.chapter), expected_scenes.get("default", 4))
     scene_pass = scene_count == expected_scenes
-    print(f"[{'PASS' if scene_pass else 'FAIL'}] scenes: found={scene_count} expected={expected_scenes}")
+    print(
+        f"[{'PASS' if scene_pass else 'FAIL'}] scenes: found={scene_count} expected={expected_scenes}"
+    )
 
     # 2. Word count
     expected_words = expected_scenes * wps
@@ -126,7 +130,9 @@ def main():
     # Allow wider tolerance for chapters with fewer scenes or different pacing
     word_tol = max(tol_val, expected_words * 0.5)
     word_pass = abs(words - expected_words) <= word_tol
-    print(f"[{'PASS' if word_pass else 'FAIL'}] words: {words} (expected ~{expected_words}, tol ±{int(word_tol)})")
+    print(
+        f"[{'PASS' if word_pass else 'FAIL'}] words: {words} (expected ~{expected_words}, tol ±{int(word_tol)})"
+    )
 
     # 3. Cast presence - per-chapter expected cast from CANON Chapter Gates
     lowered = text.lower()
@@ -150,7 +156,9 @@ def main():
             key_words = keywords(expected_ending, limit=6)
             hits = [w for w in key_words if w in tail.lower()]
             end_pass = len(hits) >= 1
-            print(f"[{'PASS' if end_pass else 'FAIL'}] ending: hits={hits} expected={expected_ending!r}")
+            print(
+                f"[{'PASS' if end_pass else 'FAIL'}] ending: hits={hits} expected={expected_ending!r}"
+            )
         else:
             end_pass = True
             print(f"[PASS] ending: no expected ending for ch{args.chapter}")
@@ -177,7 +185,9 @@ def main():
     }
     verdict_path = proj / "verdicts" / f"struct_verdict_ch{args.chapter:02d}.json"
     verdict_path.parent.mkdir(parents=True, exist_ok=True)
-    verdict_path.write_text(json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    verdict_path.write_text(
+        json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
     print(f"STRUCT {'PASS' if all_pass else 'FAIL'} ch{args.chapter}")
     sys.exit(0 if all_pass else 1)

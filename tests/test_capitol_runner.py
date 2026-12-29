@@ -1,4 +1,5 @@
 """Tests for the chapter runner: canonical path and rewrite-on-retry."""
+
 from __future__ import annotations
 
 import sys
@@ -9,6 +10,7 @@ import pytest
 import typer
 
 from scripts import capitol_runner
+from scripts.config import Settings
 
 
 class FakeProjectManager:
@@ -21,9 +23,7 @@ class FakeProjectManager:
         pass
 
     def load_project_data(self, project_name):
-        self.project_knowledge_base = types.SimpleNamespace(
-            llm_provider="fake", model="writer"
-        )
+        self.project_knowledge_base = types.SimpleNamespace(llm_provider="fake", model="writer")
 
     def initialize_llm_client(self, provider, model):
         pass
@@ -65,18 +65,22 @@ def fake_libriscribe(monkeypatch, tmp_path):
     }.items():
         monkeypatch.setitem(sys.modules, name, module)
 
-    monkeypatch.setattr(capitol_runner, "PROJ", tmp_path / "canonical")
-    return FakeProjectManager
+    return Settings(
+        base_dir=tmp_path / "base",
+        proj_dir=tmp_path / "canonical",
+        project_name="novel",
+        openrouter_api_key="test",
+    )
 
 
 def test_copies_libriscribe_output_to_canonical_path(fake_libriscribe, tmp_path):
-    writer = capitol_runner.write_chapter(3, "novel")
+    writer = capitol_runner.write_chapter(3, "novel", settings=fake_libriscribe)
 
     assert writer == "fake/writer"
     target = tmp_path / "canonical" / "chapters" / "chapter_03.md"
     assert target.exists()
     assert "fresh draft" in target.read_text(encoding="utf-8")
-    assert fake_libriscribe.writes == 1
+    assert FakeProjectManager.writes == 1
 
 
 def test_reuses_existing_chapter_without_rewrite(fake_libriscribe, tmp_path):
@@ -84,9 +88,9 @@ def test_reuses_existing_chapter_without_rewrite(fake_libriscribe, tmp_path):
     target.parent.mkdir(parents=True)
     target.write_text("existing draft " * 20, encoding="utf-8")
 
-    capitol_runner.write_chapter(4, "novel")
+    capitol_runner.write_chapter(4, "novel", settings=fake_libriscribe)
 
-    assert fake_libriscribe.writes == 0
+    assert FakeProjectManager.writes == 0
     assert target.read_text(encoding="utf-8").startswith("existing draft")
 
 
@@ -95,7 +99,7 @@ def test_force_rewrite_replaces_rejected_chapter(fake_libriscribe, tmp_path):
     target.parent.mkdir(parents=True)
     target.write_text("rejected draft " * 20, encoding="utf-8")
 
-    capitol_runner.write_chapter(5, "novel", force_rewrite=True)
+    capitol_runner.write_chapter(5, "novel", force_rewrite=True, settings=fake_libriscribe)
 
-    assert fake_libriscribe.writes == 1
+    assert FakeProjectManager.writes == 1
     assert "fresh draft" in target.read_text(encoding="utf-8")

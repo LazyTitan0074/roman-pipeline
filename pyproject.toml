@@ -33,6 +33,7 @@ dev = [
     "pytest-mock>=3.12,<4",
     "pytest-cov>=4.0,<8",
     "ruff==0.17.3",
+    "mypy==2.5.0",
 ]
 
 [project.scripts]
@@ -53,7 +54,12 @@ addopts = "-v --tb=short -p no:cacheprovider"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+exclude = ["scripts/_cv_archive", "venv", "build", "dist"]
 
 [tool.ruff.lint]
 # Project baseline: keep CI deterministic and focused on real errors.
 select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.mypy]
+exclude = ["scripts/_cv_archive/"]
+ignore_missing_imports = true

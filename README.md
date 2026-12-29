@@ -4,7 +4,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Tests](https://img.shields.io/badge/tests-88%2F88%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
+[![Tests](https://img.shields.io/badge/tests-97%2F97%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
 [![Version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/LazyTitan0074/roman-pipeline/releases)
 
 ---
@@ -159,15 +159,16 @@ MAX_ATTEMPTS=4
 ## 🧪 Testing
 
 ```bash
-# All tests (88 passing)
+# All tests (97 passing)
 pytest tests/ -v
 
 # With coverage
 pytest tests/ -v --cov=scripts --cov-report=term-missing
 
-# Linting
+# Lint, format, types
 ruff check scripts/ tests/
-ruff format scripts/ tests/
+ruff format --check scripts/ tests/
+mypy scripts/
 
 # Quick test
 make test
@@ -194,7 +195,7 @@ make demo          # Create demo project
 
 | Issue | Solution |
 |-------|----------|
-| `PROJ_DIR does not exist` | `mkdir -p projects/<name> && mkdir workspace` |
+| `BASE_DIR/PROJ_DIR does not exist` | Set both to your project root in `.env` (see `templates/.env.example`) |
 | `No reviewer API keys` | Set at least one: `GOOGLE_AI_STUDIO_API_KEY`, `GROQ_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY` |
 | `UnicodeDecodeError` on `.env` | Re-save `.env` as UTF-8: `echo "KEY=val" > .env` |
 | `SettingsError: writer_fallback_chain` | Use JSON array or comma-separated in `.env` |

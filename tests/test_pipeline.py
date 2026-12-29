@@ -1,4 +1,5 @@
 """Comprehensive test suite for roman-pipeline."""
+
 from __future__ import annotations
 
 import json
@@ -28,7 +29,7 @@ class TestConfig:
             base.mkdir(parents=True)
             proj.mkdir(parents=True)
             (base / "CANON.md").write_text("- C01: TEST — test fact")
-            
+
             s = Settings(
                 base_dir=base,
                 proj_dir=proj,
@@ -57,7 +58,7 @@ class TestConfig:
             proj = Path(tmp) / "projects" / "test"
             base.mkdir(parents=True)
             proj.mkdir(parents=True)
-            
+
             # Create settings without any keys
             s = Settings(
                 base_dir=base,
@@ -81,7 +82,7 @@ class TestCanonParsing:
 """)
             f.flush()
             facts = parse_canon_md(Path(f.name))
-        
+
         assert len(facts) == 3
         assert facts[0].id == "C01"
         assert facts[0].label == "STATED AGE 20"
@@ -137,9 +138,9 @@ class TestVerdictParsing:
         assert v.violations[0].fact == "C01"
 
     def test_parse_verdict_fenced_code_block(self):
-        raw = '''```json
+        raw = """```json
 {"pass": false, "violations": [{"fact": "C01", "quote": "Leah, 18", "why": "wrong age stated as 19"}]}
-```'''
+```"""
         v = parse_verdict(raw)
         assert v.pass_ is False
         assert v.violation_count == 1
@@ -163,7 +164,7 @@ class TestVerdictParsing:
         assert v.violation_count >= 1, "Should extract at least one violation from truncated output"
 
     def test_parse_verdict_unparseable_fallback(self):
-        raw = 'This is not JSON at all'
+        raw = "This is not JSON at all"
         v = parse_verdict(raw)
         assert v.pass_ is False
         assert v.violation_count == 1
@@ -171,28 +172,31 @@ class TestVerdictParsing:
 
 
 class TestHedgeFilter:
-    @pytest.mark.parametrize("text,expected", [
-        ("no violation", True),
-        ("not a violation", True),
-        ("is correct per C01", True),
-        ("no issue found", True),
-        ("correct per canon", True),
-        ("no contradiction detected", True),
-        ("confirmed post-ch4", True),
-        ("allowed by rules", True),
-        ("permitted under canon", True),
-        ("as required by C01", True),
-        ("as expected", True),
-        ("violates C01 because age is wrong", False),
-        ("contradicts C08 Lara appears early", False),
-        ("breaks canon rule C09", False),
-        ("inconsistent with C02", False),
-        ("implies she knew poison", False),
-        ("wrong age stated as 19", False),
-        ("instead of 20 it says 19", False),
-        ("aged 19 instead of 20", False),
-        ("stated as fact when it should be suspicion", False),
-    ])
+    @pytest.mark.parametrize(
+        "text,expected",
+        [
+            ("no violation", True),
+            ("not a violation", True),
+            ("is correct per C01", True),
+            ("no issue found", True),
+            ("correct per canon", True),
+            ("no contradiction detected", True),
+            ("confirmed post-ch4", True),
+            ("allowed by rules", True),
+            ("permitted under canon", True),
+            ("as required by C01", True),
+            ("as expected", True),
+            ("violates C01 because age is wrong", False),
+            ("contradicts C08 Lara appears early", False),
+            ("breaks canon rule C09", False),
+            ("inconsistent with C02", False),
+            ("implies she knew poison", False),
+            ("wrong age stated as 19", False),
+            ("instead of 20 it says 19", False),
+            ("aged 19 instead of 20", False),
+            ("stated as fact when it should be suspicion", False),
+        ],
+    )
     def test_is_hedge(self, text, expected):
         assert is_hedge(text) == expected
 
@@ -204,7 +208,9 @@ class TestViolationAndVerdict:
         assert d == {"fact": "C01", "quote": "Leah, 18", "why": "age mismatch"}
 
     def test_verdict_to_dict(self):
-        v = Verdict(pass_=False, violations=(Violation(fact="C01", quote="Leah, 18", why="age mismatch"),))
+        v = Verdict(
+            pass_=False, violations=(Violation(fact="C01", quote="Leah, 18", why="age mismatch"),)
+        )
         d = v.to_dict()
         assert d["pass"] is False
         assert len(d["violations"]) == 1
@@ -216,35 +222,40 @@ class TestReviewerSelection:
         class MockFlashLite:
             def __init__(self, model_name="gemini-2.5-flash-lite"):
                 self.model_name = model_name
-        
+
         class MockOllama:
             def __init__(self, model_name="ollama/qwen2.5:7b"):
                 self.model_name = model_name
-        
+
         class MockGroq:
             def __init__(self, model_name="groq/gpt-oss-120b"):
                 self.model_name = model_name
-        
+
         class MockMistral:
             def __init__(self, model_name="mistral/ministral-8b-latest"):
                 self.model_name = model_name
-        
+
         import scripts.canon_checker as cc
+
         monkeypatch.setattr(cc, "FlashLiteReviewer", MockFlashLite)
         monkeypatch.setattr(cc, "OllamaReviewer", MockOllama)
         monkeypatch.setattr(cc, "GroqReviewer", MockGroq)
         monkeypatch.setattr(cc, "MistralReviewer", MockMistral)
-        
+
         class MockSettings:
             reviewer_primary = "gemini-2.5-flash-lite"
-            reviewer_fallback_chain = ["ollama/qwen2.5:7b", "groq/gpt-oss-120b", "mistral/ministral-8b-latest"]
+            reviewer_fallback_chain = [
+                "ollama/qwen2.5:7b",
+                "groq/gpt-oss-120b",
+                "mistral/ministral-8b-latest",
+            ]
             google_ai_studio_api_key = "test"
             groq_api_key = "test"
             mistral_api_key = "test"
-        
+
         settings = MockSettings()
         reviewers = select_reviewers("openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", settings)
-        
+
         # Should include primary + fallbacks (none match writer)
         assert len(reviewers) >= 3
         model_names = [r.model_name for r in reviewers]
@@ -256,27 +267,28 @@ class TestReviewerSelection:
         class MockFlashLite:
             def __init__(self, model_name="gemini-2.5-flash-lite"):
                 self.model_name = model_name
-        
+
         class MockOllama:
             def __init__(self, model_name="ollama/qwen2.5:7b"):
                 self.model_name = model_name
-        
+
         class MockGroq:
             def __init__(self, model_name="groq/gpt-oss-120b"):
                 self.model_name = model_name
-        
+
         import scripts.canon_checker as cc
+
         monkeypatch.setattr(cc, "FlashLiteReviewer", MockFlashLite)
         monkeypatch.setattr(cc, "OllamaReviewer", MockOllama)
         monkeypatch.setattr(cc, "GroqReviewer", MockGroq)
-        
+
         class MockSettings:
             reviewer_primary = "gemini-2.5-flash-lite"
             reviewer_fallback_chain = ["ollama/qwen2.5:7b", "groq/gpt-oss-120b"]
             google_ai_studio_api_key = "test"
             groq_api_key = "test"
             mistral_api_key = None
-        
+
         settings = MockSettings()
         # Writer is groq/gpt-oss-120b, so GroqReviewer should be skipped
         reviewers = select_reviewers("groq/gpt-oss-120b", settings)
@@ -295,7 +307,7 @@ class TestCanonChecker:
 FACTS: {facts}
 CHAPTER {ch}: {text}
 Return JSON: {{"pass": true/false, "violations": []}}""")
-            
+
             # Mock get_settings to return our temp base
             class MockSettings:
                 base_dir = base
@@ -304,11 +316,8 @@ Return JSON: {{"pass": true/false, "violations": []}}""")
                 google_ai_studio_api_key = "test"
                 groq_api_key = None
                 mistral_api_key = None
-            
-            import scripts.canon_checker as cc
-            monkeypatch.setattr(cc, "get_settings", lambda: MockSettings())
-            
-            checker = CanonChecker()
+
+            checker = CanonChecker(settings=MockSettings())
             assert checker.prompt_template is not None
             assert "{facts}" in checker.prompt_template
             assert "{ch}" in checker.prompt_template
@@ -320,14 +329,15 @@ class TestLogVerdict:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             verdict = Verdict(pass_=True, violations=())
-            
+
             from scripts.canon_checker import log_verdict
+
             log_verdict(base, 1, "writer", "reviewer", verdict)
-            
+
             assert (base / "canon_log.jsonl").exists()
             assert (base / "verdicts" / "canon_verdict_ch1.json").exists()
             assert (base / "canon_registry.json").exists()
-            
+
             reg = json.loads((base / "canon_registry.json").read_text())
             assert reg["chapters"]["1"]["status"] == "pass"
 
@@ -335,12 +345,15 @@ class TestLogVerdict:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             verdict1 = Verdict(pass_=True, violations=())
-            verdict2 = Verdict(pass_=False, violations=(Violation(fact="C01", quote="bad", why="wrong"),))
-            
+            verdict2 = Verdict(
+                pass_=False, violations=(Violation(fact="C01", quote="bad", why="wrong"),)
+            )
+
             from scripts.canon_checker import log_verdict
+
             log_verdict(base, 1, "writer", "reviewer", verdict1)
             log_verdict(base, 1, "writer", "reviewer", verdict2)
-            
+
             lines = (base / "canon_log.jsonl").read_text().strip().split("\n")
             assert len(lines) == 2
 
@@ -367,16 +380,16 @@ class TestIntegration:
             proj = Path(tmp) / "projects" / "test"
             base.mkdir(parents=True)
             proj.mkdir(parents=True)
-            
+
             # Create minimal project files
             (base / "CANON.md").write_text("- C01: TEST — test fact\n")
             (base / "templates").mkdir()
             for t in ["VOICE.md", "BEAT_SHEET.md", "CHAPTER_CHECKLIST.md"]:
                 (base / "templates" / t).write_text("# Template\n")
-            
+
             env = Path(tmp) / ".env"
             env.write_text("OPENROUTER_API_KEY=test\n")
-            
+
             # Should be able to load settings
             s = Settings(
                 base_dir=base,

@@ -1,4 +1,5 @@
 """Tests for roman-pipeline core modules."""
+
 from __future__ import annotations
 
 import json
@@ -40,20 +41,20 @@ def test_parse_verdict_fenced_code_block() -> None:
 
 def test_parse_verdict_truncated_with_objects() -> None:
     # Simulate truncated output with complete violation objects
-    raw = '''Some preamble text
+    raw = """Some preamble text
 {"fact": "C08", "quote": "Lara appeared in ch3", "why": "violates C08 Lara pre-ch4"}
 {"fact": "C09", "quote": "client tended her pleasure", "why": "contradicts C09 pre-Lara rule"}
-More text after truncation'''
+More text after truncation"""
     v = parse_verdict(raw)
     assert v.pass_ is False
     assert len(v.violations) == 2
 
 
 def test_parse_verdict_hedged_violations_filtered() -> None:
-    raw = '''{"pass": false, "violations": [
+    raw = """{"pass": false, "violations": [
         {"fact": "C01", "quote": "Leah is 20", "why": "confirmed post-ch4"},
         {"fact": "C08", "quote": "Lara in ch3", "why": "violates C08"}
-    ]}'''
+    ]}"""
     v = parse_verdict(raw)
     # Hedge "confirmed post-ch4" should be filtered out
     assert v.pass_ is False
@@ -69,29 +70,32 @@ def test_parse_verdict_unparseable_fallback() -> None:
 
 
 # ─── is_hedge tests ───
-@pytest.mark.parametrize("why,expected", [
-    ("no violation here", True),
-    ("not a violation", True),
-    ("is correct per C01", True),
-    ("no pre-ch4 violation", True),
-    ("no issue found", True),
-    ("correct per canon", True),
-    ("no contradiction detected", True),
-    ("confirmed post-ch4", True),
-    ("allowed by rules", True),
-    ("permitted under canon", True),
-    ("as required by C01", True),
-    ("as expected", True),
-    ("violates C01 because age is wrong", False),
-    ("contradicts C08 Lara appears early", False),
-    ("breaks canon rule C09", False),
-    ("inconsistent with C02", False),
-    ("implies she knew poison", False),
-    ("wrong age stated as 19", False),
-    ("instead of 20 it says 19", False),
-    ("aged 19 instead of 20", False),
-    ("stated as fact when it should be suspicion", False),
-])
+@pytest.mark.parametrize(
+    "why,expected",
+    [
+        ("no violation here", True),
+        ("not a violation", True),
+        ("is correct per C01", True),
+        ("no pre-ch4 violation", True),
+        ("no issue found", True),
+        ("correct per canon", True),
+        ("no contradiction detected", True),
+        ("confirmed post-ch4", True),
+        ("allowed by rules", True),
+        ("permitted under canon", True),
+        ("as required by C01", True),
+        ("as expected", True),
+        ("violates C01 because age is wrong", False),
+        ("contradicts C08 Lara appears early", False),
+        ("breaks canon rule C09", False),
+        ("inconsistent with C02", False),
+        ("implies she knew poison", False),
+        ("wrong age stated as 19", False),
+        ("instead of 20 it says 19", False),
+        ("aged 19 instead of 20", False),
+        ("stated as fact when it should be suspicion", False),
+    ],
+)
 def test_is_hedge(why: str, expected: bool) -> None:
     assert is_hedge(why) == expected
 
@@ -181,6 +185,7 @@ def test_name_guard_mira_before_ch5() -> None:
     """Mira should not appear before chapter 5."""
     # This is tested via the sync verify command, but we can unit test the logic
     import re
+
     text_ch3 = "Mira walked into the room."  # Violation
     text_ch5 = "Mira walked into the room."  # OK
 
@@ -190,6 +195,7 @@ def test_name_guard_mira_before_ch5() -> None:
 
 def test_name_guard_sera_only_ch9() -> None:
     import re
+
     text_ch8 = "Sera was here."  # Violation
     text_ch9 = "Sera was here."  # OK
     text_ch10 = "Sera was here."  # Violation
@@ -202,6 +208,7 @@ def test_name_guard_sera_only_ch9() -> None:
 # ─── Age word check ───
 def test_cassian_age_words() -> None:
     import re
+
     forbidden = ["sixteen", "seventeen", "eighteen", "nineteen", "thirteen", "fifteen"]
     text = "Cassian was sixteen years old."
     found = [w for w in forbidden if re.search(rf"\b{w}\b", text, re.I)]

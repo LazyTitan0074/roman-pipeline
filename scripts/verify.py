@@ -1,202 +1,266 @@
-"""Unified verification checks."""
+"""Generic verification checks for any roman-pipeline project.
+
+No hardcoded user home paths, no book-specific manuscript markers. Checks:
+  struct — chapters exist and are long enough, required story-bible files present
+  build  — assembled manuscript contains every chapter's text
+  epub   — EPUB contains every chapter's paragraphs
+  review — canon registry covers every chapter with current (non-stale) verdicts
+"""
+
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import sys
 import zipfile
 from pathlib import Path
+from typing import Callable
+
+MIN_CHAPTER_WORDS = 1000
 
 
 def norm(t: str) -> str:
     """Normalize text for comparison."""
     t = re.sub(r"<[^>]+>", " ", t)
-    t = t.replace('\u201c', '"').replace('\u201d', '"').replace('\u2018', "'").replace('\u2019', "'").replace('&', '&')
+    t = (
+        t.replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2018", "'")
+        .replace("\u2019", "'")
+    )
     t = re.sub(r"\s+", " ", t)
-    return t
+    return t.strip()
+
+
+def _candidate_roots(settings) -> list[Path]:
+    roots = [
+        settings.base_dir,
+        settings.proj_dir,
+        settings.base_dir.parent,
+        settings.proj_dir.parent,
+    ]
+    seen: set[Path] = set()
+    out: list[Path] = []
+    for root in roots:
+        resolved = Path(root).resolve()
+        if resolved not in seen:
+            seen.add(resolved)
+            out.append(resolved)
+    return out
+
+
+def _find_file(settings, name: str) -> Path | None:
+    for root in _candidate_roots(settings):
+        candidate = root / name
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _chapter_path(settings, n: int) -> Path:
+    return settings.proj_dir / "chapters" / f"chapter_{n:02d}.md"
+
+
+def _paragraphs(text: str) -> list[str]:
+    return [
+        p.strip()
+        for p in re.split(r"\n\s*\n", norm(text))
+        if len(p.strip()) > 120 and not re.match(r"^#{0,4}\s*\*{0,2}Scene \d+", p.strip())
+    ]
 
 
 def verify_struct(settings) -> bool:
-    """Verify project structure: all chapters exist, have content."""
-    proj = settings.proj_dir
-    base = settings.base_dir
-    ok = True
-    
+    """Verify project structure: all chapters exist, have content, bible exists."""
     print("=== Structure Verification ===")
-    
-    # Check chapters
+    ok = True
+
     for n in range(1, settings.num_chapters + 1):
-        ch_file = proj / "chapters" / f"chapter_{n:02d}.md"
+        ch_file = _chapter_path(settings, n)
         if not ch_file.exists():
-            print(f"  ❌ ch{n}: MISSING")
+            print(f"  ❌ ch{n}: MISSING ({ch_file})")
             ok = False
-        else:
-            text = ch_file.read_text(encoding="utf-8")
-            words = len(text.split())
-            print(f"  ✅ ch{n}: {words} words")
-            if words < 1000:
-                print("    ⚠️  Very short (< 1000 words)")
-    
-    # Check required files
-    required = [
-        base / "CANON.md",
-        base / "templates" / "VOICE.md",
-        base / "templates" / "BEAT_SHEET.md",
-        base / "templates" / "CHAPTER_CHECKLIST.md",
-    ]
-    for f in required:
-        status = "✅" if f.exists() else "❌"
-        print(f"  {status} {f.name}")
-        if not f.exists():
+            continue
+        words = len(ch_file.read_text(encoding="utf-8").split())
+        print(f"  ✅ ch{n}: {words} words")
+        if words < MIN_CHAPTER_WORDS:
+            print(f"    ⚠️  Very short (< {MIN_CHAPTER_WORDS} words)")
             ok = False
-    
+
+    for name in ("CANON.md", "VOICE.md", "BEAT_SHEET.md", "CHAPTER_CHECKLIST.md"):
+        found = _find_file(settings, name)
+        print(f"  {'✅' if found else '❌'} {name}" + (f" ({found})" if found else ""))
+        if found is None:
+            ok = False
+
     return ok
 
 
 def verify_build(settings) -> bool:
-    """Verify build output matches source."""
-    proj = settings.proj_dir
-    archive = Path.home() / "roman"
-    ok = True
-    
+    """Verify the assembled manuscript contains every chapter's text."""
     print("\n=== Build Verification ===")
-    
-    # 1. PROJ vs archive (identical?)
+    ok = True
+    ms_file = _find_file(settings, "manuscript.md")
+    if ms_file is None:
+        print("  ❌ manuscript.md not found; run `roman-pipeline build`")
+        return False
+    official = _find_file(settings, "manuscript_official.md")
+    if official is None:
+        print("  ❌ manuscript_official.md not found; run `roman-pipeline build`")
+        ok = False
+
+    ms_norm = norm(ms_file.read_text(encoding="utf-8"))
     for n in range(1, settings.num_chapters + 1):
-        a = (proj / "chapters" / f"chapter_{n:02d}.md").read_text(encoding="utf-8")
-        b = (archive / "chapters" / f"chapter_{n:02d}.md").read_text(encoding="utf-8") if (archive / "chapters" / f"chapter_{n:02d}.md").exists() else ""
-        same = (a == b)
-        print(f"  ch{n} proj==archive: {same} ({len(a.split())} words)")
-        ok &= same
-    
-    # 2. Manuscript markers present
-    ms = (archive / "manuscript_official.md").read_text(encoding="utf-8")
-    marks = [
-        "Eight years ago", "two taps, then nothing", "cold stone and black tea",
-        "Enjoy the cage, little queen", "Eleven crowns, three doors",
-        "rock crystal,", "keeper of the glass crown",
-        "By the second evening she had learned", "She brought the strip down at first light",
-        "Vestalia isn", "single face split by a vertical line",
-    ]
-    for m in marks:
-        hit = m in ms
-        print(f"  {'✅' if hit else '❌'} manuscript: {m[:50]}")
-        ok &= hit
-    
+        ch_file = _chapter_path(settings, n)
+        if not ch_file.exists():
+            print(f"  ❌ ch{n}: missing source chapter ({ch_file})")
+            ok = False
+            continue
+        missing = [
+            p for p in _paragraphs(ch_file.read_text(encoding="utf-8")) if p[:80] not in ms_norm
+        ]
+        if missing:
+            print(
+                f"  ❌ ch{n}: {len(missing)} paragraphs missing from manuscript (ex: {missing[0][:80]})"
+            )
+            ok = False
+        else:
+            print(f"  ✅ ch{n}: all paragraphs present in manuscript")
+
     return ok
 
 
+def _find_epub(settings) -> Path | None:
+    candidates: list[Path] = []
+    for root in _candidate_roots(settings):
+        for p in (root / "publish").glob("*.epub"):
+            candidates.append(p)
+        candidates.extend(root.glob("*.epub"))
+    if not candidates:
+        return None
+    wanted = re.sub(r"[^a-z0-9]+", "", settings.project_name.lower())
+    for p in candidates:
+        if wanted and wanted in re.sub(r"[^a-z0-9]+", "", p.stem.lower()):
+            return p
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def verify_epub(settings) -> bool:
-    """Verify EPUB content matches manuscript."""
-    archive = Path.home() / "roman"
-    epub_path = archive / "publish" / f"{settings.project_name}.epub"
-    
-    if not epub_path.exists():
-        # Try old name
-        epub_path = archive / "publish" / "The_Glass_Crown.epub"
-    
-    if not epub_path.exists():
-        print(f"❌ EPUB not found: {epub_path}")
-        return False
-    
-    ok = True
+    """Verify EPUB content matches the source chapters."""
     print("\n=== EPUB Verification ===")
-    
+    epub_path = _find_epub(settings)
+    if epub_path is None:
+        print("❌ EPUB not found in publish/ (or ambiguous: multiple .epub files)")
+        return False
+
+    ok = True
     with zipfile.ZipFile(epub_path) as z:
-        # Extract all chapter XHTML
         ep = ""
         for i in range(1, settings.num_chapters + 1):
-            try:
-                ep += z.read(f"OEBPS/ch{i:02d}.xhtml").decode("utf-8")
-            except KeyError:
+            entry = next(
+                (
+                    name
+                    for name in (f"OEBPS/ch{i:02d}.xhtml", f"OEBPS/ch{i}.xhtml")
+                    if name in z.namelist()
+                ),
+                None,
+            )
+            if entry is None:
                 print(f"  ❌ ch{i}: missing in EPUB")
                 ok = False
-        
+            else:
+                ep += z.read(entry).decode("utf-8")
+
         epn = norm(ep)
-        
-        # Check each chapter content preserved
         for n in range(1, settings.num_chapters + 1):
-            src = norm((settings.proj_dir / "chapters" / f"chapter_{n:02d}.md").read_text(encoding="utf-8"))
-            # Split into paragraphs (skip scene headings)
-            paras = [
-                p.strip() for p in re.split(r"\n\s*\n", src) 
-                if len(p.strip()) > 120 and not re.match(r"^#{0,4}\s*\*{0,2}Scene \d+", p.strip())
-            ]
-            bad = [p for p in paras[:200] if norm(p)[:80] not in epn]
+            ch_file = _chapter_path(settings, n)
+            if not ch_file.exists():
+                print(f"  ❌ ch{n}: missing source chapter")
+                ok = False
+                continue
+            bad = [p for p in _paragraphs(ch_file.read_text(encoding="utf-8")) if p[:80] not in epn]
             if bad:
                 print(f"  ❌ ch{n}: {len(bad)} paragraphs missing from EPUB (ex: {bad[0][:80]})")
                 ok = False
             else:
                 print(f"  ✅ ch{n}: all paragraphs found in EPUB")
-    
+
     print(f"  EPUB size: {epub_path.stat().st_size} bytes")
     return ok
 
 
 def verify_review(settings) -> bool:
-    """Verify canon review logs."""
-    base = settings.base_dir
+    """Verify canon review logs and stale verdicts."""
     ok = True
-    
     print("\n=== Review Verification ===")
-    
-    registry = base / "canon_registry.json"
-    if not registry.exists():
+
+    registry = _find_file(settings, "canon_registry.json")
+    if registry is None:
         print("  ❌ canon_registry.json missing")
         return False
-    
-    import json
+
     reg = json.loads(registry.read_text(encoding="utf-8"))
-    
-    for ch_str, data in reg.get("chapters", {}).items():
+    chapters = reg.get("chapters", {})
+    for ch_str, data in sorted(
+        chapters.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0
+    ):
         status = data.get("status", "UNKNOWN")
         violations = data.get("violations", 0)
         reviewer = data.get("reviewer", "unknown")
-        
         icon = "✅" if status == "pass" else "❌"
         print(f"  {icon} ch{ch_str}: {status} (violations: {violations}, reviewer: {reviewer})")
-        
         if status != "pass":
             ok = False
-    
-    # Check all chapters reviewed
-    reviewed = set(reg.get("chapters", {}).keys())
+
+        expected_sha = data.get("text_sha256")
+        ch_file = _chapter_path(settings, int(ch_str)) if ch_str.isdigit() else None
+        if expected_sha and ch_file is not None and ch_file.exists():
+            actual_sha = hashlib.sha256(ch_file.read_bytes()).hexdigest()
+            if actual_sha != expected_sha:
+                print(f"    ❌ stale verdict: text_sha256 does not match {ch_file.name}")
+                ok = False
+
     expected = {str(i) for i in range(1, settings.num_chapters + 1)}
-    missing = expected - reviewed
+    missing = expected - set(chapters.keys())
     if missing:
         print(f"  ❌ Missing reviews for chapters: {', '.join(sorted(missing))}")
         ok = False
-    
+
     return ok
 
 
 def run_verification(check: str, settings) -> None:
     """Run selected verification checks."""
-    checks = {
+    checks: dict[str, Callable] = {
         "struct": verify_struct,
         "build": verify_build,
         "epub": verify_epub,
         "review": verify_review,
     }
-    
+
     if check == "all":
-        to_run = checks.values()
+        to_run = list(checks.values())
+    elif check in checks:
+        to_run = [checks[check]]
     else:
-        to_run = [checks.get(check)]
-        if not to_run[0]:
-            print(f"Unknown check: {check}. Options: {', '.join(checks.keys())}, all")
-            sys.exit(1)
-    
+        print(f"Unknown check: {check}. Options: {', '.join(checks.keys())}, all")
+        sys.exit(1)
+
     all_ok = True
     for fn in to_run:
         try:
-            result = fn(settings)
-            all_ok &= result
+            all_ok &= bool(fn(settings))
         except Exception as e:
             print(f"  ❌ {fn.__name__} failed: {e}")
             all_ok = False
-    
-    print(f"\n{'='*40}")
+
+    print(f"\n{'=' * 40}")
     print(f"Result: {'ALL OK' if all_ok else 'PROBLEMS FOUND'}")
-    
     if not all_ok:
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    from .config import validate_env_or_die
+
+    run_verification(sys.argv[1] if len(sys.argv) > 1 else "all", validate_env_or_die())

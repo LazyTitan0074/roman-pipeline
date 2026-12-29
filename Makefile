@@ -61,7 +61,13 @@ format:
 	ruff format scripts/ tests/
 	ruff check scripts/ tests/ --fix
 
-check: lint test
+format-check:
+	ruff format --check scripts/ tests/
+
+typecheck:
+	mypy scripts/
+
+check: lint format-check typecheck test
 
 # Pre-commit
 precommit:

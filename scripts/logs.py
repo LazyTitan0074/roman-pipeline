@@ -1,4 +1,5 @@
 """Log viewing utilities."""
+
 from __future__ import annotations
 
 import json
@@ -12,7 +13,7 @@ console = Console()
 
 def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> None:
     """Show retry and canon logs."""
-    
+
     # Retry log
     retry_log = base_dir / "retry_log.jsonl"
     if retry_log.exists():
@@ -24,7 +25,7 @@ def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> No
         table.add_column("Verdict", width=8)
         table.add_column("Violations", width=10)
         table.add_column("Time", width=20)
-        
+
         lines = retry_log.read_text(encoding="utf-8").strip().split("\n")
         for line in lines[-limit:]:
             if not line.strip():
@@ -47,19 +48,20 @@ def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> No
         console.print(table)
     else:
         console.print("[dim]No retry_log.jsonl found[/dim]")
-    
+
     # Canon registry
     registry = base_dir / "canon_registry.json"
     if registry.exists():
         console.print("\n[bold cyan]Canon Registry[/bold cyan]")
         import json as json_lib
+
         reg = json_lib.loads(registry.read_text(encoding="utf-8"))
         table = Table(show_header=True, header_style="bold magenta")
         table.add_column("Ch", style="yellow", width=4)
         table.add_column("Status", width=10)
         table.add_column("Reviewer", style="green", width=30)
         table.add_column("Violations", width=10)
-        
+
         for ch_str, data in sorted(reg.get("chapters", {}).items(), key=lambda x: int(x[0])):
             ch_num = int(ch_str)
             if chapter is not None and ch_num != chapter:
@@ -75,7 +77,7 @@ def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> No
         console.print(table)
     else:
         console.print("[dim]No canon_registry.json found[/dim]")
-    
+
     # Canon log (detailed)
     canon_log = base_dir / "canon_log.jsonl"
     if canon_log.exists() and chapter is not None:
@@ -92,7 +94,9 @@ def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> No
                 console.print(f"  Reviewer: {entry.get('reviewer')}")
                 console.print(f"  Pass: {entry.get('pass')}")
                 for v in entry.get("violations", []):
-                    console.print(f"    [red]Violation[/red] [{v.get('fact')}]: {v.get('why')[:100]}")
+                    console.print(
+                        f"    [red]Violation[/red] [{v.get('fact')}]: {v.get('why')[:100]}"
+                    )
                 console.print(f"  Time: {entry.get('at')[:19].replace('T', ' ')}")
                 console.print()
             except json.JSONDecodeError:
@@ -101,5 +105,6 @@ def show_logs(base_dir: Path, chapter: int | None = None, limit: int = 20) -> No
 
 if __name__ == "__main__":
     from .config import get_settings
+
     settings = get_settings()
     show_logs(settings.base_dir)

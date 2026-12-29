@@ -33,18 +33,10 @@ def _write_outline(proj: Path, chapters: list[tuple[int, str]]) -> None:
 
 def _chapter_text(include_catherine: bool = True) -> str:
     sentence = "Annie walked through the quiet street and counted the lights. "
-    body = "\n\n".join(
-        f"### Scene {i} — Test\n\n{sentence * 25}"
-        for i in range(1, 5)
-    )
+    body = "\n\n".join(f"### Scene {i} — Test\n\n{sentence * 25}" for i in range(1, 5))
     if include_catherine:
         body += "\n\nCatherine watched her from the door."
-    return (
-        "# Chapter\n\n"
-        f"{body}\n\n"
-        "Annie was hooked on the authority.\n\n"
-        "*End of Chapter*\n"
-    )
+    return f"# Chapter\n\n{body}\n\nAnnie was hooked on the authority.\n\n*End of Chapter*\n"
 
 
 def test_expected_cast_is_per_chapter() -> None:
@@ -77,7 +69,9 @@ def test_main_passes_and_writes_verdict(tmp_path: Path, monkeypatch: pytest.Monk
         sc.main()
 
     assert exc.value.code == 0
-    verdict = json.loads((proj / "verdicts" / "struct_verdict_ch01.json").read_text(encoding="utf-8"))
+    verdict = json.loads(
+        (proj / "verdicts" / "struct_verdict_ch01.json").read_text(encoding="utf-8")
+    )
     assert verdict["pass"] is True
     assert verdict["cast"]["missing"] == []
     assert verdict["ending"]["expected"] == "Annie is hooked on the authority."
@@ -104,6 +98,8 @@ def test_missing_cast_fails_with_correct_label(
     assert "[FAIL] cast: missing=['catherine']" in out
     assert "[PASS] cast: missing" not in out
 
-    verdict = json.loads((proj / "verdicts" / "struct_verdict_ch01.json").read_text(encoding="utf-8"))
+    verdict = json.loads(
+        (proj / "verdicts" / "struct_verdict_ch01.json").read_text(encoding="utf-8")
+    )
     assert verdict["pass"] is False
     assert verdict["cast"]["missing"] == ["catherine"]

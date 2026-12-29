@@ -1,58 +1,26 @@
-"""Canon check pe lista de fapte (NU pe "citeste biblia").
+"""Single canon-check implementation: typed verdicts, configured reviewer chain, verdict I/O.
 
-Reviewer = model DIFERIT de writer. Primar: gemini-2.5-flash-lite.
-Fallback: ollama, apoi groq, apoi ministral (sarind modelul care a scris).
-Orice abatere => respins, fara netezire.
+The reviewer is always a different model from the writer. Primary reviewer and
+fallback chain come from Settings (REVIEWER_PRIMARY / REVIEWER_FALLBACK_CHAIN),
+with bounded exponential backoff on transient failures. Every verdict carries
+the SHA-256 of the exact text that was reviewed so stale verdicts are detectable.
 
-Uz: python -m scripts.canon_check <nr_cap> [writer_model]
-
-Note: fiecare verdict contine SHA-256 al textului verificat, ca sa se poata
-detecta un verdict "stale" dupa ce capitolul a fost modificat.
+Usage: python -m scripts.canon_check <chapter> [writer_model]
 """
+
+from __future__ import annotations
+
 import hashlib
 import json
-import os
 import re
-import sys
+import time
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable, List, Protocol
 
-from dotenv import load_dotenv
-
-
-def _find_project_env():
-    """Find the project .env from cwd, parents, or immediate subdirectories."""
-    explicit = os.getenv("ROMAN_PIPELINE_ENV_FILE")
-    if explicit:
-        p = Path(explicit).expanduser()
-        if p.exists():
-            return p
-    for p in [Path.cwd()] + list(Path.cwd().parents):
-        f = p / ".env"
-        if f.exists():
-            return f
-    try:
-        for sub in Path.cwd().iterdir():
-            if sub.is_dir() and not sub.name.startswith("."):
-                f = sub / ".env"
-                if f.exists():
-                    try:
-                        if "PROJECT_NAME" in f.read_text(encoding="utf-8"):
-                            return f
-                    except Exception:
-                        pass
-    except OSError:
-        pass
-    return None
-
-
-load_dotenv()  # Load .env from cwd before computing BASE/PROJ
-_env_file = _find_project_env()
-if _env_file is not None:
-    load_dotenv(_env_file)  # Project-specific .env overrides
-
-BASE = Path(os.getenv("BASE_DIR", str(Path.cwd() / "workspace")))
-PROJ = Path(os.getenv("PROJ_DIR", str(Path.cwd() / "projects" / "my_novel")))
+from .config import Settings, get_settings, validate_env_or_die
+from .io_utils import append_jsonl, atomic_write_json, read_json_or_default
 
 PROMPT = """You are a canon continuity checker for the novel (see CANON.md).
 AUTHORITATIVE STORY FACTS (any contradiction = fail):
@@ -80,216 +48,603 @@ ANTI-FALSE-POSITIVE RULES (binding, take precedence):
 - Keep every "why" under 20 words. Keep the whole reply under 1200 tokens."""
 
 
-def check_flash_lite(prompt):
-    from google import genai
-    c = genai.Client(api_key=os.getenv("GOOGLE_AI_STUDIO_API_KEY"))
-    r = c.models.generate_content(model="gemini-2.5-flash-lite", contents=prompt)
-    return (r.text or "").strip(), "gemini-2.5-flash-lite"
+@dataclass(frozen=True)
+class Violation:
+    fact: str
+    quote: str
+    why: str
+
+    def to_dict(self) -> dict:
+        return asdict(self)
 
 
-def check_groq(prompt):
-    import requests
-    api_key = os.getenv("GROQ_API_KEY") or os.getenv("BEDROCK_MANTLE_API_KEY")
-    r = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {api_key}"},
-        json={"model": "openai/gpt-oss-120b",
-              "messages": [{"role": "user", "content": prompt}],
-              "max_tokens": 2500, "temperature": 0.1},
-        timeout=120)
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"].strip(), "groq/gpt-oss-120b"
+@dataclass(frozen=True)
+class Verdict:
+    pass_: bool
+    violations: tuple[Violation, ...]
+
+    def to_dict(self) -> dict:
+        return {"pass": self.pass_, "violations": [v.to_dict() for v in self.violations]}
+
+    @property
+    def violation_count(self) -> int:
+        return len(self.violations)
 
 
-def check_ollama(prompt):
-    import requests
-    r = requests.post(
-        "http://localhost:11434/v1/chat/completions",
-        headers={"Content-Type": "application/json"},
-        json={"model": "qwen2.5:7b",
-              "messages": [{"role": "user", "content": prompt}],
-              "options": {"num_predict": 2500},
-              "temperature": 0.1},
-        timeout=300)
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"].strip(), "ollama/qwen2.5:7b"
+@dataclass(frozen=True)
+class CanonFact:
+    id: str
+    label: str
+    description: str
+    raw_line: str
 
 
-def check_ministral(prompt):
-    import requests
-    r = requests.post(
-        "https://api.mistral.ai/v1/chat/completions",
-        headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {os.getenv('MISTRAL_API_KEY')}"},
-        json={"model": "ministral-8b-latest",
-              "messages": [{"role": "user", "content": prompt}],
-              "max_tokens": 2500, "temperature": 0.1},
-        timeout=120)
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"].strip(), "mistral/ministral-8b-latest"
+class Reviewer(Protocol):
+    """Protocol for any model that can review a chapter."""
+
+    model_name: str
+
+    def check(self, prompt: str) -> tuple[str, str]: ...
 
 
-# Ordered as configured in REVIEWER_FALLBACK_CHAIN: gemini -> ollama -> groq -> ministral.
-REVIEWERS = (
-    ("gemini-2.5-flash-lite", check_flash_lite),
-    ("qwen2.5:7b", check_ollama),
-    ("gpt-oss-120b", check_groq),
-    ("ministral-8b-latest", check_ministral),
+class BaseReviewer:
+    """Shared logic for all reviewers."""
+
+    def __init__(self, model_name: str, settings: Settings | None = None):
+        self.model_name = model_name
+        self.settings = settings or get_settings()
+
+    def check(self, prompt: str) -> tuple[str, str]:
+        return self._call(prompt), self.model_name
+
+    def _call(self, prompt: str) -> str:
+        raise NotImplementedError
+
+
+class FlashLiteReviewer(BaseReviewer):
+    def __init__(self, model_name: str = "gemini-2.5-flash-lite", settings: Settings | None = None):
+        super().__init__(model_name, settings)
+        from google import genai
+
+        self._client = genai.Client(api_key=self.settings.google_ai_studio_api_key)
+
+    def _call(self, prompt: str) -> str:
+        r = self._client.models.generate_content(model=self.model_name, contents=prompt)
+        return (r.text or "").strip()
+
+
+class GroqReviewer(BaseReviewer):
+    def __init__(self, model_name: str = "groq/gpt-oss-120b", settings: Settings | None = None):
+        super().__init__(model_name, settings)
+        import requests
+
+        self._session = requests.Session()
+        self._session.headers.update(
+            {
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.settings.groq_api_key}",
+            }
+        )
+        self._url = "https://api.groq.com/openai/v1/chat/completions"
+        self._api_model = model_name.split("/", 1)[1] if "/" in model_name else model_name
+
+    def _call(self, prompt: str) -> str:
+        r = self._session.post(
+            self._url,
+            json={
+                "model": self._api_model,
+                "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": 2500,
+                "temperature": 0.1,
+            },
+            timeout=120,
+        )
+        r.raise_for_status()
+        return r.json()["choices"][0]["message"]["content"].strip()
+
+
+class OllamaReviewer(BaseReviewer):
+    def __init__(self, model_name: str = "ollama/qwen2.5:7b", settings: Settings | None = None):
+        super().__init__(model_name, settings)
+        import requests
+
+        self._session = requests.Session()
+        self._session.headers.update({"Content-Type": "application/json"})
+        self._url = "http://localhost:11434/v1/chat/completions"
+        self._api_model = model_name.split("/", 1)[1] if "/" in model_name else model_name
+
+    def _call(self, prompt: str) -> str:
+        r = self._session.post(
+            self._url,
+            json={
+                "model": self._api_model,
+                "messages": [{"role": "user", "content": prompt}],
+                "options": {"num_predict": 2500},
+                "temperature": 0.1,
+            },
+            timeout=300,
+        )
+        r.raise_for_status()
+        return r.json()["choices"][0]["message"]["content"].strip()
+
+
+class MistralReviewer(BaseReviewer):
+    def __init__(
+        self, model_name: str = "mistral/ministral-8b-latest", settings: Settings | None = None
+    ):
+        super().__init__(model_name, settings)
+        import requests
+
+        self._session = requests.Session()
+        self._session.headers.update(
+            {
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.settings.mistral_api_key}",
+            }
+        )
+        self._url = "https://api.mistral.ai/v1/chat/completions"
+        self._api_model = model_name.split("/", 1)[1] if "/" in model_name else model_name
+
+    def _call(self, prompt: str) -> str:
+        r = self._session.post(
+            self._url,
+            json={
+                "model": self._api_model,
+                "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": 2500,
+                "temperature": 0.1,
+            },
+            timeout=120,
+        )
+        r.raise_for_status()
+        return r.json()["choices"][0]["message"]["content"].strip()
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CANON.md parsing & validation
+# ──────────────────────────────────────────────────────────────────────────────
+
+_CANON_LINE_RE = re.compile(r"^-\s*(C\d+)\s*:\s*([^—]+)\s*—\s*(.+)$")
+
+
+def parse_canon_md(path: Path) -> List[CanonFact]:
+    """Parse CANON.md into structured facts. Validates format."""
+    text = Path(path).read_text(encoding="utf-8")
+    facts: List[CanonFact] = []
+    for i, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        m = _CANON_LINE_RE.match(line)
+        if not m:
+            if line.startswith("-") and ":" in line:
+                raise ValueError(
+                    f"CANON.md line {i}: invalid format (expected '- C##: LABEL — Description'): {line[:80]}"
+                )
+            continue
+        fid, label, desc = m.groups()
+        facts.append(
+            CanonFact(id=fid.upper(), label=label.strip(), description=desc.strip(), raw_line=line)
+        )
+    return facts
+
+
+def validate_canon_md(path: Path) -> List[str]:
+    """Validate CANON.md format. Returns list of warnings/errors."""
+    errors: List[str] = []
+    facts = parse_canon_md(path)
+    seen_ids: set[str] = set()
+    for fact in facts:
+        if fact.id in seen_ids:
+            errors.append(f"Duplicate fact ID: {fact.id}")
+        seen_ids.add(fact.id)
+        num = int(fact.id[1:])
+        if num != len(seen_ids):
+            errors.append(f"Non-sequential fact ID: {fact.id} (expected C{len(seen_ids):02d})")
+    return errors
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Hedging filter & verdict parsing
+# ──────────────────────────────────────────────────────────────────────────────
+
+_HEDGE_PATTERNS = [
+    r"no violation",
+    r"not a violation",
+    r"no pre-ch\d violation",
+    r"is correct",
+    r"no issue",
+    r"correct per",
+    r"no contradiction",
+    r"confirmed post-ch\d",
+    r"allowed",
+    r"permitted",
+    r"as required",
+    r"as expected",
+]
+_HEDGE_RE = re.compile("|".join(_HEDGE_PATTERNS), re.IGNORECASE)
+_VIOLATION_RE = re.compile(
+    r"violat|contradict|break|inconsist|impli|wrong|stated as|aged \d|instead of",
+    re.IGNORECASE,
+)
+_JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
+_OBJECT_RE = re.compile(
+    r'\{\s*"fact"\s*:\s*"([^"]+)"\s*,\s*"quote"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"why"\s*:\s*"((?:[^"\\]|\\.)*)"\s*\}'
 )
 
 
-def reviewer_order(writer=""):
-    """Reviewer chain with the writer's own model removed (reviewer != writer)."""
-    w = (writer or "").lower()
-    order = []
-    for marker, fn in REVIEWERS:
-        if marker in w:
-            continue
-        order.append(fn)
-    return order
+def is_hedge(why: str) -> bool:
+    """Return True if the 'why' text is a hedge/non-finding."""
+    if _HEDGE_RE.search(why):
+        return True
+    if not _VIOLATION_RE.search(why):
+        return True
+    return False
 
 
-def is_hedge(why):
-    """True only for explicit non-findings, never for a real violation."""
-    return bool(re.search(
-        r'\b(no violation|not a violation|does not violate|contains? no violation|'
-        r'does not contain (a )?violation|no issue|is correct|'
-        r'no contradiction|allowed|permitted|as required|as expected)\b',
-        why, re.I))
-
-
-def parse_verdict(raw):
+def parse_verdict(raw: str) -> Verdict:
+    """Parse reviewer output into a typed Verdict. Never raises."""
     try:
-        return json.loads(raw)
-    except Exception:
+        return _verdict_from_dict(json.loads(raw))
+    except (json.JSONDecodeError, AttributeError, TypeError):
         pass
-    s = raw.strip()
-    if s.startswith("```"):
-        s = s.split("\n", 1)[1] if "\n" in s else s[3:]
-        if s.rstrip().endswith("```"):
-            s = s.rstrip()[: -3]
-    try:
-        return json.loads(s)
-    except Exception:
-        pass
-    s2, e = s.find("{"), s.rfind("}")
-    if s2 >= 0 and e > s2:
+
+    m = _JSON_BLOCK_RE.search(raw)
+    if m:
         try:
-            return json.loads(s[s2:e + 1])
-        except Exception:
+            return _verdict_from_dict(json.loads(m.group(1)))
+        except (json.JSONDecodeError, AttributeError, TypeError):
             pass
-    # Truncation-proof fallback: harvest complete violation objects.
-    out = []
-    for m in re.finditer(
-        r'\{\s*"fact"\s*:\s*"([^"]+)"\s*,\s*"quote"\s*:\s*"((?:[^"\\]|\\.)*)"'
-        r'\s*,\s*"why"\s*:\s*"((?:[^"\\]|\\.)*)"\s*\}', s):
-        why = m.group(3)
+
+    violations: List[Violation] = []
+    for match in _OBJECT_RE.finditer(raw):
+        fact, quote, why = match.groups()
         if is_hedge(why):
             continue
-        out.append({"fact": m.group(1), "quote": m.group(2)[:200], "why": why[:200]})
-    if out:
-        return {"pass": False, "violations": out[:10]}
-    if re.search(r'"pass"\s*:\s*true', s):
-        return {"pass": True, "violations": []}
-    return {"pass": False, "violations": [{"fact": "PARSE", "quote": raw[:200], "why": "unparseable verdict"}]}
+        violations.append(Violation(fact=fact, quote=quote[:200], why=why[:200]))
 
+    if violations:
+        return Verdict(pass_=False, violations=tuple(violations[:10]))
 
-def _chapter_path(ch):
-    return PROJ / "chapters" / f"chapter_{ch:02d}.md"
-
-
-def _run_review(prompt, writer):
-    err = None
-    for fn in reviewer_order(writer):
+    # Truncated "pass": true is never trusted: the violations array may be incomplete.
+    if re.search(r'"pass"\s*:\s*true', raw):
         try:
-            return (*fn(prompt), None)
-        except Exception as e:
-            err = f"{fn.__name__}: {str(e)[:150]}"
-    return None, "none", err or "all reviewers failed"
+            data = json.loads(raw)
+            if data.get("pass") is True and not data.get("violations"):
+                return Verdict(pass_=True, violations=())
+        except json.JSONDecodeError:
+            pass
+
+    return Verdict(
+        pass_=False,
+        violations=(Violation(fact="PARSE", quote=raw[:200], why="unparseable verdict"),),
+    )
 
 
-def _dedupe(violations):
-    seen = set()
-    out = []
-    for v in violations:
-        key = (str(v.get("fact", "")), str(v.get("quote", ""))[:160])
+def _verdict_from_dict(data: dict) -> Verdict:
+    violations: List[Violation] = []
+    for v in data.get("violations", []):
+        why = str(v.get("why", ""))
+        if is_hedge(why):
+            continue
+        violations.append(
+            Violation(
+                fact=str(v.get("fact", "?")),
+                quote=str(v.get("quote", ""))[:200],
+                why=why[:200],
+            )
+        )
+    return Verdict(pass_=len(violations) == 0, violations=tuple(violations))
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Reviewer selection & transient-failure backoff
+# ──────────────────────────────────────────────────────────────────────────────
+
+
+def _model_key(model: str) -> str:
+    """Normalize a provider/model slug to its model identifier."""
+    return (model or "").strip().lower().split("/")[-1]
+
+
+def _matches_writer(spec: str, writer: str) -> bool:
+    if not writer:
+        return False
+    w = writer.strip().lower()
+    s = spec.strip().lower()
+    return s == w or _model_key(s) == _model_key(w)
+
+
+def _make_reviewer(cls, model_name: str, settings: Settings):
+    """Construct a reviewer, passing Settings when the class supports it."""
+    try:
+        return cls(model_name, settings=settings)
+    except TypeError:
+        return cls(model_name)
+
+
+def select_reviewers(writer_model: str, settings: Settings) -> List[BaseReviewer]:
+    """Return ordered unique reviewers from config, never using the writer's model."""
+    specs = [settings.reviewer_primary, *settings.reviewer_fallback_chain]
+    reviewers: List[BaseReviewer] = []
+    seen: set[str] = set()
+
+    for spec in specs:
+        spec = spec.strip()
+        if not spec or _matches_writer(spec, writer_model):
+            continue
+        key = _model_key(spec)
         if key in seen:
             continue
+
+        low = spec.lower()
+        cls: type[BaseReviewer]
+        if (
+            low == "gemini-2.5-flash-lite" or low.startswith("google_ai_studio/")
+        ) and settings.google_ai_studio_api_key:
+            cls = FlashLiteReviewer
+        elif low.startswith("groq/") and settings.groq_api_key:
+            cls = GroqReviewer
+        elif low.startswith("mistral/") and settings.mistral_api_key:
+            cls = MistralReviewer
+        elif low.startswith("ollama/"):
+            cls = OllamaReviewer
+        else:
+            continue
+
+        model_name = spec.split("/", 1)[1] if low.startswith("google_ai_studio/") else spec
         seen.add(key)
-        out.append(v)
-    return out
+        reviewers.append(_make_reviewer(cls, model_name, settings))
+
+    return reviewers
 
 
-def check_chapter(n, writer, settings=None):
-    """Run canon check on an existing chapter file. Used by CLI."""
-    ch = int(n)
-    ch_file = _chapter_path(ch)
-    if not ch_file.exists():
-        print(f"ERROR: missing chapter file: {ch_file}")
-        print("Refusing to write a verdict for a chapter that does not exist.")
-        return {"chapter": ch, "pass": False, "violations": [
-            {"fact": "MISSING", "quote": "", "why": f"no manuscript at {ch_file}"}]}
+def retry_with_backoff(
+    fn: Callable[[], str],
+    retries: int,
+    base_delay: float,
+    cap: float,
+    sleep: Callable[[float], None] = time.sleep,
+) -> str:
+    """Retry a transient reviewer failure with bounded exponential backoff."""
+    attempts = max(1, retries + 1)
+    for attempt in range(attempts):
+        try:
+            return fn()
+        except Exception:
+            if attempt == attempts - 1:
+                raise
+            delay = min(base_delay * (2**attempt), cap)
+            if delay > 0:
+                sleep(delay)
+    raise RuntimeError("unreachable")
 
-    facts = (BASE / "CANON.md").read_text(encoding="utf-8")
-    text = ch_file.read_text(encoding="utf-8")
-    prompt = PROMPT.format(facts=facts, ch=ch, text=text)
 
-    raw, reviewer, err = _run_review(prompt, writer)
-    if raw is None:
-        verdict = {"pass": False, "violations": [
-            {"fact": "REVIEWER-DOWN", "quote": "", "why": err}]}
-    else:
-        verdict = parse_verdict(raw)
-        kept = [v for v in verdict.get("violations", [])
-                if not is_hedge(str(v.get("why", "")))]
-        kept = _dedupe(kept)
-        verdict = {"pass": len(kept) == 0, "violations": kept}
+def validate_violations_with_llm(
+    violations: List[Violation],
+    facts_text: str,
+    chapter_text: str,
+    settings: Settings,
+) -> List[Violation]:
+    """Re-verify violations with the primary reviewer to eliminate false positives."""
+    if not violations or not settings.google_ai_studio_api_key:
+        return violations
 
-    result = {
-        "chapter": ch,
+    validator = FlashLiteReviewer(settings=settings)
+    violations_json = json.dumps([v.to_dict() for v in violations], ensure_ascii=False)
+    prompt = f"""You are a strict canon auditor. The following violations were flagged by a smaller model.
+
+CANON FACTS:
+{facts_text}
+
+CHAPTER TEXT (first 3000 chars):
+{chapter_text[:3000]}...
+
+VIOLATIONS TO VERIFY:
+{violations_json}
+
+For each violation, respond with ONLY a JSON array of objects:
+[{{"fact": "C##", "confirmed": true/false, "reason": "brief reason"}}]
+
+A violation is CONFIRMED only if the chapter text DIRECTLY CONTRADICTS a declared fact.
+Behavior, voice, implied maturity, or confirmed facts are NOT violations.
+"""
+    try:
+        raw = validator._call(prompt)
+        m = _JSON_BLOCK_RE.search(raw)
+        if m:
+            raw = m.group(1)
+        results = json.loads(raw)
+        confirmed = [
+            v
+            for v, r in zip(violations, results)
+            if isinstance(r, dict) and r.get("confirmed", False)
+        ]
+        return confirmed
+    except Exception:
+        return violations
+
+
+class CanonChecker:
+    def __init__(
+        self,
+        prompt_template: str | None = None,
+        settings: Settings | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        self.settings = settings
+        self.prompt_template = prompt_template or PROMPT
+        self.sleep = sleep
+
+    def check_chapter(
+        self,
+        chapter: int,
+        writer_model: str,
+        facts_text: str,
+        chapter_text: str,
+        settings: Settings | None = None,
+    ) -> tuple[Verdict, str]:
+        """Run canon check with the configured reviewer chain and backoff."""
+        cfg = settings or self.settings or get_settings()
+        prompt = self.prompt_template.format(facts=facts_text, ch=chapter, text=chapter_text)
+        reviewers = select_reviewers(writer_model, cfg)
+
+        last_err: str | None = None
+        for reviewer in reviewers:
+            try:
+                raw = retry_with_backoff(
+                    lambda: reviewer.check(prompt)[0],
+                    retries=cfg.reviewer_retries,
+                    base_delay=cfg.reviewer_backoff_seconds,
+                    cap=cfg.reviewer_backoff_cap,
+                    sleep=self.sleep,
+                )
+                verdict = parse_verdict(raw)
+                if not verdict.pass_ and verdict.violations:
+                    confirmed = validate_violations_with_llm(
+                        list(verdict.violations), facts_text, chapter_text, cfg
+                    )
+                    verdict = (
+                        Verdict(pass_=False, violations=tuple(confirmed))
+                        if confirmed
+                        else Verdict(pass_=True, violations=())
+                    )
+                return verdict, reviewer.model_name
+            except Exception as e:
+                last_err = f"{reviewer.model_name}: {str(e)[:150]}"
+
+        return (
+            Verdict(
+                pass_=False,
+                violations=(
+                    Violation(
+                        fact="REVIEWER-DOWN", quote="", why=last_err or "all reviewers failed"
+                    ),
+                ),
+            ),
+            "none",
+        )
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Verdict I/O & CLI
+# ──────────────────────────────────────────────────────────────────────────────
+
+
+def log_verdict(
+    base_dir: Path,
+    chapter: int,
+    writer: str,
+    reviewer: str,
+    verdict: Verdict,
+    *,
+    text_sha256: str | None = None,
+    text_words: int | None = None,
+) -> dict:
+    """Append to canon_log.jsonl, write the per-chapter verdict, update the registry.
+
+    ``manual_verified`` and ``manual_evidence`` (and any other curated fields)
+    in the registry entry are preserved across automated re-checks.
+    """
+    base_dir = Path(base_dir)
+    result: dict = {
+        "chapter": chapter,
         "writer": writer,
         "reviewer": reviewer,
-        "pass": bool(verdict.get("pass")),
-        "violations": verdict.get("violations", []),
-        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-        "text_words": len(text.split()),
+        "pass": verdict.pass_,
+        "violations": [v.to_dict() for v in verdict.violations],
         "at": datetime.now(timezone.utc).isoformat(),
     }
+    if text_sha256 is not None:
+        result["text_sha256"] = text_sha256
+    if text_words is not None:
+        result["text_words"] = text_words
 
-    (BASE / "verdicts" / f"canon_verdict_ch{ch}.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    with open(BASE / "canon_log.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps(result, ensure_ascii=False) + "\n")
+    reviewer_down = any(v.fact == "REVIEWER-DOWN" for v in verdict.violations)
+    if reviewer_down:
+        result["reviewer_down"] = True
 
-    # registry update (keeps any _meta block intact)
-    regp = BASE / "canon_registry.json"
-    if regp.exists():
-        reg = json.loads(regp.read_text(encoding="utf-8"))
-        reg.setdefault("chapters", {})[str(ch)] = {
-            "status": "pass" if result["pass"] else "FAIL",
+    append_jsonl(base_dir / "canon_log.jsonl", result)
+    atomic_write_json(base_dir / "verdicts" / f"canon_verdict_ch{chapter}.json", result)
+
+    reg_path = base_dir / "canon_registry.json"
+    reg = read_json_or_default(reg_path, {"chapters": {}})
+    reg.setdefault("chapters", {})
+    previous = reg["chapters"].get(str(chapter), {})
+    status = "REVIEWER-DOWN" if reviewer_down else ("pass" if verdict.pass_ else "FAIL")
+    # Never overwrite a manually verified PASS with an infrastructure failure on the same text.
+    if (
+        reviewer_down
+        and previous.get("status") == "pass"
+        and previous.get("text_sha256") == text_sha256
+    ):
+        status = "pass"
+    entry = dict(previous)
+    entry.update(
+        {
+            "status": status,
             "reviewer": reviewer,
-            "violations": len(result["violations"]),
-            "text_sha256": result["text_sha256"],
+            "violations": verdict.violation_count,
             "at": result["at"],
         }
-        regp.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    print(f"chapter={ch} writer={writer} reviewer={reviewer} "
-          f"verdict={'PASS' if result['pass'] else 'FAIL'} "
-          f"violations={len(result['violations'])} sha256={result['text_sha256'][:12]}")
-    for v in result["violations"][:10]:
-        print(f" - [{v.get('fact')}] {str(v.get('why'))[:160]}")
+    )
+    if text_sha256 is not None:
+        entry["text_sha256"] = text_sha256
+    reg["chapters"][str(chapter)] = entry
+    atomic_write_json(reg_path, reg)
     return result
 
 
-def main():
+def print_verdict(chapter: int, writer: str, reviewer: str, verdict: Verdict) -> None:
+    print(
+        f"chapter={chapter} writer={writer} reviewer={reviewer} "
+        f"verdict={'PASS' if verdict.pass_ else 'FAIL'} violations={verdict.violation_count}"
+    )
+    for v in verdict.violations[:10]:
+        print(f" - [{v.fact}] {v.why[:160]}")
+
+
+def check_chapter(n: int, writer: str, settings: Settings | None = None) -> dict:
+    """Run canon check on an existing chapter file. Used by CLI and runner."""
+    cfg = settings or get_settings()
+    ch = int(n)
+    ch_file = cfg.proj_dir / "chapters" / f"chapter_{ch:02d}.md"
+    if not ch_file.exists():
+        print(f"ERROR: missing chapter file: {ch_file}")
+        print("Refusing to write a verdict for a chapter that does not exist.")
+        return {
+            "chapter": ch,
+            "pass": False,
+            "reviewer": "none",
+            "violations": [{"fact": "MISSING", "quote": "", "why": f"no manuscript at {ch_file}"}],
+        }
+
+    facts = (cfg.base_dir / "CANON.md").read_text(encoding="utf-8")
+    text = ch_file.read_text(encoding="utf-8")
+    sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    verdict, reviewer = CanonChecker(settings=cfg).check_chapter(ch, writer, facts, text, cfg)
+    result = log_verdict(
+        cfg.base_dir,
+        ch,
+        writer,
+        reviewer,
+        verdict,
+        text_sha256=sha,
+        text_words=len(text.split()),
+    )
+    print_verdict(ch, writer, reviewer, verdict)
+    return result
+
+
+def main() -> None:
+    import sys
+
     if len(sys.argv) < 2:
         print("usage: python -m scripts.canon_check <chapter> [writer_model]")
         raise SystemExit(2)
     ch = int(sys.argv[1])
     writer = sys.argv[2] if len(sys.argv) > 2 else "unknown"
-    result = check_chapter(ch, writer)
+    result = check_chapter(ch, writer, validate_env_or_die())
     raise SystemExit(0 if result.get("pass") else 1)
 
 

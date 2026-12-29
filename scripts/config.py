@@ -1,9 +1,9 @@
 """Central configuration for roman-pipeline. Single source of truth for paths, keys, models."""
+
 from __future__ import annotations
 
 import os
 import sys
-from functools import lru_cache
 from pathlib import Path
 from typing import List
 
@@ -17,6 +17,7 @@ from pydantic_settings import (
 
 class ProjectEnvSource(PydanticBaseSettingsSource):
     """Load settings from .env file in the project directory (found by searching)."""
+
     def __init__(self, settings_cls):
         super().__init__(settings_cls)
         # Skip in test mode
@@ -33,7 +34,7 @@ class ProjectEnvSource(PydanticBaseSettingsSource):
             env_file = Path(env_file_path).expanduser().resolve()
             if env_file.exists():
                 return env_file
-        
+
         # Check current directory and parents
         for path in [Path.cwd()] + list(Path.cwd().parents):
             env_file = path / ".env"
@@ -44,7 +45,7 @@ class ProjectEnvSource(PydanticBaseSettingsSource):
                         return env_file
                 except Exception:
                     pass
-        
+
         # Check subdirectories (project folders)
         for subdir in Path.cwd().iterdir():
             if subdir.is_dir() and not subdir.name.startswith("."):
@@ -56,13 +57,14 @@ class ProjectEnvSource(PydanticBaseSettingsSource):
                             return env_file
                     except Exception:
                         pass
-        
+
         return None
 
     def get_field_value(self, field, field_name):
         if not self.env_file or not self.env_file.exists():
             return None, None, False
         from dotenv import dotenv_values
+
         env_vars = dotenv_values(self.env_file, encoding="utf-8")
         value = env_vars.get(field_name)
         if value is not None:
@@ -76,6 +78,7 @@ class ProjectEnvSource(PydanticBaseSettingsSource):
         if not self.env_file or not self.env_file.exists():
             return {}
         from dotenv import dotenv_values
+
         return dotenv_values(self.env_file, encoding="utf-8")
 
 
@@ -87,7 +90,9 @@ class Settings(BaseSettings):
         alias="BASE_DIR",
     )
     proj_dir: Path = Field(
-        default_factory=lambda: Path(os.getenv("PROJ_DIR", "./projects/my_novel")).expanduser().resolve(),
+        default_factory=lambda: (
+            Path(os.getenv("PROJ_DIR", "./projects/my_novel")).expanduser().resolve()
+        ),
         description="LibriScribe project folder (projects/<name>/)",
         alias="PROJ_DIR",
     )
@@ -104,7 +109,9 @@ class Settings(BaseSettings):
 
     # ─── Writer model (LibriScribe) ───
     writer_provider: str = Field(default="openrouter", alias="WRITER_PROVIDER")
-    writer_model: str = Field(default="nvidia/nemotron-3-ultra-550b-a55b:free", alias="WRITER_MODEL")
+    writer_model: str = Field(
+        default="nvidia/nemotron-3-ultra-550b-a55b:free", alias="WRITER_MODEL"
+    )
     writer_fallback_chain: List[str] = Field(
         default_factory=lambda: [
             "google_ai_studio/gemini-2.5-flash",
@@ -127,6 +134,21 @@ class Settings(BaseSettings):
 
     # ─── Runtime ───
     max_attempts: int = Field(default=4, alias="MAX_ATTEMPTS")
+    reviewer_retries: int = Field(
+        default=2,
+        alias="REVIEWER_RETRIES",
+        description="Retries per reviewer on transient failures before trying the next model",
+    )
+    reviewer_backoff_seconds: float = Field(
+        default=1.0,
+        alias="REVIEWER_BACKOFF_SECONDS",
+        description="Initial backoff delay in seconds (doubled on each retry)",
+    )
+    reviewer_backoff_cap: float = Field(
+        default=8.0,
+        alias="REVIEWER_BACKOFF_CAP",
+        description="Maximum backoff delay in seconds",
+    )
 
     # ─── Derived paths (computed) ───
     templates_dir: Path = Field(default_factory=lambda: Path(__file__).parent.parent / "templates")
@@ -175,11 +197,18 @@ class Settings(BaseSettings):
             return [item.strip() for item in v.split(",") if item.strip()]
         return v
 
-    @field_validator("max_attempts", mode="before")
+    @field_validator("max_attempts", "reviewer_retries", mode="before")
     @classmethod
-    def parse_max_attempts(cls, v):
+    def parse_int_field(cls, v):
         if isinstance(v, str):
-            return int(v)
+            return int(v.strip())
+        return v
+
+    @field_validator("reviewer_backoff_seconds", "reviewer_backoff_cap", mode="before")
+    @classmethod
+    def parse_float_field(cls, v):
+        if isinstance(v, str):
+            return float(v.strip())
         return v
 
     def validate_required(self) -> list[str]:
@@ -203,9 +232,8 @@ class Settings(BaseSettings):
         return missing
 
 
-@lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    """Cached singleton. Call once per process."""
+    """Build Settings from the current environment and project .env (no hidden cache)."""
     s = Settings()
     missing = s.validate_required()
     if missing:
@@ -220,46 +248,3 @@ def validate_env_or_die() -> Settings:
     except RuntimeError as e:
         print(f"❌ Configuration error:\n{e}", file=sys.stderr)
         sys.exit(1)
-
-
-# Back-compat: allow `from config import BASE, PROJ, MAX_ATTEMPTS, PROJECT_NAME, NUM_CHAPTERS`
-_BASE = None
-_PROJ = None
-_MAX_ATTEMPTS = None
-_PROJECT_NAME = None
-_NUM_CHAPTERS = None
-
-def _ensure_settings():
-    global _BASE, _PROJ, _MAX_ATTEMPTS, _PROJECT_NAME, _NUM_CHAPTERS
-    if _BASE is None:
-        _settings = validate_env_or_die()
-        _BASE = _settings.base_dir
-        _PROJ = _settings.proj_dir
-        _MAX_ATTEMPTS = _settings.max_attempts
-        _PROJECT_NAME = _settings.project_name
-        _NUM_CHAPTERS = _settings.num_chapters
-
-@property
-def BASE():
-    _ensure_settings()
-    return _BASE
-
-@property
-def PROJ():
-    _ensure_settings()
-    return _PROJ
-
-@property
-def MAX_ATTEMPTS():
-    _ensure_settings()
-    return _MAX_ATTEMPTS
-
-@property
-def PROJECT_NAME():
-    _ensure_settings()
-    return _PROJECT_NAME
-
-@property
-def NUM_CHAPTERS():
-    _ensure_settings()
-    return _NUM_CHAPTERS

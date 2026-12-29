@@ -1,4 +1,5 @@
 """Pytest configuration for roman-pipeline tests."""
+
 import os
 
 # Enable test mode to disable ProjectEnvSource
