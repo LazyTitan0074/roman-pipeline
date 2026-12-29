@@ -4,7 +4,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Tests](https://img.shields.io/badge/tests-97%2F97%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
+[![Tests](https://img.shields.io/badge/tests-117%2F117%20pass-brightgreen)](https://github.com/LazyTitan0074/roman-pipeline/actions)
 [![Version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/LazyTitan0074/roman-pipeline/releases)
 
 ---
@@ -154,12 +154,18 @@ MAX_ATTEMPTS=4
 5. **Name guard**: never reuse canonical names for secondary/minor characters
 6. **Final human spot-check is mandatory** (reviewers miss ~50%)
 
+### Verification behavior
+
+- **Verdict cache**: checking an unchanged chapter (same text + same CANON.md) costs no API call. Use `roman-pipeline check N --fresh` to force a re-review.
+- **Chunking**: chapters longer than `REVIEWER_MAX_PROMPT_CHARS` (default 30 000) are checked in chunks with overlap, so providers with small request limits (413 Payload Too Large) still verify the full text.
+- **Strict schema**: reviewer output must be valid verdict JSON. Garbage output falls through to the next reviewer in the chain; if every reviewer fails (transport or schema), the verdict is `REVIEWER-DOWN`, which never overwrites a previous pass and stops the chapter runner without rewriting.
+
 ---
 
 ## 🧪 Testing
 
 ```bash
-# All tests (97 passing)
+# All tests (117 passing)
 pytest tests/ -v
 
 # With coverage

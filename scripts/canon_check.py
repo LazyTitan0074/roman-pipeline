@@ -337,6 +337,90 @@ def _verdict_from_dict(data: dict) -> Verdict:
     return Verdict(pass_=len(violations) == 0, violations=tuple(violations))
 
 
+class VerdictParseError(ValueError):
+    """Reviewer output is not a valid verdict document (schema violation)."""
+
+
+def _strict_payload(raw: str) -> dict:
+    """Validate reviewer output against the strict verdict schema."""
+    text = raw.strip()
+    m = _JSON_BLOCK_RE.search(text)
+    if m:
+        text = m.group(1)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise VerdictParseError(f"not valid JSON: {e}") from e
+    if (
+        not isinstance(data, dict)
+        or not isinstance(data.get("pass"), bool)
+        or not isinstance(data.get("violations"), list)
+    ):
+        raise VerdictParseError('expected {"pass": <bool>, "violations": [<objects>]}')
+    for v in data["violations"]:
+        if not isinstance(v, dict) or not all(
+            isinstance(v.get(k), str) and v.get(k) is not None for k in ("fact", "quote", "why")
+        ):
+            raise VerdictParseError("each violation needs string fact/quote/why")
+    return data
+
+
+def parse_verdict_strict(raw: str) -> Verdict:
+    """Parse reviewer output strictly; raises VerdictParseError on garbage."""
+    return _verdict_from_dict(_strict_payload(raw))
+
+
+def _chunk_text(text: str, max_chars: int, overlap: int = 0) -> List[str]:
+    """Split long chapter text into chunks at paragraph boundaries.
+
+    A single paragraph longer than ``max_chars`` is hard-split with overlap so
+    a violation spanning the cut is still catchable in both chunks.
+    """
+    if max_chars <= 0 or len(text) <= max_chars:
+        return [text]
+    overlap = max(0, min(overlap, max_chars // 2))
+    chunks: List[str] = []
+    current: List[str] = []
+    length = 0
+
+    def flush() -> None:
+        nonlocal current, length
+        if current:
+            chunks.append("\n\n".join(current))
+        current, length = [], 0
+
+    for para in text.split("\n\n"):
+        if len(para) > max_chars:
+            flush()
+            start = 0
+            while start < len(para):
+                end = min(start + max_chars, len(para))
+                chunks.append(para[start:end])
+                if end >= len(para):
+                    break
+                start = end - overlap
+            continue
+        if length + len(para) + 2 > max_chars:
+            flush()
+        current.append(para)
+        length += len(para) + 2
+    flush()
+    return chunks
+
+
+def _dedupe_violations(violations: List[Violation]) -> List[Violation]:
+    """Drop violations repeated across chunks (same fact + quote)."""
+    seen: set[tuple[str, str]] = set()
+    out: List[Violation] = []
+    for v in violations:
+        key = (v.fact, v.quote[:120])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(v)
+    return out
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Reviewer selection & transient-failure backoff
 # ──────────────────────────────────────────────────────────────────────────────
@@ -484,22 +568,35 @@ class CanonChecker:
         chapter_text: str,
         settings: Settings | None = None,
     ) -> tuple[Verdict, str]:
-        """Run canon check with the configured reviewer chain and backoff."""
+        """Run canon check with the configured reviewer chain and backoff.
+
+        Long chapters are checked in chunks; a reviewer that fails on any chunk
+        (transport error or unparseable output) yields its place to the next
+        reviewer in the chain. Only when every reviewer fails does this return
+        a REVIEWER-DOWN verdict.
+        """
         cfg = settings or self.settings or get_settings()
-        prompt = self.prompt_template.format(facts=facts_text, ch=chapter, text=chapter_text)
+        chunks = _chunk_text(
+            chapter_text, cfg.reviewer_max_prompt_chars, cfg.reviewer_chunk_overlap
+        )
         reviewers = select_reviewers(writer_model, cfg)
 
         last_err: str | None = None
         for reviewer in reviewers:
             try:
-                raw = retry_with_backoff(
-                    lambda: reviewer.check(prompt)[0],
-                    retries=cfg.reviewer_retries,
-                    base_delay=cfg.reviewer_backoff_seconds,
-                    cap=cfg.reviewer_backoff_cap,
-                    sleep=self.sleep,
-                )
-                verdict = parse_verdict(raw)
+                merged: List[Violation] = []
+                for chunk in chunks:
+                    prompt = self.prompt_template.format(facts=facts_text, ch=chapter, text=chunk)
+                    raw = retry_with_backoff(
+                        lambda: reviewer.check(prompt)[0],
+                        retries=cfg.reviewer_retries,
+                        base_delay=cfg.reviewer_backoff_seconds,
+                        cap=cfg.reviewer_backoff_cap,
+                        sleep=self.sleep,
+                    )
+                    merged.extend(parse_verdict_strict(raw).violations)
+                violations = _dedupe_violations(merged)
+                verdict = Verdict(pass_=not violations, violations=tuple(violations))
                 if not verdict.pass_ and verdict.violations:
                     confirmed = validate_violations_with_llm(
                         list(verdict.violations), facts_text, chapter_text, cfg
@@ -604,8 +701,27 @@ def print_verdict(chapter: int, writer: str, reviewer: str, verdict: Verdict) ->
         print(f" - [{v.fact}] {v.why[:160]}")
 
 
-def check_chapter(n: int, writer: str, settings: Settings | None = None) -> dict:
-    """Run canon check on an existing chapter file. Used by CLI and runner."""
+def _cache_key(ch: int, text_sha: str, facts_sha: str) -> str:
+    return f"{ch}:{text_sha}:{facts_sha}"
+
+
+def _cached_result(hit: dict) -> Verdict:
+    return Verdict(
+        pass_=bool(hit.get("pass")),
+        violations=tuple(Violation(**v) for v in hit.get("violations", [])),
+    )
+
+
+def check_chapter(
+    n: int, writer: str, settings: Settings | None = None, use_cache: bool = True
+) -> dict:
+    """Run canon check on an existing chapter file. Used by CLI and runner.
+
+    Verdicts are cached by (chapter, text SHA-256, CANON.md SHA-256): re-checking
+    an unchanged chapter costs no API call. Infrastructure failures
+    (REVIEWER-DOWN) are never cached. Pass ``use_cache=False`` to force a fresh
+    review.
+    """
     cfg = settings or get_settings()
     ch = int(n)
     ch_file = cfg.proj_dir / "chapters" / f"chapter_{ch:02d}.md"
@@ -622,6 +738,24 @@ def check_chapter(n: int, writer: str, settings: Settings | None = None) -> dict
     facts = (cfg.base_dir / "CANON.md").read_text(encoding="utf-8")
     text = ch_file.read_text(encoding="utf-8")
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    facts_sha = hashlib.sha256(facts.encode("utf-8")).hexdigest()
+    cache_file = cfg.base_dir / "verdicts" / "cache.json"
+    key = _cache_key(ch, sha, facts_sha)
+
+    if use_cache:
+        cache = read_json_or_default(cache_file, {})
+        hit = cache.get(key)
+        if (
+            isinstance(hit, dict)
+            and hit.get("reviewer") not in (None, "none")
+            and not hit.get("reviewer_down")
+        ):
+            result = dict(hit)
+            result["cached"] = True
+            print_verdict(ch, writer, str(hit.get("reviewer")), _cached_result(hit))
+            print("  (cached: unchanged text and CANON.md, no API call)")
+            return result
+
     verdict, reviewer = CanonChecker(settings=cfg).check_chapter(ch, writer, facts, text, cfg)
     result = log_verdict(
         cfg.base_dir,
@@ -633,6 +767,10 @@ def check_chapter(n: int, writer: str, settings: Settings | None = None) -> dict
         text_words=len(text.split()),
     )
     print_verdict(ch, writer, reviewer, verdict)
+    if reviewer != "none" and not result.get("reviewer_down"):
+        cache = read_json_or_default(cache_file, {})
+        cache[key] = result
+        atomic_write_json(cache_file, cache)
     return result
 
 

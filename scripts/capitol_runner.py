@@ -125,7 +125,12 @@ def write_chapter(
 
 
 def run_chapter(ch: int, max_attempts: int, settings: Settings) -> None:
-    """Run the full write -> canon check -> retry loop for one chapter."""
+    """Run the full write -> canon check -> retry loop for one chapter.
+
+    A REVIEWER-DOWN result is an infrastructure failure, not a chapter
+    rejection: the loop stops immediately (no rewrite burns writer tokens on a
+    chapter that was never actually reviewed) and exits with code 2.
+    """
     sync_registry_dq(settings.project_name, settings)
     for attempt in range(1, max_attempts + 1):
         print("--- ch%s attempt %d/%d ---" % (ch, attempt, max_attempts), flush=True)
@@ -133,6 +138,12 @@ def run_chapter(ch: int, max_attempts: int, settings: Settings) -> None:
             ch, settings.project_name, force_rewrite=(attempt > 1), settings=settings
         )
         result = check_chapter(ch, writer, settings)
+        if result.get("reviewer_down"):
+            print(
+                "ch%s REVIEWER-DOWN — capitolul NU a fost respins; repară accesul "
+                "la revieweri și re-rulează check, fără rescriere" % ch
+            )
+            raise SystemExit(2)
         log_attempt(
             settings.base_dir,
             ch,

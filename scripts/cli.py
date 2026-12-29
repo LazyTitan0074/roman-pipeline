@@ -139,13 +139,16 @@ def chapter(
 def check(
     n: int = typer.Argument(..., help="Chapter number to verify"),
     writer: str = typer.Option("unknown", "--writer", "-w", help="Writer model identifier"),
+    fresh: bool = typer.Option(
+        False, "--fresh", help="Bypass the verdict cache (forces API calls)"
+    ),
 ) -> None:
     """Run canon check on an existing chapter."""
     _chdir_to_project()
     from scripts.canon_check import check_chapter
 
     s = _settings()
-    result = check_chapter(n, writer, s)
+    result = check_chapter(n, writer, s, use_cache=not fresh)
     if not result.get("pass"):
         raise typer.Exit(code=1)
 

@@ -149,6 +149,16 @@ class Settings(BaseSettings):
         alias="REVIEWER_BACKOFF_CAP",
         description="Maximum backoff delay in seconds",
     )
+    reviewer_max_prompt_chars: int = Field(
+        default=30000,
+        alias="REVIEWER_MAX_PROMPT_CHARS",
+        description="Chapters longer than this are checked in chunks (fixes 413 Payload Too Large)",
+    )
+    reviewer_chunk_overlap: int = Field(
+        default=400,
+        alias="REVIEWER_CHUNK_OVERLAP",
+        description="Character overlap between chunks so violations are not split",
+    )
 
     # ─── Derived paths (computed) ───
     templates_dir: Path = Field(default_factory=lambda: Path(__file__).parent.parent / "templates")
@@ -197,7 +207,13 @@ class Settings(BaseSettings):
             return [item.strip() for item in v.split(",") if item.strip()]
         return v
 
-    @field_validator("max_attempts", "reviewer_retries", mode="before")
+    @field_validator(
+        "max_attempts",
+        "reviewer_retries",
+        "reviewer_max_prompt_chars",
+        "reviewer_chunk_overlap",
+        mode="before",
+    )
     @classmethod
     def parse_int_field(cls, v):
         if isinstance(v, str):
