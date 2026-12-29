@@ -33,7 +33,7 @@ spot-check is done. Machine reviewers miss roughly half of the real issues.
 |-------|-------------|
 | **1. Initial** (LibriScribe, auto) | concept → outline → characters → worldbuilding → scenes |
 | **2. Per-chapter** (`roman-pipeline chapter <N>`) | Sync canon → write → canon check (different model) → retry up to 4× |
-| **3. Post-production** (`roman-pipeline build`) | Assemble → format → EPUB + cover → verify |
+| **3. Post-production** (`roman-pipeline build`) | Assemble → format → EPUB → verify |
 | **4. Final gate** | PASS verdict **and** human spot-check (reviewers miss ~50%) |
 
 ### Key Principles
@@ -70,7 +70,7 @@ roman-pipeline chapter 2
 # ...
 
 # 5. Build final outputs
-roman-pipeline build    # manuscript + format + EPUB + cover
+roman-pipeline build    # manuscript + format + EPUB
 roman-pipeline verify   # all verification checks
 ```
 
@@ -84,7 +84,7 @@ roman-pipeline init my_novel --title "My Novel" --genre Fantasy
 roman-pipeline chapter 1           # Write chapter 1 with auto-retry
 roman-pipeline chapter 1 --max-attempts 6
 roman-pipeline check 1             # Canon check only
-roman-pipeline build               # All: manuscript, format, EPUB, cover
+roman-pipeline build               # All: manuscript, format, EPUB
 roman-pipeline sync                # Sync scenes/outline/world → LibriScribe
 roman-pipeline verify              # All checks (struct, build, epub, review)
 roman-pipeline logs --chapter 1    # View retry/canon logs

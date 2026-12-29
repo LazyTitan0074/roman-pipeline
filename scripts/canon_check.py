@@ -95,7 +95,21 @@ class BaseReviewer:
         self.settings = settings or get_settings()
 
     def check(self, prompt: str) -> tuple[str, str]:
-        return self._call(prompt), self.model_name
+        text = self._call(prompt)
+        try:
+            from .logs import append_cost_entry
+
+            append_cost_entry(
+                self.settings.base_dir,
+                stage="canon_check",
+                model=self.model_name,
+                prompt_tokens=max(1, len(prompt) // 4),
+                completion_tokens=max(1, len(text) // 4) if text else 0,
+                cost_usd=0.0,
+            )
+        except Exception:
+            pass
+        return text, self.model_name
 
     def _call(self, prompt: str) -> str:
         raise NotImplementedError
