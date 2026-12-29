@@ -35,7 +35,10 @@ help:
 
 # Installation
 install:
-	pip install -e .[dev]
+	pip install -e '.[dev,writer]'
+
+install-lock:
+	pip install -r requirements.lock.txt
 
 install-ci:
 	pip install .[dev]

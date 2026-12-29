@@ -1,19 +1,23 @@
+# Direct dependencies, pinned to the verified Python 3.12 environment.
+# Full transitive lock: requirements.lock.txt
+# Chapter generation only: libriscribe (optional extra `writer` in pyproject.toml).
+
 # Core
-python-dotenv>=1.0
-typer>=0.12
-requests>=2.31
-google-genai>=1.0
-Pillow>=10.0
-pydantic>=2.0
-pydantic-settings>=2.0
+python-dotenv==1.2.5
+typer==0.30.3
+requests==2.34.2
+google-genai==3.12.0
+Pillow==13.0.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+markdown-it-py==4.4.0
+rich==15.0.0
 
-# CLI enhancements
-rich>=13.0
+# Writer (chapter generation)
+libriscribe==0.5.1
 
-# Optional: better markdown parsing for EPUB
-markdown-it-py>=3.0
-
-# Dev / testing
-pytest>=8.0
-pytest-mock>=3.12
-pytest-cov>=4.0
+# Dev / testing / lint
+pytest==9.2.0
+pytest-mock==3.17.0
+pytest-cov==7.1.0
+ruff==0.17.3

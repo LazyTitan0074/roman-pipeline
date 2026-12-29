@@ -47,10 +47,13 @@ spot-check is done. Machine reviewers miss roughly half of the real issues.
 ## 🚀 Quick Start
 
 ```bash
-# 1. Clone & install
+# 1. Clone & install (Python 3.11-3.12)
 git clone https://github.com/LazyTitan0074/roman-pipeline.git
 cd roman-pipeline
-pip install -e .
+python3 -m venv venv
+source venv/bin/activate
+pip install -e '.[dev,writer]'
+# Exact reproducible pins instead: pip install -r requirements.lock.txt
 
 # 2. Create a new project
 roman-pipeline init my_novel --title "My Novel" --genre Fantasy

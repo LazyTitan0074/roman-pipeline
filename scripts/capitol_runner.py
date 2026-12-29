@@ -20,8 +20,21 @@ def log_attempt(ch, attempt, writer, verdict, n_viol):
                            ensure_ascii=False) + "\n")
 
 
+def _libriscribe_import(module, name=None):
+    """Import a LibriScribe symbol with a clear hint when the optional `writer` extra is missing."""
+    import importlib
+
+    try:
+        mod = importlib.import_module(module)
+    except ImportError as exc:
+        raise RuntimeError(
+            "LibriScribe is required for chapter generation. Install it with: pip install -e '.[writer]'"
+        ) from exc
+    return getattr(mod, name) if name else mod
+
+
 def sync_registry_dq(project_name="velvet_empire"):
-    from libriscribe.knowledge_base import ProjectKnowledgeBase
+    ProjectKnowledgeBase = _libriscribe_import("libriscribe.knowledge_base", "ProjectKnowledgeBase")
     facts = {}
     for line in (BASE / "CANON.md").read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -62,9 +75,9 @@ def write_chapter(ch, project_name="my_novel", force_rewrite=False):
     """
     import typer
     typer.confirm = lambda *a, **k: True
-    import libriscribe.main as m
+    m = _libriscribe_import("libriscribe.main")
     m.typer.confirm = lambda *a, **k: True
-    from libriscribe.agents.project_manager import ProjectManagerAgent
+    ProjectManagerAgent = _libriscribe_import("libriscribe.agents.project_manager", "ProjectManagerAgent")
     pm = ProjectManagerAgent(llm_client=None)
     pm.load_project_data(project_name)
     pkb = pm.project_knowledge_base
