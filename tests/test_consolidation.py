@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from scripts.canon_check import (
@@ -154,7 +155,7 @@ def test_import_has_no_env_side_effects():
     )
     proc = subprocess.run(
         [sys.executable, "-c", code],
-        cwd="/tmp/opencode",
+        cwd=tempfile.gettempdir(),
         env=env,
         capture_output=True,
         text=True,
