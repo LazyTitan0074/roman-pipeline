@@ -9,13 +9,15 @@ No hardcoded user home paths, no book-specific manuscript markers. Checks:
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import re
 import sys
 import zipfile
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 MIN_CHAPTER_WORDS = 1000
 
@@ -229,8 +231,8 @@ def verify_review(settings) -> bool:
     return ok
 
 
-def run_verification(check: str, settings) -> None:
-    """Run selected verification checks."""
+def run_verification(check: str, settings, json_output: bool = False) -> None:
+    """Run selected verification checks; with json_output, print a JSON report."""
     checks: dict[str, Callable] = {
         "struct": verify_struct,
         "build": verify_build,
@@ -239,23 +241,36 @@ def run_verification(check: str, settings) -> None:
     }
 
     if check == "all":
-        to_run = list(checks.values())
+        names = list(checks.keys())
     elif check in checks:
-        to_run = [checks[check]]
+        names = [check]
     else:
         print(f"Unknown check: {check}. Options: {', '.join(checks.keys())}, all")
         sys.exit(1)
 
     all_ok = True
-    for fn in to_run:
+    results: dict[str, dict[str, Any]] = {}
+    for name in names:
+        fn = checks[name]
+        buffer = io.StringIO()
+        ok = True
         try:
-            all_ok &= bool(fn(settings))
+            with contextlib.redirect_stdout(buffer):
+                ok = bool(fn(settings))
         except Exception as e:
-            print(f"  ❌ {fn.__name__} failed: {e}")
-            all_ok = False
+            ok = False
+            buffer.write(f"  ❌ {fn.__name__} failed: {e}\n")
+        results[name] = {"ok": ok, "output": buffer.getvalue().strip()}
+        all_ok = all_ok and ok
+        if not json_output:
+            print(results[name]["output"])
+            print()
 
-    print(f"\n{'=' * 40}")
-    print(f"Result: {'ALL OK' if all_ok else 'PROBLEMS FOUND'}")
+    if json_output:
+        print(json.dumps({"ok": all_ok, "checks": results}, ensure_ascii=False))
+    else:
+        print(f"{'=' * 40}")
+        print(f"Result: {'ALL OK' if all_ok else 'PROBLEMS FOUND'}")
     if not all_ok:
         sys.exit(1)
 

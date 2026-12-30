@@ -96,3 +96,57 @@ def test_cli_logs_json_with_costs(tmp_path: Path, monkeypatch) -> None:
     data = json.loads(result.stdout)
     assert data["costs"]["entries"] == 1
     assert data["costs"]["total_tokens"] == 50
+
+
+def test_cli_check_json_is_pure_json(tmp_path: Path, monkeypatch) -> None:
+    """--json check must print ONLY the JSON result (machine-parseable stdout)."""
+    proj_dir = tmp_path / "demo_book"
+    proj_dir.mkdir()
+    chapters = proj_dir / "chapters"
+    chapters.mkdir()
+    (chapters / "chapter_01.md").write_text("The rain kept time. " * 80, encoding="utf-8")
+    (tmp_path / "CANON.md").write_text("- C01: TEST — fact\n", encoding="utf-8")
+    monkeypatch.setenv("PROJECT_NAME", "demo_book")
+    monkeypatch.setenv("BASE_DIR", str(tmp_path))
+    monkeypatch.setenv("PROJ_DIR", str(proj_dir))
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-test-123")
+
+    import scripts.canon_check as canon_check
+
+    class FakeReviewer:
+        model_name = "fake/reviewer"
+
+        def check(self, prompt):
+            return json.dumps({"pass": True, "violations": []}), self.model_name
+
+    monkeypatch.setattr(canon_check, "select_reviewers", lambda w, s: [FakeReviewer()])
+    monkeypatch.chdir(tmp_path)
+
+    result = runner.invoke(app, ["--project", str(tmp_path), "--json", "check", "1"])
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.stdout)  # fails if human lines pollute stdout
+    assert data["pass"] is True
+    assert data["reviewer"] == "fake/reviewer"
+    assert data["text_sha256"]
+
+
+def test_cli_verify_json_reports_checks(tmp_path: Path, monkeypatch) -> None:
+    """--json verify must emit a JSON report with per-check results."""
+    proj_dir = tmp_path / "demo_book"
+    proj_dir.mkdir()
+    (tmp_path / "CANON.md").write_text("- C01: TEST — fact\n", encoding="utf-8")
+    monkeypatch.setenv("PROJECT_NAME", "demo_book")
+    monkeypatch.setenv("BASE_DIR", str(tmp_path))
+    monkeypatch.setenv("PROJ_DIR", str(proj_dir))
+    monkeypatch.setenv("NUM_CHAPTERS", "1")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-test-123")
+    monkeypatch.chdir(tmp_path)
+
+    result = runner.invoke(
+        app, ["--project", str(tmp_path), "--json", "verify", "--check", "struct"]
+    )
+    assert result.exit_code == 1  # no chapters written yet -> struct fails
+    data = json.loads(result.stdout)
+    assert data["ok"] is False
+    assert data["checks"]["struct"]["ok"] is False
+    assert "MISSING" in data["checks"]["struct"]["output"]

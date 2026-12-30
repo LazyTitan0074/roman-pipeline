@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -727,7 +728,11 @@ def _cached_result(hit: dict) -> Verdict:
 
 
 def check_chapter(
-    n: int, writer: str, settings: Settings | None = None, use_cache: bool = True
+    n: int,
+    writer: str,
+    settings: Settings | None = None,
+    use_cache: bool = True,
+    quiet: bool = False,
 ) -> dict:
     """Run canon check on an existing chapter file. Used by CLI and runner.
 
@@ -740,8 +745,9 @@ def check_chapter(
     ch = int(n)
     ch_file = cfg.proj_dir / "chapters" / f"chapter_{ch:02d}.md"
     if not ch_file.exists():
-        print(f"ERROR: missing chapter file: {ch_file}")
-        print("Refusing to write a verdict for a chapter that does not exist.")
+        err_out = sys.stderr if quiet else sys.stdout
+        print(f"ERROR: missing chapter file: {ch_file}", file=err_out)
+        print("Refusing to write a verdict for a chapter that does not exist.", file=err_out)
         return {
             "chapter": ch,
             "pass": False,
@@ -766,8 +772,9 @@ def check_chapter(
         ):
             result = dict(hit)
             result["cached"] = True
-            print_verdict(ch, writer, str(hit.get("reviewer")), _cached_result(hit))
-            print("  (cached: unchanged text and CANON.md, no API call)")
+            if not quiet:
+                print_verdict(ch, writer, str(hit.get("reviewer")), _cached_result(hit))
+                print("  (cached: unchanged text and CANON.md, no API call)")
             return result
 
     verdict, reviewer = CanonChecker(settings=cfg).check_chapter(ch, writer, facts, text, cfg)
@@ -780,7 +787,8 @@ def check_chapter(
         text_sha256=sha,
         text_words=len(text.split()),
     )
-    print_verdict(ch, writer, reviewer, verdict)
+    if not quiet:
+        print_verdict(ch, writer, reviewer, verdict)
     if reviewer != "none" and not result.get("reviewer_down"):
         cache = read_json_or_default(cache_file, {})
         cache[key] = result
@@ -789,8 +797,6 @@ def check_chapter(
 
 
 def main() -> None:
-    import sys
-
     if len(sys.argv) < 2:
         print("usage: python -m scripts.canon_check <chapter> [writer_model]")
         raise SystemExit(2)

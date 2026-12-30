@@ -187,7 +187,7 @@ def check(
     from scripts.canon_check import check_chapter
 
     s = _settings()
-    result = check_chapter(n, writer, s, use_cache=not fresh)
+    result = check_chapter(n, writer, s, use_cache=not fresh, quiet=bool(_CLI_STATE.get("json")))
     if _CLI_STATE.get("json"):
         typer.echo(json.dumps(result, indent=2, default=str))
     if not result.get("pass"):
@@ -243,7 +243,7 @@ def verify(
     from scripts.verify import run_verification
 
     s = _settings()
-    run_verification(check, s)
+    run_verification(check, s, json_output=bool(_CLI_STATE.get("json")))
 
 
 @app.command()

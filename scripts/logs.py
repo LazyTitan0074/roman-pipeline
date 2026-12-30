@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 from rich.console import Console
 from rich.table import Table
@@ -38,10 +39,10 @@ def append_cost_entry(
     return append_jsonl(base_dir / "cost_log.jsonl", record)
 
 
-def summarize_costs(base_dir: Path, chapter: int | None = None) -> dict[str, object]:
+def summarize_costs(base_dir: Path, chapter: int | None = None) -> dict[str, Any]:
     """Aggregate token and USD totals from cost_log.jsonl."""
     cost_log = base_dir / "cost_log.jsonl"
-    summary = {
+    summary: dict[str, Any] = {
         "entries": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
@@ -51,7 +52,7 @@ def summarize_costs(base_dir: Path, chapter: int | None = None) -> dict[str, obj
     }
     if not cost_log.exists():
         return summary
-    by_model: dict[str, dict[str, float | int]] = {}
+    by_model: dict[str, dict[str, Any]] = {}
     for line in cost_log.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -65,15 +66,15 @@ def summarize_costs(base_dir: Path, chapter: int | None = None) -> dict[str, obj
         ct = int(entry.get("completion_tokens", 0))
         tt = int(entry.get("total_tokens", pt + ct))
         cu = float(entry.get("cost_usd", 0.0))
-        summary["entries"] = int(summary["entries"]) + 1
-        summary["prompt_tokens"] = int(summary["prompt_tokens"]) + pt
-        summary["completion_tokens"] = int(summary["completion_tokens"]) + ct
-        summary["total_tokens"] = int(summary["total_tokens"]) + tt
+        summary["entries"] += 1
+        summary["prompt_tokens"] += pt
+        summary["completion_tokens"] += ct
+        summary["total_tokens"] += tt
         summary["cost_usd"] = round(float(summary["cost_usd"]) + cu, 8)
         m = str(entry.get("model", "unknown"))
         bucket = by_model.setdefault(m, {"entries": 0, "total_tokens": 0, "cost_usd": 0.0})
-        bucket["entries"] = int(bucket["entries"]) + 1
-        bucket["total_tokens"] = int(bucket["total_tokens"]) + tt
+        bucket["entries"] += 1
+        bucket["total_tokens"] += tt
         bucket["cost_usd"] = round(float(bucket["cost_usd"]) + cu, 8)
     summary["by_model"] = by_model
     return summary
@@ -174,7 +175,6 @@ def show_logs(
                 console.print()
             except json.JSONDecodeError:
                 pass
-
 
     if show_costs:
         summary = summarize_costs(base_dir, chapter=chapter)
