@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import html
 import io
 import json
 import re
@@ -24,7 +25,7 @@ MIN_CHAPTER_WORDS = 1000
 
 def norm(t: str) -> str:
     """Normalize text for comparison."""
-    t = re.sub(r"<[^>]+>", " ", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     t = (
         t.replace("\u201c", '"')
         .replace("\u201d", '"')
@@ -65,9 +66,10 @@ def _chapter_path(settings, n: int) -> Path:
 
 
 def _paragraphs(text: str) -> list[str]:
+    normalized = re.sub(r"#{1,6}\s*", "", norm(text))
     return [
         p.strip()
-        for p in re.split(r"\n\s*\n", norm(text))
+        for p in re.split(r"\n\s*\n", normalized)
         if len(p.strip()) > 120 and not re.match(r"^#{0,4}\s*\*{0,2}Scene \d+", p.strip())
     ]
 
